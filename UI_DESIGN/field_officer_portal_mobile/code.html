@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GovTrack Roadways | Field Officer Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#84cc16",
+                        "inverse-on-surface": "#2d3226",
+                        "on-secondary-fixed-variant": "#364e03",
+                        "surface-variant": "#32362a",
+                        "secondary-container": "#385005",
+                        "on-secondary": "#243600",
+                        "surface-container-lowest": "#0b1006",
+                        "surface-container-low": "#181d12",
+                        "on-tertiary-fixed": "#37003b",
+                        "surface-dim": "#10150a",
+                        "tertiary-container": "#ff90fd",
+                        "on-secondary-container": "#a5c36d",
+                        "error": "#ffb4ab",
+                        "background": "#10150a",
+                        "on-tertiary": "#5a005f",
+                        "tertiary-fixed-dim": "#ffa9fa",
+                        "on-surface-variant": "#c1cab0",
+                        "on-primary": "#1f3700",
+                        "tertiary": "#ffc1f9",
+                        "outline-variant": "#424936",
+                        "on-error": "#690005",
+                        "secondary": "#b3d17a",
+                        "primary-fixed": "#acf847",
+                        "primary-fixed-dim": "#91db2a",
+                        "surface-container": "#1c2116",
+                        "surface": "#10150a",
+                        "primary": "#9ee939",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#102000",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#315200",
+                        "surface-bright": "#363b2e",
+                        "on-tertiary-fixed-variant": "#7b1480",
+                        "inverse-primary": "#416900",
+                        "on-background": "#e0e5d2",
+                        "secondary-fixed": "#ceee93",
+                        "on-primary-fixed-variant": "#304f00",
+                        "tertiary-fixed": "#ffd6f8",
+                        "surface-container-highest": "#32362a",
+                        "surface-tint": "#91db2a",
+                        "surface-container-high": "#272c20",
+                        "on-secondary-fixed": "#131f00",
+                        "on-surface": "#e0e5d2",
+                        "inverse-surface": "#e0e5d2",
+                        "outline": "#8b947d",
+                        "secondary-fixed-dim": "#b3d17a",
+                        "on-tertiary-container": "#7d1883"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "glass-padding": "24px",
+                        "section-gap": "48px",
+                        "container-padding": "32px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Outfit"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "headline-xl": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(50, 54, 42, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glass {
+            border-color: rgba(132, 204, 22, 0.3);
+            box-shadow: inset 0 0 10px rgba(132, 204, 22, 0.1);
+        }
+        .pulse-lime {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.1); }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(162, 248, 71, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen overflow-x-hidden font-body-md">
+<!-- Auth Layer: Biometric Login -->
+<div class="fixed inset-0 z-[100] bg-[#022c22] flex flex-col items-center justify-center transition-all duration-700" id="auth-screen">
+
+<div class="relative z-10 flex flex-col items-center px-container-padding text-center">
+<div class="mb-12">
+<span class="material-symbols-outlined text-primary text-7xl font-light mb-4">shield_person</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Officer Verification</h1>
+<p class="font-body-md text-on-surface-variant mt-2">Biometric identity required for secure portal access</p>
+</div>
+<button class="group relative flex flex-col items-center justify-center w-48 h-48 rounded-full border-2 border-primary/20 hover:border-primary transition-all duration-500 overflow-hidden" onclick="unlockApp()">
+<div class="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-primary text-6xl pulse-lime">fingerprint</span>
+<span class="font-label-sm text-primary mt-4 tracking-widest">TAP TO SCAN</span>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary/20 overflow-hidden">
+<div class="h-full bg-primary shimmer w-full"></div>
+</div>
+</button>
+<div class="mt-20 flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-label-sm text-on-surface-variant">EDGE NODE: ACTIVE-04</span>
+</div>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="opacity-0 transition-opacity duration-1000" id="main-content">
+<!-- Top App Bar (Restricted context - Mobile Viewport Focus) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-variant/40 backdrop-blur-3xl px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a government field officer wearing a tactical high-visibility uniform, looking directly at the camera with a neutral expression. The background is a soft-focus forest morning with natural sunlight filtering through leaves. Professional photography with high-end digital clarity and lime-green color accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-DJT4ne6RPWAVRWTt6-aLgaXIEgDIC1XsdHfKJHYoWggC-vvF5FSoOcMjOM_Ep8Dci1zFHJuj3N3V_ctQarvtJickxCGybkm5Fj9uIMi5XfNOsod0OIYU6vARmYBW9j16l_htoi9oiWR4QRuJ3z3BfuJHookMlZpSdIqg6FQJxOLvhdiVEt1WTeQbu0DCelI-OIXimgFrEQvyjshK-jpg2bkLLZILxcq9rs6bWyFNkW_2u9QvnL1hVg"/>
+</div>
+<div>
+<h2 class="font-headline-md text-base leading-tight font-black text-primary">Officer Miller</h2>
+<p class="font-label-sm text-on-surface-variant text-[10px] uppercase tracking-tighter">ID: GR-9942-X</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary pulse-lime"></div>
+<span class="font-label-sm text-on-surface text-[11px]">LIVE SYNC</span>
+</div>
+<span class="font-label-sm text-on-surface-variant text-[10px]">7ms Latency</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</div>
+</header>
+<div class="pt-24 pb-32 px-6 space-y-6">
+<!-- Dashboard Brief -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Active Tasks</h3>
+<span class="font-label-sm text-primary px-3 py-1 rounded-full bg-primary/10 border border-primary/20">3 Pending</span>
+</div>
+<!-- Bento Cards for Tasks -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Task Item 1 -->
+<div class="glass-panel active-glass rounded-xl p-5 space-y-4" onclick="openCamera()">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<span class="font-label-sm text-primary-fixed-dim uppercase tracking-widest text-[10px]">Maintenance</span>
+<h4 class="font-headline-md text-lg text-on-surface">Section A-12 Culvert</h4>
+</div>
+<div class="bg-surface-container-high p-2 rounded-lg text-center">
+<p class="font-label-md text-on-surface font-bold">0.8</p>
+<p class="font-label-sm text-on-surface-variant text-[9px] uppercase">km away</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-background bg-secondary text-[10px] flex items-center justify-center text-on-secondary font-bold">1</div>
+<div class="w-6 h-6 rounded-full border border-background bg-primary/20 text-[10px] flex items-center justify-center text-primary font-bold">2</div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant">Verify drainage structural integrity</p>
+</div>
+<button class="w-full py-3 rounded-lg bg-primary text-on-primary font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-xl">location_on</span>
+                            START INSPECTION
+                        </button>
+</div>
+<!-- Task Item 2 -->
+<div class="glass-panel rounded-xl p-5 space-y-4 opacity-70">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Security</span>
+<h4 class="font-headline-md text-lg text-on-surface">North Perimeter Fence</h4>
+</div>
+<div class="bg-surface-container-high p-2 rounded-lg text-center">
+<p class="font-label-md text-on-surface-variant font-bold">4.2</p>
+<p class="font-label-sm text-on-surface-variant text-[9px] uppercase">km away</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<p class="font-body-md text-xs">Estimated start: 14:00 PM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Edge Computing Status -->
+<section class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="relative z-10 flex items-start gap-4">
+<div class="p-3 rounded-xl bg-surface-container-highest">
+<span class="material-symbols-outlined text-primary text-3xl">memory</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-base text-on-surface">Edge Processing Active</h3>
+<p class="font-body-md text-sm text-on-surface-variant mt-1">Images are locally compressed and pre-processed for immediate validation.</p>
+<div class="mt-4 flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 shimmer"></div>
+</div>
+<span class="font-label-sm text-primary">75% Ready</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Blockchain Sync Tracking -->
+<section class="space-y-3">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">link</span>
+<h3 class="font-label-sm text-on-surface-variant uppercase tracking-widest">Immutable Ledger Sync</h3>
+</div>
+<div class="glass-panel rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div>
+<p class="font-label-md text-on-surface">Block #94,102</p>
+<p class="font-label-sm text-on-surface-variant text-[10px]">Awaiting Final Signature</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-fixed-dim animate-spin">refresh</span>
+</div>
+</section>
+</div>
+<!-- Submission Camera Interface (Hidden by default) -->
+<div class="fixed inset-0 z-[60] bg-black hidden flex-col" id="camera-overlay">
+<div class="relative flex-1 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A POV camera view from a mobile device showing a construction site for a road culvert in a lush forest. On-screen graphical overlays show green wireframe grids, GPS coordinates in lime-green text, and a digital leveling indicator. The environment is damp, natural, and rich with deep green foliage under overcast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGdzGohF-2IvA_zyhrXG4Gm1QLpK2HMqMCXnARYnVzd39Yj0R0tjxBXNJw8YJAPx5QWTyaC7USUpqcNQNLcJBOJV0ObHo3W9lLWlGY2_7FJRysM4rTx6aUGeX8Zi_k6odjF4FIMn3VUUWYKf6H6fvBfqmhDoIu85BS02dQDJdeOPiNtH008yBxpfh78gmG3pe40E-IdPzRblGOiPsem_ewAkNtsAG9uOqGU2VOCRZ0uuxsNkacGpiUyA"/>
+<!-- Camera HUD -->
+<div class="absolute inset-0 p-6 flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between items-start">
+<div class="bg-black/60 backdrop-blur-md px-3 py-1 rounded border border-white/10 flex flex-col">
+<span class="font-label-sm text-[10px] text-primary">GEOTAG_ACTIVE</span>
+<span class="font-label-sm text-white text-[10px]">45.52306° N, 122.67648° W</span>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white pointer-events-auto">
+<span class="material-symbols-outlined">flash_auto</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4">
+<div class="w-full flex justify-between items-center bg-black/40 backdrop-blur-xl p-4 rounded-xl border border-white/5 pointer-events-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<div>
+<p class="font-label-sm text-white">Object Detection</p>
+<p class="font-label-sm text-primary text-[10px]">CONCRETE_STRUCTURE (98%)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-white">info</span>
+</div>
+<div class="flex items-center justify-around w-full py-4 pointer-events-auto">
+<button class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white" onclick="closeCamera()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<button class="w-20 h-20 rounded-full border-[6px] border-white flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-primary/80 active:bg-primary transition-colors"></div>
+</button>
+<button class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
+<span class="material-symbols-outlined">image</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-6 w-16 h-16 rounded-full bg-primary-container text-on-primary-container shadow-2xl flex items-center justify-center z-40 transition-transform active:scale-90 ring-4 ring-background" onclick="openCamera()">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add_a_photo</span>
+</button>
+<!-- Navigation Shell (BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 right-0 h-20 bg-surface-variant/60 backdrop-blur-3xl px-8 flex items-center justify-between z-50">
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-[10px]">DASHBOARD</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-sm text-[10px]">PROJECT MAP</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-[10px]">BUDGET</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-[10px]">SETTINGS</span>
+</div>
+</nav>
+</main>
+<script>
+        function unlockApp() {
+            const auth = document.getElementById('auth-screen');
+            const main = document.getElementById('main-content');
+            
+            auth.style.transform = 'translateY(-100%)';
+            auth.style.opacity = '0';
+            
+            setTimeout(() => {
+                auth.classList.add('hidden');
+                main.classList.remove('opacity-0');
+                main.classList.add('opacity-100');
+            }, 600);
+        }
+
+        function openCamera() {
+            const camera = document.getElementById('camera-overlay');
+            camera.classList.remove('hidden');
+            camera.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCamera() {
+            const camera = document.getElementById('camera-overlay');
+            camera.classList.add('hidden');
+            camera.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Simulate some data flux
+        setInterval(() => {
+            const lat = document.querySelector('.text-white.text-\\[10px\\]');
+            if(lat) {
+                const baseLat = 45.52306;
+                const randomShift = (Math.random() - 0.5) * 0.0001;
+                lat.textContent = `${(baseLat + randomShift).toFixed(5)}° N, 122.67648° W`;
+            }
+        }, 3000);
+    </script>
+</body></html>

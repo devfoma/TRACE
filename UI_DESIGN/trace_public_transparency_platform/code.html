@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE | Government Infrastructure Transparency</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffd6f8",
+                    "inverse-primary": "#416900",
+                    "surface-container-highest": "#32362a",
+                    "inverse-on-surface": "#2d3226",
+                    "on-secondary-fixed-variant": "#364e03",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffa9fa",
+                    "secondary": "#b3d17a",
+                    "tertiary-container": "#ff90fd",
+                    "on-secondary": "#243600",
+                    "on-primary": "#1f3700",
+                    "surface-container": "#1c2116",
+                    "surface-tint": "#91db2a",
+                    "on-tertiary-container": "#7d1883",
+                    "on-background": "#e0e5d2",
+                    "inverse-surface": "#e0e5d2",
+                    "secondary-fixed-dim": "#b3d17a",
+                    "on-surface": "#e0e5d2",
+                    "on-tertiary-fixed-variant": "#7b1480",
+                    "on-surface-variant": "#c1cab0",
+                    "secondary-fixed": "#ceee93",
+                    "primary-fixed-dim": "#91db2a",
+                    "on-primary-fixed": "#102000",
+                    "secondary-container": "#385005",
+                    "primary-container": "#84cc16",
+                    "surface-bright": "#363b2e",
+                    "background": "#10150a",
+                    "surface-container-lowest": "#0b1006",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed": "#131f00",
+                    "tertiary": "#ffc1f9",
+                    "surface-dim": "#10150a",
+                    "surface-container-high": "#272c20",
+                    "primary": "#9ee939",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#37003b",
+                    "surface-variant": "#32362a",
+                    "surface": "#10150a",
+                    "on-primary-fixed-variant": "#304f00",
+                    "on-tertiary": "#5a005f",
+                    "outline-variant": "#424936",
+                    "on-secondary-container": "#a5c36d",
+                    "surface-container-low": "#181d12",
+                    "primary-fixed": "#acf847",
+                    "outline": "#8b947d",
+                    "on-error": "#690005",
+                    "on-primary-container": "#315200"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "glass-padding": "24px",
+                    "section-gap": "48px",
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-xl": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "headline-lg": ["Outfit"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #10150a;
+            color: #e0e5d2;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(50, 54, 42, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-panel-accent {
+            background: rgba(132, 204, 22, 0.05);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+
+        .topographical-overlay {
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero-floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pulse-lime {
+            box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(132, 204, 22, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); }
+        }
+
+        .nav-link-hover:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #84cc16;
+            transition: width 0.3s ease;
+        }
+        .nav-link-hover:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+<!-- Top Navigation (Shell Implementation) -->
+<header class="fixed top-0 left-0 right-0 z-[100] transition-all duration-300 bg-surface-variant/40 backdrop-blur-3xl border-b border-white/10 h-20 flex items-center px-container-padding">
+<div class="max-w-7xl mx-auto w-full flex justify-between items-center">
+<!-- Logo Section -->
+<div class="flex items-center gap-3">
+<span class="font-headline-md text-headline-md font-black text-primary tracking-tighter">TRACE</span>
+<div class="h-6 w-[1px] bg-white/20 hidden md:block"></div>
+<span class="hidden md:block text-label-md font-label-md text-on-surface-variant/70 uppercase tracking-widest">Public Oversight</span>
+</div>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-base">
+<a class="px-4 py-2 relative text-primary font-label-md text-label-md border-b-2 border-primary pb-1" href="#">Projects</a>
+<a class="px-4 py-2 relative text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md nav-link-hover" href="#">Transparency Index</a>
+<a class="px-4 py-2 relative text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md nav-link-hover" href="#">About Us</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md hidden sm:block" href="#">Login</a>
+<button class="bg-primary px-6 py-2.5 rounded-full text-on-primary font-label-md text-label-md font-bold transition-transform hover:scale-105 active:scale-95 flex items-center gap-2">
+                    Support
+                    <span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<main class="relative pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden px-container-padding">
+<!-- Topographical Background Layer -->
+<div class="absolute inset-0 z-0 topographical-overlay flex items-center justify-center">
+<div class="w-full h-full bg-cover opacity-30" data-alt="An abstract, intricate topographical map pattern rendered in glowing thin neon green lines against a deep black void. The lines represent elevation contours that look like liquid flowing waves, creating a sense of natural depth and complex data visualization. Cinematic lighting illuminates parts of the lines, creating a high-trust professional tech aesthetic for a government portal." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7JdsqwqFAfH82KM6gHOSnywWy00saCECrkrMCmsLs8eLxfGCNiV4tYIMVsqnt3cyuGe5a0hdh8EfJP2jJG-Kbgcx6Qarbm80WeQF0hstU__gjlGS2oiXg10gqbJz3pHCmHlaix1QKeexrCW7nAAKb5Y4uympz888OJqXHmDx-xd8erHn_kDf74QmDo2Zue1hNReMAarUpWpMmAI1QC1mcmj5Uo5o56-zatbY5_dFpUtYsDeDjDV-iOQ')"></div>
+</div>
+<!-- Content Grid -->
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10 py-section-gap">
+<!-- Headline Content -->
+<div class="flex flex-col justify-center space-y-8 animate-in fade-in slide-in-from-left duration-1000">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 w-fit">
+<span class="w-2 h-2 rounded-full bg-primary pulse-lime"></span>
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-widest">Live National Monitor</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white max-w-xl leading-[1.1]">
+                        TRACE: Empowering <span class="text-primary">Accountability</span> through Transparency
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant/80 max-w-lg">
+                        Real-time tracking of government infrastructure projects across Nigeria. Access visual data, funding milestones, and progress audits at your fingertips.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-xl font-headline-md text-body-md font-bold transition-all hover:brightness-110 hover:shadow-[0_0_20px_rgba(132,204,22,0.3)] active:scale-95">
+                            Explore Projects
+                        </button>
+<button class="border border-outline-variant text-on-surface-variant px-8 py-4 rounded-xl font-headline-md text-body-md font-bold transition-all hover:bg-white/5">
+                            How It Works
+                        </button>
+</div>
+<div class="pt-8 flex items-center gap-6">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-background overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a senior government auditor, wearing a crisp suit, looking confident and trustworthy. The lighting is soft and corporate, set against a blurred modern architectural background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3EoLd1ZKGyDlKNzk4mWj38VAzUBnUoru1jJQLWKaMd8IWllO6Tb5Ve3Sls4lsvFMrd-b39aOmEfQ7IbwaLlFk7g8Mg60aF_FvvvkB57AbCXgYIQXAdBinpRVFsF4gDguWz5Ue0uPNvGh1G5bElU46PUBI69k7D4t-1ylIaYxHG4qGSHeQ58rQd_135VSGQYpDgP35EHubu-MshbEMUquD-laCDUORW-BpvYC_Yef_TwZ-By6bn8pFTw"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-background overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-quality close-up of a female civil engineer wearing a white hardhat and reflective vest, smiling professionally. Bright daylight and a clean construction site background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArfwUfLxjkjHZBlVjkIucxMoHDelsSPkWI4T9MuHkSM13g6DPtO0p3k46fbn8z4nlSOrjj8pxqF2C1huxpL-B8sSi7dxwwqFXxG08PON0kbnj1Nc8XQGsTeYaedpa3WEWDIZgycrgseRr6EeU59Xwgzfkym4IoP_4Ew6HVI7txzgtKov-GsfZ7eh9V7ts2XxXgE1QYnr6xjxc5_uA08JPVsR7e8WOnLYprtD_gQNNXs8MWy0_XGWWcnA"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-background overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a diverse young professional man representing public data scientists, with a soft studio lighting setup and a neutral gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6SwhvEp2YaF2qYA5RM_xhqhroszJZv_TxLHLXMDJfHicBhxOkly9Zrai66wpDei_VgKdSfH0GMxzFPXVe-lpq-C38-5hEGQKcF5hL7wBbEhjhSAOYMZ4YZFYRgTdIEjKIQFJOmHMDOiq5qnDFdB4GumcJnh8EGAEBE7tWVOhrU24aFYsL1bYY1ywN-q1pFyRMK086DJtf7FuKruO_pZLuL8DbluHdtxV10925ixsz2Dkg4kO5_zCU-Q"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-background bg-surface-container flex items-center justify-center">
+<span class="text-[10px] font-bold text-on-surface">+12k</span>
+</div>
+</div>
+<p class="text-label-md text-on-surface-variant/60 italic">Trusted by thousands of citizens &amp; auditors</p>
+</div>
+</div>
+<!-- Visual Element / Floating Cards -->
+<div class="relative min-h-[400px] lg:min-h-0 flex items-center justify-center lg:justify-end">
+<!-- Central Glow -->
+<div class="absolute w-[300px] h-[300px] bg-primary/20 rounded-full blur-[120px] -z-10 animate-pulse"></div>
+<!-- Floating Cards Wrapper -->
+<div class="relative w-full max-w-md aspect-square">
+<!-- Card 1: Projects -->
+<div class="absolute top-0 right-0 glass-panel p-6 rounded-[32px] w-56 hero-floating shadow-2xl z-20" style="animation-delay: 0s;">
+<div class="flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<span class="text-headline-md font-headline-md text-white">1,284</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Active Projects</span>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2">
+<div class="bg-primary h-full rounded-full w-[75%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: Funds -->
+<div class="absolute top-1/2 -left-8 -translate-y-1/2 glass-panel-accent p-6 rounded-[32px] w-64 hero-floating shadow-2xl z-30" style="animation-delay: 1.5s;">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-primary">payments</span>
+</div>
+<span class="text-label-sm font-bold text-primary">+12.4%</span>
+</div>
+<span class="text-headline-md font-headline-md text-white">₦42.8B</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Funds Disbursed</span>
+</div>
+</div>
+<!-- Card 3: Audits -->
+<div class="absolute bottom-4 right-4 glass-panel p-6 rounded-[32px] w-48 hero-floating shadow-2xl z-10" style="animation-delay: 3s;">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary-fixed">verified</span>
+<span class="text-label-sm font-label-sm text-primary-fixed">VERIFIED</span>
+</div>
+<span class="text-headline-md font-headline-md text-white">98%</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Audit Completion</span>
+</div>
+</div>
+<!-- Decorative Map Hint -->
+<div class="absolute inset-0 border border-white/5 rounded-full -m-12 flex items-center justify-center">
+<div class="w-full h-full opacity-20 rotate-12">
+<span class="material-symbols-outlined text-[300px] text-white/5 select-none" style="font-variation-settings: 'FILL' 1;">public</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Content Section: Bento Grid -->
+<section class="max-w-7xl mx-auto px-container-padding py-section-gap">
+<div class="flex justify-between items-end mb-12">
+<div class="space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-white">Project Spotlight</h2>
+<p class="text-body-md text-on-surface-variant max-w-md">Highlighting major infrastructure milestones across the six geopolitical zones.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 group">
+                    View Archive 
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Large Spotlight Card -->
+<div class="md:col-span-2 relative group overflow-hidden rounded-[32px] aspect-[16/9] md:aspect-auto">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A wide panoramic aerial view of a state-of-the-art solar farm in a lush Nigerian savannah. Thousands of solar panels glisten under a golden sunset, with high-tension power lines receding into the horizon. Deep green tones mixed with tech-lime lighting accents, radiating high sustainability and government investment vibes." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAA2dHA9NCRQIkO0eD4nnyI23gaqivNqK2aq0NvaktSYJm0cquvEEOPIpQdDuvgoaZ9f2L9tKBZgAr1e28P0KFPihdrEiXKtULkfr1hLFxuFhCQJjHQMLBORuRuzd_NSSItQHBHY_-GufATyBCy_RsqPFq-ZNE2PSMXHPbB7UlAXGkyBV0y6drh6WgBxByjnQ1OukfUSOLGmVYMPCbBO_YoNYX2zlWes68J9ZKrvyDeiwESUgU7v_4pOA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="flex gap-2 mb-3">
+<span class="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold">ENERGY</span>
+<span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-white text-[10px] font-bold">KANO STATE</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Northern Solar Initiative Phase II</h3>
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant/60">PROGRESS</span>
+<span class="text-body-md font-bold text-primary">82%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant/60">INVESTMENT</span>
+<span class="text-body-md font-bold text-white">₦12.5B</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Feature 1 -->
+<div class="glass-panel p-6 rounded-[32px] flex flex-col justify-between group hover:border-primary/50 transition-colors">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">directions_railway</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Lagos-Ibadan Rail Audit</h3>
+<p class="text-body-md text-on-surface-variant">Continuous maintenance monitoring and passenger throughput tracking for the Southwest corridor.</p>
+</div>
+<div class="pt-6 border-t border-white/5 flex justify-between items-center">
+<span class="text-label-md text-primary">Real-time status</span>
+<div class="flex gap-1">
+<div class="w-1 h-1 rounded-full bg-primary"></div>
+<div class="w-1 h-1 rounded-full bg-primary/40"></div>
+<div class="w-1 h-1 rounded-full bg-primary/40"></div>
+</div>
+</div>
+</div>
+<!-- Side Feature 2 -->
+<div class="glass-panel p-6 rounded-[32px] flex flex-col justify-between group hover:border-primary/50 transition-colors">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Delta Clean Water Port</h3>
+<p class="text-body-md text-on-surface-variant">Tracking the construction of desalinization plants and deep-water ports in the Niger Delta region.</p>
+</div>
+<div class="pt-6 border-t border-white/5 flex justify-between items-center">
+<span class="text-label-md text-primary">60 Days to Launch</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">schedule</span>
+</div>
+</div>
+<!-- Bottom Row Detail -->
+<div class="md:col-span-2 glass-panel p-8 rounded-[32px] flex flex-col md:flex-row gap-8 items-center border-l-4 border-l-primary">
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-white mb-2">Citizen Reporting API</h3>
+<p class="text-body-md text-on-surface-variant">Developers can now integrate TRACE real-time data into their own transparency dashboards and investigative journalism tools.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined">terminal</span>
+                            Read Docs
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Partners / Trust Bar -->
+<section class="py-section-gap border-t border-white/5 mt-12">
+<div class="max-w-7xl mx-auto px-container-padding text-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant/50 uppercase tracking-[0.2em] mb-8 block">Supported by Global Transparency Partners</span>
+<div class="flex flex-wrap justify-center gap-12 opacity-30 grayscale transition-all hover:grayscale-0">
+<div class="flex items-center gap-2 font-bold text-xl"><span class="material-symbols-outlined">account_balance</span> MINISTRY OF WORKS</div>
+<div class="flex items-center gap-2 font-bold text-xl"><span class="material-symbols-outlined">foundation</span> WORLD BANK</div>
+<div class="flex items-center gap-2 font-bold text-xl"><span class="material-symbols-outlined">security</span> EFCC AUDIT</div>
+<div class="flex items-center gap-2 font-bold text-xl"><span class="material-symbols-outlined">diversity_3</span> NIGERIAN SOCIETY OF ENGINEERS</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Section -->
+<footer class="bg-surface-container-lowest py-20 px-container-padding mt-section-gap">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-2 space-y-6">
+<span class="font-headline-md text-headline-md font-black text-primary">TRACE</span>
+<p class="text-body-md text-on-surface-variant max-w-sm">The leading independent digital portal for monitoring government infrastructure expenditure and progress in Nigeria. Building trust through open data.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-white uppercase text-sm tracking-widest">Platform</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Project Map</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Transparency Index</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Audit Reports</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Funding Tracker</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-white uppercase text-sm tracking-widest">Legal</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Freedom of Information</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">API License</a>
+</nav>
+</div>
+</div>
+<div class="max-w-7xl mx-auto border-t border-white/5 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-label-sm text-on-surface-variant/50">© 2024 Federal Republic of Nigeria - TRACE Portal. All rights reserved.</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-sm text-primary">System Status: Optimal</span>
+</div>
+</div>
+</footer>
+<!-- Interactive Topographic Animation Layer (Shader or Similar Atmospheric Effect) -->
+<div class="fixed inset-0 -z-50 pointer-events-none overflow-hidden">
+<div class="absolute w-[800px] h-[800px] bg-primary/5 rounded-full blur-[200px] -top-1/4 -right-1/4 animate-pulse" style="animation-duration: 8s;"></div>
+<div class="absolute w-[600px] h-[600px] bg-primary/3 rounded-full blur-[150px] -bottom-1/4 -left-1/4 animate-pulse" style="animation-duration: 12s;"></div>
+</div>
+<script>
+        // Simple scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('h-16', 'bg-surface-variant/80');
+                header.classList.remove('h-20', 'bg-surface-variant/40');
+            } else {
+                header.classList.remove('h-16', 'bg-surface-variant/80');
+                header.classList.add('h-20', 'bg-surface-variant/40');
+            }
+        });
+
+        // Hover effect for glass cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

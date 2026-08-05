@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Project Deep-Dive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ffc1f9",
+                        "on-secondary-container": "#a5c36d",
+                        "on-tertiary-container": "#7d1883",
+                        "surface-variant": "#32362a",
+                        "on-surface-variant": "#c1cab0",
+                        "error-container": "#93000a",
+                        "primary": "#9ee939",
+                        "on-tertiary-fixed": "#37003b",
+                        "on-surface": "#e0e5d2",
+                        "on-secondary-fixed-variant": "#364e03",
+                        "surface-container-highest": "#32362a",
+                        "surface-container": "#1c2116",
+                        "on-error": "#690005",
+                        "secondary-container": "#385005",
+                        "error": "#ffb4ab",
+                        "background": "#10150a",
+                        "secondary-fixed": "#ceee93",
+                        "on-primary-fixed": "#102000",
+                        "surface-bright": "#363b2e",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e0e5d2",
+                        "surface": "#10150a",
+                        "inverse-primary": "#416900",
+                        "surface-tint": "#91db2a",
+                        "surface-container-high": "#272c20",
+                        "tertiary-container": "#ff90fd",
+                        "outline": "#8b947d",
+                        "primary-fixed": "#acf847",
+                        "on-tertiary": "#5a005f",
+                        "surface-container-low": "#181d12",
+                        "on-background": "#e0e5d2",
+                        "on-primary-fixed-variant": "#304f00",
+                        "secondary": "#b3d17a",
+                        "on-primary-container": "#315200",
+                        "tertiary-fixed": "#ffd6f8",
+                        "on-primary": "#1f3700",
+                        "on-secondary-fixed": "#131f00",
+                        "outline-variant": "#424936",
+                        "inverse-on-surface": "#2d3226",
+                        "on-tertiary-fixed-variant": "#7b1480",
+                        "on-secondary": "#243600",
+                        "tertiary-fixed-dim": "#ffa9fa",
+                        "surface-container-lowest": "#0b1006",
+                        "primary-container": "#84cc16",
+                        "surface-dim": "#10150a",
+                        "primary-fixed-dim": "#91db2a",
+                        "secondary-fixed-dim": "#b3d17a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "glass-padding": "24px",
+                        "gutter": "24px",
+                        "container-padding": "32px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Outfit"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #022c22; /* Level 0 Base override as per style guide for visual effect, though surface-dim is also dark green */
+        }
+        .glass-panel {
+            background-color: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-active {
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+        .animate-pulse-lime {
+            animation: pulse-lime 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-lime {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen overflow-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface/40 backdrop-blur-3xl fixed top-0 w-full z-50 border-b border-white/10 flex justify-between items-center px-gutter py-4 w-full h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">TRACE</span>
+<div class="ml-8 hidden md:flex items-center bg-surface-container/50 border border-white/10 rounded-full px-4 py-2 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none text-on-surface focus:ring-0 w-64 text-sm outline-none" placeholder="Search projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:bg-primary/10 transition-all rounded-full p-2 active:scale-95 duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-primary/10 transition-all rounded-full p-2 active:scale-95 duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/30">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a government infrastructure project manager. The lighting is soft and corporate. The individual is wearing a dark suit with a subtle green tie. The background is a slightly blurred, modern office setting. The mood is serious and competent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv-uR32KH15FIrVIpWxas14O5GOKYsY_xP2M2mqq-ZTtFcSSjJfBW0QGixgiupswd_tEcDk2FVAoQ9NYRFJHFMDTK3Y3K5SOifhxexQ0VYdfHE9sLdLun671b7NGOyGAGV6n9UbdaoOuupVvDOiePtiEMLtnA7B_8VUHiyAt01As8NxQBY8NLl3e-Fg-9s4ohK_pHO3M5ETpvdc7aslgYOq9vfhuTmlHSuz-CZV6-O-ag8tNzlLuSXtw"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Suppressed for Task-Focused Deep-Dive, keeping a slim "Back" indicator instead to represent focus) -->
+<!-- Main Content Area -->
+<main class="pt-16 h-screen flex w-full">
+<!-- Left: Geospatial View (Canvas) -->
+<div class="flex-1 relative bg-surface-container-lowest overflow-hidden h-full">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A highly detailed, top-down satellite view of a large-scale government infrastructure construction site. The image shows active earthmoving equipment, fresh concrete foundations, and surrounding dense forest terrain. The color grading emphasizes deep greens and earthy browns. Overlay elements suggest a digital, high-tech interface analyzing the terrain." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKvQkeOU3jE-shZenJrT0M8n0fJX62SHzNW7hTD7sT2lyy-3G2KLj1-voBxBH0OaWLjO1svoKOvrmRPfInBJwtEyAm79N0JMzIKAJreGLhamjFDxQhbMro1__t595x-XtRzV8mdAqjmF2MoyumcaN3VomLFiplL0ASYNfoundwm1aADHrZANGs6Tb5bnbtfZVBXgem_5KBnyheuaE-tcDNWWtsjt6Lk8FqI4-p3jo6KrHMo3AoKAUwjw')"></div>
+<!-- Map Controls / HUD -->
+<div class="absolute top-6 left-6 flex flex-col gap-4">
+<button class="glass-panel p-3 rounded-full hover:bg-surface-variant/50 transition-colors flex items-center justify-center text-on-surface active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="glass-panel rounded-xl p-4 flex flex-col gap-2">
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined">zoom_in</span></button>
+<div class="w-full h-px bg-white/10"></div>
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined">zoom_out</span></button>
+<div class="w-full h-px bg-white/10"></div>
+<button class="text-primary"><span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">layers</span></button>
+</div>
+</div>
+<!-- Geospatial Data Overlays -->
+<div class="absolute bottom-12 left-12 glass-panel p-6 rounded-2xl w-80 glass-panel-active">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sector Alpha-4</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Excavation Phase</p>
+</div>
+<div class="w-3 h-3 rounded-full bg-primary animate-pulse-lime mt-2"></div>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="text-on-surface-variant">Soil Stability</span>
+<span class="text-primary">94%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[94%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="text-on-surface-variant">Water Table Variance</span>
+<span class="text-secondary">Normal</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/3"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Markers -->
+<div class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="bg-primary/20 p-2 rounded-full border border-primary/50 animate-pulse">
+<div class="w-4 h-4 bg-primary rounded-full"></div>
+</div>
+<div class="mt-2 glass-panel px-3 py-1 rounded-full text-xs font-semibold text-primary">Heavy Machinery Active</div>
+</div>
+</div>
+<!-- Right: AI Health & Reports Panel -->
+<div class="w-[480px] h-full glass-panel border-l border-white/10 border-y-0 border-r-0 flex flex-col z-10">
+<!-- Header -->
+<div class="p-glass-padding border-b border-white/10">
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 rounded-full bg-[#d9f99d]/10 border border-[#d9f99d] text-[#d9f99d] text-xs font-bold uppercase tracking-wider">In Progress</span>
+<span class="text-on-surface-variant font-label-md text-label-md">ID: INFRA-2024-88</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Northern Aqueduct Extension</h1>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                    Region 7, Forestry Reserve Edge
+                </p>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-glass-padding space-y-section-gap">
+<!-- AI Health Score -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">psychology</span>
+                        AI Project Health
+                    </h3>
+<div class="bg-surface-container/30 border border-white/5 rounded-2xl p-6 flex items-center justify-between">
+<div>
+<div class="text-5xl font-headline-xl text-primary font-bold mb-1">92<span class="text-2xl text-on-surface-variant">/100</span></div>
+<p class="font-body-md text-body-md text-on-surface">Optimal Trajectory</p>
+</div>
+<div class="w-24 h-24 relative">
+<!-- Circular Progress Placeholder -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#1c2116" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="#84cc16" stroke-dasharray="283" stroke-dashoffset="22" stroke-width="8"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center material-symbols-outlined text-primary text-3xl">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Sustainability Metrics -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">energy_savings_leaf</span>
+                        Environmental Impact
+                    </h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container/30 border border-white/5 rounded-xl p-4">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">co2</span>
+<div class="font-headline-md text-headline-md text-on-surface mb-1">-14%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Carbon Offset vs Baseline</div>
+</div>
+<div class="bg-surface-container/30 border border-white/5 rounded-xl p-4">
+<span class="material-symbols-outlined text-on-surface-variant mb-2">water_drop</span>
+<div class="font-headline-md text-headline-md text-on-surface mb-1">88%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Water Reclamation Rate</div>
+</div>
+<div class="bg-surface-container/30 border border-white/5 rounded-xl p-4 col-span-2 flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Flora Disturbance Limit</div>
+<div class="font-headline-md text-headline-md text-on-surface">Safe Margin</div>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">check_circle</span>
+</div>
+</div>
+</section>
+<!-- Live Field Reports -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface text-sm">history_edu</span>
+                        Live Field Reports
+                    </h3>
+<div class="space-y-4 relative before:absolute before:inset-y-0 before:left-[15px] before:w-px before:bg-white/10">
+<!-- Report 1 -->
+<div class="relative pl-10">
+<div class="absolute left-2 top-1 w-3 h-3 rounded-full bg-primary border-2 border-[#064e3b]"></div>
+<div class="bg-surface-container/30 border border-white/5 rounded-xl p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Geotech Survey Complete</span>
+<span class="text-xs text-on-surface-variant">10:42 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-3">Core samples extracted from Sector Alpha-4 indicate stable bedrock depth at 14m. Clear for deep foundation pouring.</p>
+<div class="flex items-center gap-2">
+<img alt="Engineer avatar" class="w-6 h-6 rounded-full object-cover" data-alt="A small, circular avatar portrait of a female geotechnical engineer wearing a white hard hat and safety vest. The background is a blurred outdoor construction setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_Qa2s4XsGv6gN4GSp-QtjRrTHyTQzmHZIXVhLQzi51iF6mObtsIn_7aTtRI4XLr84DqEuaRopSz9ZMXgTW_55kTgr6MfPyZZ_CmLa80ccndCAA5HfGSsKDxSGn6RZ5yF6ABm_i0EdBFmmcaHxk8gAeJ_Erm6gtYdY-AkMGj902peITJW1WYGGcIBJOFLwkR9MvI15GhPjNksu3HLggRs9aIVKlN-6zZKPQVxP9KRoz30PExr_h9EbjQ"/>
+<span class="text-xs text-on-surface-variant">Dr. E. Vance</span>
+</div>
+</div>
+</div>
+<!-- Report 2 -->
+<div class="relative pl-10">
+<div class="absolute left-2 top-1 w-3 h-3 rounded-full bg-surface-variant border-2 border-[#064e3b]"></div>
+<div class="bg-surface-container/30 border border-white/5 rounded-xl p-4 opacity-75">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Equipment Mobilization</span>
+<span class="text-xs text-on-surface-variant">08:15 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Heavy excavators arrived on site. Noise mitigation protocols active per environmental guidelines.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Action -->
+<div class="p-6 border-t border-white/10 bg-surface/50">
+<button class="w-full bg-[#84cc16] text-[#102000] font-bold py-3 px-6 rounded-lg hover:shadow-[0_0_15px_rgba(132,204,22,0.4)] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_chart</span>
+                    Generate Impact Report
+                </button>
+</div>
+</div>
+</main>
+</body></html>

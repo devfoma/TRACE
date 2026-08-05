@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Auditor Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#18362c",
+                      "outline": "#8e9379",
+                      "surface-container-lowest": "#0a0f0e",
+                      "tertiary-fixed": "#c2ecd6",
+                      "tertiary-fixed-dim": "#a7d0bb",
+                      "primary": "#ffffff",
+                      "secondary-fixed": "#c8eadb",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#c4c9ac",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#313635",
+                      "tertiary-container": "#c2ecd6",
+                      "surface-bright": "#353a39",
+                      "primary-fixed": "#c3f400",
+                      "on-surface": "#dfe3e1",
+                      "on-tertiary-container": "#466c5b",
+                      "on-tertiary-fixed-variant": "#284e3e",
+                      "on-primary": "#283500",
+                      "surface-container": "#1c2120",
+                      "on-tertiary": "#103728",
+                      "background": "#101413",
+                      "surface-tint": "#abd600",
+                      "on-tertiary-fixed": "#002115",
+                      "on-secondary-container": "#9bbcaf",
+                      "surface-container-high": "#262b2a",
+                      "on-primary-container": "#556d00",
+                      "inverse-primary": "#506600",
+                      "primary-fixed-dim": "#abd600",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#2d3130",
+                      "tertiary": "#ffffff",
+                      "surface": "#101413",
+                      "outline-variant": "#444933",
+                      "primary-container": "#c3f400",
+                      "on-secondary-fixed": "#012018",
+                      "on-secondary-fixed-variant": "#2f4d42",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "secondary": "#adcec0",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#dfe3e1",
+                      "surface-dim": "#101413",
+                      "secondary-fixed-dim": "#adcec0",
+                      "surface-variant": "#313635",
+                      "on-primary-fixed": "#161e00",
+                      "secondary-container": "#2f4d42",
+                      "surface-container-low": "#181c1c",
+                      "on-background": "#dfe3e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "touch-target-min": "44px",
+                      "margin-mobile": "20px",
+                      "gutter-mobile": "12px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg": [
+                              "Sora"
+                      ],
+                      "headline-xl": [
+                              "Sora"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #06261D;
+            background-image: radial-gradient(circle at top left, rgba(195, 244, 0, 0.05), transparent 40%),
+                              radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.02), transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .glass-well {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Hide scrollbar for clean horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md bg-background pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-3xl border-b border-white/10">
+<div class="flex justify-between items-center px-margin-mobile h-touch-target-min">
+<button class="text-primary hover:bg-white/5 active:scale-95 transition-transform p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tighter">TRACE</h1>
+<button class="text-primary hover:bg-white/5 active:scale-95 transition-transform p-1 rounded-full flex items-center justify-center overflow-hidden w-8 h-8">
+<img class="object-cover w-full h-full rounded-full" data-alt="A macro photography shot of a pristine, dewy green leaf in a dark, atmospheric forest setting, evoking a sense of organic high-tech luxury and environmental purity. The lighting is moody and cinematic, highlighting the intricate vein structures. The overall color palette relies on deep emerald greens, stark blacks, and a vibrant, luminescent lime green accent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd7qmAlTFY58Hcu2hls_BYunt3j_UDYKYw42h2d77yVL3T_DrUkvxdpk-fGtVOZnE-XUQRxDHFqvouausi1mbbUoc9wfizN9sqk35xXbXOGzM9l32klRAM4cgcuXVsa6zhBoOsRrIU_1dfwG-kE2yfz5MzHrvM_tr-Or5ORPjv2K5s5qIKTIk21VlnnwwgbZcKHPUtFYCptNM415JYsAihvd4tQKJahhvvfRHwSq5b7PB9xAZvv4q4sA"/>
+</button>
+</div>
+</header>
+<main class="pt-[80px] px-margin-mobile flex flex-col gap-stack-lg">
+<!-- Dashboard Header -->
+<section class="flex flex-col gap-stack-sm pt-4">
+<p class="font-label-md text-label-md text-primary-fixed">AUDITOR DASHBOARD</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time analysis of active projects and financial flows.</p>
+</section>
+<!-- Key Metrics Cards (Single Column) -->
+<section class="flex flex-col gap-stack-md">
+<!-- Metric 1: Allocated Budget -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-fixed/5 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Budget Evaluated</span>
+<span class="material-symbols-outlined text-primary-fixed/80" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex flex-col z-10">
+<span class="font-headline-xl text-headline-xl text-primary">$4.2M</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm text-primary-fixed">+12% vs last quarter</span>
+</div>
+</div>
+</div>
+<!-- Metric 2: Audit Completion -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-2 relative overflow-hidden">
+<div class="flex justify-between items-start z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Projects Audited</span>
+<span class="material-symbols-outlined text-secondary" data-icon="assignment_turned_in">assignment_turned_in</span>
+</div>
+<div class="flex flex-col z-10 gap-3">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary">68</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 120</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 relative overflow-hidden shadow-[0_0_8px_rgba(195,244,0,0.1)]">
+<div class="bg-primary-fixed h-1.5 rounded-full w-[56%] shadow-[0_0_12px_rgba(195,244,0,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Metric 3: Fraud Flags -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-2 relative overflow-hidden border-l border-l-error/30">
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-error/5 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Anomalies Detected</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex flex-col z-10">
+<span class="font-headline-xl text-headline-xl text-primary">3</span>
+<span class="font-label-sm text-label-sm text-error/80 mt-1">Requires immediate review</span>
+</div>
+</div>
+</section>
+<!-- AI Integrity Alerts -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-lg text-headline-lg text-primary">AI Integrity Alerts</h3>
+<button class="font-label-sm text-label-sm text-primary-fixed flex items-center gap-1 hover:text-primary transition-colors">
+                    View All <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Horizontal Scrollable Alert Cards -->
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-4 snap-x">
+<!-- Alert 1 (High Risk) -->
+<div class="glass-card rounded-xl p-4 min-w-[280px] snap-center flex flex-col gap-4 border-l-2 border-l-primary-fixed shadow-[0_4px_24px_rgba(195,244,0,0.05)]">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 bg-primary-fixed/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed" data-icon="policy">policy</span>
+<span class="font-label-sm text-label-sm text-primary-fixed">High Risk</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2h ago</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-medium">Vendor Duplicate Invoice</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm line-clamp-2">AI detected structural similarities in two invoices submitted by EcoTech Solutions.</p>
+</div>
+<button class="bg-primary-fixed/10 text-primary-fixed border border-primary-fixed/20 hover:bg-primary-fixed/20 font-label-md text-label-md py-2 rounded-lg transition-colors w-full mt-auto">
+                        Review Case
+                    </button>
+</div>
+<!-- Alert 2 (Medium Risk) -->
+<div class="glass-card rounded-xl p-4 min-w-[280px] snap-center flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 bg-secondary/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="info">info</span>
+<span class="font-label-sm text-label-sm text-secondary">Medium Risk</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5h ago</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-medium">Budget Variance</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm line-clamp-2">Project Alpha is trending 15% over allocated material budget for Q3.</p>
+</div>
+<button class="glass-well text-on-surface hover:text-primary font-label-md text-label-md py-2 rounded-lg transition-colors w-full mt-auto">
+                        View Details
+                    </button>
+</div>
+<!-- Alert 3 (Low Risk) -->
+<div class="glass-card rounded-xl p-4 min-w-[280px] snap-center flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 bg-on-surface-variant/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="update">update</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Low Risk</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1d ago</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-medium">Delayed Reporting</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm line-clamp-2">3 field teams have not submitted their weekly sustainability logs.</p>
+</div>
+<button class="glass-well text-on-surface hover:text-primary font-label-md text-label-md py-2 rounded-lg transition-colors w-full mt-auto">
+                        View Details
+                    </button>
+</div>
+</div>
+</section>
+<!-- Recent Audits List (Bento-style items) -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="font-headline-lg text-headline-lg text-primary">Recent Audits</h3>
+<div class="flex flex-col gap-3">
+<!-- Audit Item 1 -->
+<div class="glass-well p-3 rounded-xl flex items-center gap-4 active:scale-[0.98] transition-transform">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="forest">forest</span>
+</div>
+<div class="flex-grow min-w-0 flex flex-col justify-center">
+<h4 class="font-body-md text-body-md text-primary truncate">Reforestation Initiative A</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">ID: 884-X • Compliant</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Audit Item 2 -->
+<div class="glass-well p-3 rounded-xl flex items-center gap-4 active:scale-[0.98] transition-transform">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="water_drop">water_drop</span>
+</div>
+<div class="flex-grow min-w-0 flex flex-col justify-center">
+<h4 class="font-body-md text-body-md text-primary truncate">Urban Water System Upgr...</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">ID: 291-B • Pending Review</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/40 backdrop-blur-[40px] border-t border-white/5 shadow-lg hidden md:hidden flex justify-around items-center px-4 pb-4 pt-2" style="display: flex;">
+<button class="flex flex-col items-center justify-center bg-primary-container/20 text-primary-fixed rounded-full px-4 py-1 hover:text-primary active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-sm text-label-sm mt-1">Projects</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">Reports</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

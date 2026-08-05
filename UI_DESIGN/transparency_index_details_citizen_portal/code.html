@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Transparency Index</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#ffc1f9",
+                    "on-secondary-container": "#a5c36d",
+                    "on-tertiary-container": "#7d1883",
+                    "surface-variant": "#32362a",
+                    "on-surface-variant": "#c1cab0",
+                    "error-container": "#93000a",
+                    "primary": "#9ee939",
+                    "on-tertiary-fixed": "#37003b",
+                    "on-surface": "#e0e5d2",
+                    "on-secondary-fixed-variant": "#364e03",
+                    "surface-container-highest": "#32362a",
+                    "surface-container": "#1c2116",
+                    "on-error": "#690005",
+                    "secondary-container": "#385005",
+                    "error": "#ffb4ab",
+                    "background": "#10150a",
+                    "secondary-fixed": "#ceee93",
+                    "on-primary-fixed": "#102000",
+                    "surface-bright": "#363b2e",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#e0e5d2",
+                    "surface": "#10150a",
+                    "inverse-primary": "#416900",
+                    "surface-tint": "#91db2a",
+                    "surface-container-high": "#272c20",
+                    "tertiary-container": "#ff90fd",
+                    "outline": "#8b947d",
+                    "primary-fixed": "#acf847",
+                    "on-tertiary": "#5a005f",
+                    "surface-container-low": "#181d12",
+                    "on-background": "#e0e5d2",
+                    "on-primary-fixed-variant": "#304f00",
+                    "secondary": "#b3d17a",
+                    "on-primary-container": "#315200",
+                    "tertiary-fixed": "#ffd6f8",
+                    "on-primary": "#1f3700",
+                    "on-secondary-fixed": "#131f00",
+                    "outline-variant": "#424936",
+                    "inverse-on-surface": "#2d3226",
+                    "on-tertiary-fixed-variant": "#7b1480",
+                    "on-secondary": "#243600",
+                    "tertiary-fixed-dim": "#ffa9fa",
+                    "surface-container-lowest": "#0b1006",
+                    "primary-container": "#84cc16",
+                    "surface-dim": "#10150a",
+                    "primary-fixed-dim": "#91db2a",
+                    "secondary-fixed-dim": "#b3d17a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "glass-padding": "24px",
+                    "gutter": "24px",
+                    "container-padding": "32px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": [
+                            "Outfit"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Outfit"
+                    ],
+                    "headline-lg": [
+                            "Outfit"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-xl": [
+                            "Outfit"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-active {
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+        
+        /* Custom progress circle animation */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar (Shared Component - Suppressed on this deep-dive page per rules, replaced with simple back nav) -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-3xl border-b border-white/10 no-shadow flex justify-between items-center px-gutter py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary">TRACE</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-white/10" data-alt="A small, circular avatar portrait of a professional individual in a high-end, minimalist setting with deep green and lime accents, evoking a premium government platform aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqEMl3Zh-5IWWwGWdajTqMZmWMXJ-GbH73o53MRCXQXXKg1fOBIeK6zLxVxfaSe7P-fhBPdJpDj2dXnF3pwsm7ZlUk0dgAg3ihqwCtsz2Zsa4xmzrlbCGW9kEYczZff6STnPmJpI3odFbelBUxhqTKapOks6eGKnL7JN_MuIb87ex6tdQ1GY6wO6VTlzuaCdBfo4-c3UYXpBARyvGhFLDLBdpMSC5l9z5ZDHFzWlqaawVm4Rr2kjETEA"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-24 px-container-padding md:px-container-padding max-w-7xl mx-auto flex flex-col gap-section-gap">
+<!-- Header Section -->
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto space-y-4">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Transparency Index</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time assessment of government project openness, data verifiability, and public engagement.</p>
+</div>
+<!-- Central Radial Progress Card -->
+<div class="glass-panel rounded-xl p-glass-padding flex flex-col md:flex-row items-center justify-center gap-12 mx-auto w-full max-w-4xl glass-panel-active shadow-[0_0_40px_rgba(132,204,22,0.1)]">
+<div class="relative w-64 h-64 flex-shrink-0">
+<svg class="w-full h-full" viewbox="0 0 120 120">
+<circle class="text-surface-variant stroke-current" cx="60" cy="60" fill="transparent" r="50" stroke-width="8"></circle>
+<circle class="text-primary-container stroke-current progress-ring__circle" cx="60" cy="60" fill="transparent" r="50" stroke-dasharray="314.159" stroke-dashoffset="37.699" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-xl text-headline-xl text-on-surface">88</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">/ 100</span>
+</div>
+</div>
+<div class="flex flex-col gap-6 text-center md:text-left">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Index Live
+                    </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Excellent Standing</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-md">Current score reflects highly verifiable data streams and robust public engagement metrics across all active infrastructure projects.</p>
+</div>
+<div class="flex gap-4 justify-center md:justify-start">
+<button class="bg-primary-container text-[#022c22] font-label-md text-label-md px-6 py-3 rounded-lg hover:shadow-[0_0_15px_rgba(132,204,22,0.5)] transition-all flex items-center gap-2 font-semibold">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Full Report
+                    </button>
+<button class="border border-[#d9f99d] text-[#d9f99d] font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-surface-variant/50 transition-all flex items-center gap-2">
+                        Methodology
+                    </button>
+</div>
+</div>
+</div>
+<!-- Ranking Factors List -->
+<div class="flex flex-col gap-4 max-w-4xl mx-auto w-full">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Ranking Factors</h3>
+<!-- Factor 1 -->
+<div class="glass-panel rounded-lg p-6 flex flex-col md:flex-row justify-between items-center gap-6 hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">Data Verifiability</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Blockchain ledger integrity &amp; source verification</div>
+</div>
+</div>
+<div class="flex-1 flex justify-center w-full max-w-[120px]">
+<!-- Placeholder for Sparkline -->
+<div class="h-8 w-full bg-gradient-to-r from-transparent via-primary/20 to-primary/40 rounded-sm relative overflow-hidden">
+<svg class="absolute bottom-0 w-full h-full text-primary" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,20 L0,15 Q25,5 50,12 T100,2 L100,20 Z" fill="currentColor" opacity="0.3"></path>
+<path d="M0,15 Q25,5 50,12 T100,2" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="flex items-center gap-3 w-24 justify-end">
+<span class="font-headline-md text-headline-md text-on-surface">94</span>
+<span class="material-symbols-outlined text-primary" data-icon="arrow_upward">arrow_upward</span>
+</div>
+</div>
+<!-- Factor 2 -->
+<div class="glass-panel rounded-lg p-6 flex flex-col md:flex-row justify-between items-center gap-6 hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">Budget Openness</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Real-time expenditure tracking vs allocations</div>
+</div>
+</div>
+<div class="flex-1 flex justify-center w-full max-w-[120px]">
+<div class="h-8 w-full bg-gradient-to-r from-transparent via-primary/20 to-primary/40 rounded-sm relative overflow-hidden">
+<svg class="absolute bottom-0 w-full h-full text-primary" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,20 L0,18 Q25,10 50,15 T100,5 L100,20 Z" fill="currentColor" opacity="0.3"></path>
+<path d="M0,18 Q25,10 50,15 T100,5" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="flex items-center gap-3 w-24 justify-end">
+<span class="font-headline-md text-headline-md text-on-surface">82</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="horizontal_rule">horizontal_rule</span>
+</div>
+</div>
+<!-- Factor 3 -->
+<div class="glass-panel rounded-lg p-6 flex flex-col md:flex-row justify-between items-center gap-6 hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4 flex-1">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">Public Engagement</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Citizen feedback loop and response rate</div>
+</div>
+</div>
+<div class="flex-1 flex justify-center w-full max-w-[120px]">
+<div class="h-8 w-full bg-gradient-to-r from-transparent via-secondary/20 to-secondary/40 rounded-sm relative overflow-hidden">
+<svg class="absolute bottom-0 w-full h-full text-secondary" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,20 L0,5 Q25,15 50,10 T100,12 L100,20 Z" fill="currentColor" opacity="0.3"></path>
+<path d="M0,5 Q25,15 50,10 T100,12" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="flex items-center gap-3 w-24 justify-end">
+<span class="font-headline-md text-headline-md text-on-surface">76</span>
+<span class="material-symbols-outlined text-secondary" data-icon="arrow_downward">arrow_downward</span>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple animation to ensure the progress ring sets correctly on load
+        setTimeout(() => {
+            const circle = document.querySelector('.progress-ring__circle');
+            if(circle) {
+                // 88% of 314.159 (circumference)
+                const percent = 88;
+                const circumference = 314.159;
+                const offset = circumference - percent / 100 * circumference;
+                circle.style.strokeDashoffset = offset;
+            }
+        }, 100);
+    </script>
+</body></html>

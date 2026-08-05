@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE EcoAudit Portal</title>
+<!-- Tailwind CSS & Configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ceee93",
+                        "on-secondary": "#243600",
+                        "surface-container-high": "#272c20",
+                        "surface-container": "#1c2116",
+                        "secondary": "#b3d17a",
+                        "surface-container-lowest": "#0b1006",
+                        "primary-fixed": "#acf847",
+                        "primary": "#9ee939",
+                        "inverse-surface": "#e0e5d2",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#ffd6f8",
+                        "surface-variant": "#32362a",
+                        "on-tertiary-container": "#7d1883",
+                        "inverse-on-surface": "#2d3226",
+                        "surface": "#10150a",
+                        "surface-dim": "#10150a",
+                        "primary-container": "#84cc16",
+                        "on-tertiary": "#5a005f",
+                        "tertiary-container": "#ff90fd",
+                        "surface-container-low": "#181d12",
+                        "error-container": "#93000a",
+                        "on-primary": "#1f3700",
+                        "on-primary-container": "#315200",
+                        "surface-bright": "#363b2e",
+                        "on-tertiary-fixed": "#37003b",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#424936",
+                        "on-surface-variant": "#c1cab0",
+                        "on-secondary-fixed": "#131f00",
+                        "inverse-primary": "#416900",
+                        "surface-container-highest": "#32362a",
+                        "primary-fixed-dim": "#91db2a",
+                        "on-tertiary-fixed-variant": "#7b1480",
+                        "on-surface": "#e0e5d2",
+                        "on-primary-fixed-variant": "#304f00",
+                        "secondary-container": "#385005",
+                        "on-secondary-fixed-variant": "#364e03",
+                        "on-background": "#e0e5d2",
+                        "secondary-fixed-dim": "#b3d17a",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffa9fa",
+                        "outline": "#8b947d",
+                        "tertiary": "#ffc1f9",
+                        "surface-tint": "#91db2a",
+                        "on-secondary-container": "#a5c36d",
+                        "on-primary-fixed": "#102000",
+                        "background": "#10150a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "glass-padding": "24px",
+                        "container-padding": "32px",
+                        "base": "8px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "headline-xl": ["Outfit"],
+                        "headline-lg": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<!-- Google Fonts & Material Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { background-color: #10150a; }
+        
+        .glass-panel {
+            background-color: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-panel-active {
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+        
+        /* Thin scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(132, 204, 22, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); }
+        }
+        .status-pulse {
+            border-radius: 50%;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md min-h-screen flex flex-col md:flex-row overflow-x-hidden antialiased">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface/40 backdrop-blur-3xl border-b border-white/10 shadow-none fixed top-0 w-full z-50 flex justify-between items-center px-container-padding h-16">
+<div class="text-headline-md font-headline-md font-bold text-primary">EcoAudit Portal</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:bg-primary/10 transition-colors p-2 rounded-full"><span class="material-symbols-outlined" data-icon="search">search</span></button>
+<button class="hover:bg-primary/10 transition-colors p-2 rounded-full"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="hover:bg-primary/10 transition-colors p-2 rounded-full"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<img alt="Auditor Profile" class="w-8 h-8 rounded-full border border-white/20 object-cover" data-alt="A macro portrait of an auditor's eye reflecting a high-tech dashboard. The lighting is dark and moody forest green with bright lime green data reflections in the cornea. The aesthetic is extremely sharp, premium, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOPIuQO1PU2gymjrVMTCWZZBOI9bu0xGfW64zzyrUCVneWWWQGzSX8SO6q4tBCcLucI5VM8XGdEkpJsD6X3FV0Ny4rVJP3zPgZKn91k6HKmvmP7XvkdEQ9D6RIf47N04TjZG5WJwBUbcpndFw-VubKrtPsYBK7FVBmSXNKePrfwmTV-Cmk-Ria7NT4OxfS4QykpP7LltbIf5-i1qEOKE7MTiJam4yXUZZ90Dd22k9ZpQrLXCM2eJXThw"/>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex bg-surface-container/40 backdrop-blur-2xl border-r border-white/10 shadow-xl fixed left-0 top-0 h-full flex flex-col pt-20 pb-8 w-64 z-40">
+<div class="px-6 mb-8 flex items-center gap-4">
+<img alt="Government Seal" class="w-12 h-12 rounded-full object-cover" data-alt="A stylized geometric government seal in silver and neon green, suspended in a dark emerald void. The seal glows slightly, conveying authority and modern transparency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCddkRq3tCwqTJPRdXAoYYHauXfvE7vkVIM8x2LHu1ujpOyR86Hmo1ujYcRGIZx4rXvhfYvvQd2ijDSXq8HWOB6iRQfpKd6MAJMxufoAq7FhPMDH9usqZwi6qIOIshca3Ne9lS3-C4l3HoeDjDst3PV93xXRKgGYH1K5XNAfZxxQaIYECSFTOad2E86XFAUnv_JPmh0N_-TVvqbyz9zQlknWXFXMbA_rlQYty1GrVI8lVJUV0NWysVTbw"/>
+<div>
+<div class="font-headline-md text-headline-md text-primary">Project Monitor</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Strategic Oversight</div>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+                Project Map
+             </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Budget Tracker
+             </a>
+<a class="flex items-center gap-3 bg-primary/20 text-primary border-l-4 border-primary px-4 py-3 rounded-r-lg hover:bg-white/5 transition-all font-label-md text-label-md font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                Integrity Assurance
+             </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Audit Reports
+             </a>
+</nav>
+<div class="px-6 mb-6">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded-xl hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Audit
+            </button>
+</div>
+<div class="px-2 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+             </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                Archive
+             </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 pt-20 md:pt-8 p-container-padding transition-all duration-300">
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 hidden md:flex">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Audit Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Real-time integrity and financial tracking for active environmental projects.</p>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-surface-container/50 border border-white/10 rounded-full pl-10 pr-4 py-2 text-label-md font-label-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface placeholder:text-on-surface-variant" placeholder="Search projects..." type="text"/>
+</div>
+<button class="hover:bg-primary/10 transition-colors p-2 rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<img alt="Auditor Profile" class="w-10 h-10 rounded-full border-2 border-surface-variant object-cover" data-alt="A macro portrait of an auditor's eye reflecting a high-tech dashboard. The lighting is dark and moody forest green with bright lime green data reflections in the cornea. The aesthetic is extremely sharp, premium, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_uTEM5Dthr63LQIlPQVWUvWSGAFhMucN_aVPCprIxHevhwmO_I4n5lUxLW5FDLaO9gjb0NcnKhZuKQ6pzrmSZmGKwVY8vshuAO-PDwtzbJHHYj5AWIUZ5PnfU24RyeSKta0NCFLOJzToN07NV1tjuUvMf5vF6r4dBysC7aCMv7RYKQ7n0j4IspGhBP8vG-tycjMYmGOPVB3iokdRsvBq3uFIPPJRL20IFg1iLFaXv6KYt_dcbKo4MHA"/>
+</div>
+</header>
+<!-- Summary Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-section-gap">
+<!-- Card 1 -->
+<div class="glass-panel p-glass-padding rounded-3xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Allocated Budget</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">€14.2B</div>
+<div class="flex items-center gap-1 mt-1 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>+2.4% vs last quarter</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-glass-padding rounded-3xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Audit Completion Rate</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">98%</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 mt-3">
+<div class="bg-primary h-1.5 rounded-full" style="width: 98%"></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel glass-panel-active p-glass-padding rounded-3xl flex flex-col justify-between h-40 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error/20 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Fraud Flags</span>
+<div class="w-2 h-2 bg-error status-pulse mt-2 mr-2"></div>
+</div>
+<div class="relative z-10">
+<div class="font-headline-lg text-headline-lg text-error">3</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Requires immediate attention</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel p-glass-padding rounded-3xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Regional Performance Index</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="public">public</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">84.2<span class="text-on-surface-variant font-headline-md text-headline-md">/100</span></div>
+<div class="font-label-sm text-label-sm text-secondary mt-1">Stable across 12 sectors</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Main Chart Area (Spans 2 columns) -->
+<div class="lg:col-span-2 glass-panel rounded-3xl p-glass-padding flex flex-col min-h-[400px]">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Budget Utilization vs. Project Progress</h2>
+<button class="text-primary hover:text-primary-fixed transition-colors font-label-sm text-label-sm uppercase flex items-center gap-1">
+                        View Details <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Mock Chart Area -->
+<div class="flex-1 relative w-full h-full border-b border-l border-white/10 pb-6 pl-4 flex items-end">
+<!-- Y Axis Labels -->
+<div class="absolute left-[-30px] top-0 h-full flex flex-col justify-between text-on-surface-variant font-label-sm text-label-sm pb-6">
+<span>100%</span>
+<span>75%</span>
+<span>50%</span>
+<span>25%</span>
+<span>0%</span>
+</div>
+<!-- Chart Grid Lines (Horizontal) -->
+<div class="absolute inset-0 ml-4 mb-6 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/5"></div>
+<div class="w-full h-[1px] bg-white/5"></div>
+</div>
+<!-- SVG Line Chart Mockup -->
+<svg class="w-full h-[90%] overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Budget Line (Soft Mint) -->
+<path d="M0,80 C20,75 40,60 60,40 C80,20 90,15 100,10" fill="none" stroke="#d9f99d" stroke-dasharray="4,4" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Progress Line (Lime) -->
+<path d="M0,90 C15,85 30,75 45,55 C65,35 85,25 100,5" fill="none" stroke="#84cc16" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<!-- Data Points -->
+<circle class="hover:r-5 transition-all cursor-pointer" cx="0" cy="90" fill="#84cc16" r="3"></circle>
+<circle class="hover:r-5 transition-all cursor-pointer" cx="20" cy="80" fill="#84cc16" r="3"></circle>
+<circle class="hover:r-5 transition-all cursor-pointer" cx="45" cy="55" fill="#84cc16" r="3"></circle>
+<circle class="hover:r-5 transition-all cursor-pointer" cx="70" cy="32" fill="#84cc16" r="3"></circle>
+<circle class="hover:r-6 transition-all cursor-pointer shadow-[0_0_10px_#84cc16]" cx="100" cy="5" fill="#84cc16" r="4"></circle>
+</svg>
+<!-- X Axis Labels -->
+<div class="absolute bottom-[-24px] left-4 w-full flex justify-between text-on-surface-variant font-label-sm text-label-sm pr-4">
+<span>Q1</span>
+<span>Q2</span>
+<span>Q3</span>
+<span>Q4</span>
+<span>YTD</span>
+</div>
+</div>
+</div>
+<!-- AI Integrity Section (Spans 1 column) -->
+<div class="glass-panel rounded-3xl p-glass-padding flex flex-col">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">AI Integrity Alerts</h2>
+</div>
+<div class="space-y-4 flex-1 overflow-y-auto pr-2">
+<!-- Alert Item Critical -->
+<div class="p-4 rounded-2xl bg-surface-container/50 border border-error/30 hover:border-error/60 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-1 bg-error/20 text-error rounded-md font-label-sm text-label-sm uppercase tracking-wider">Critical Risk</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">2m ago</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Anomalous vendor payments detected in Project Alpha.</div>
+<div class="mt-3 flex gap-2">
+<button class="px-3 py-1.5 bg-surface text-on-surface border border-white/10 rounded-lg font-label-sm text-label-sm hover:bg-white/5 transition-colors">Review Log</button>
+<button class="px-3 py-1.5 bg-error text-on-error rounded-lg font-label-sm text-label-sm hover:bg-error/90 transition-colors">Halt Funds</button>
+</div>
+</div>
+<!-- Alert Item Moderate -->
+<div class="p-4 rounded-2xl bg-surface-container/50 border border-primary/30 hover:border-primary/60 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-1 bg-primary/20 text-primary rounded-md font-label-sm text-label-sm uppercase tracking-wider">Moderate Risk</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">1h ago</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Timeline deviation exceeding 15% threshold for Delta Dam.</div>
+</div>
+<!-- Alert Item Low -->
+<div class="p-4 rounded-2xl bg-surface-container/50 border border-white/10 hover:border-white/30 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant rounded-md font-label-sm text-label-sm uppercase tracking-wider">Low Risk</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">4h ago</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Minor discrepancy in carbon offset reporting format.</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

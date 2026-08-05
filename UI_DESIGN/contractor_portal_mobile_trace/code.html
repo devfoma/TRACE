@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Contractor Milestone Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#18362c",
+                        "outline": "#8e9379",
+                        "surface-container-lowest": "#0a0f0e",
+                        "tertiary-fixed": "#c2ecd6",
+                        "tertiary-fixed-dim": "#a7d0bb",
+                        "primary": "#ffffff",
+                        "secondary-fixed": "#c8eadb",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#313635",
+                        "tertiary-container": "#c2ecd6",
+                        "surface-bright": "#353a39",
+                        "primary-fixed": "#c3f400",
+                        "on-surface": "#dfe3e1",
+                        "on-tertiary-container": "#466c5b",
+                        "on-tertiary-fixed-variant": "#284e3e",
+                        "on-primary": "#283500",
+                        "surface-container": "#1c2120",
+                        "on-tertiary": "#103728",
+                        "background": "#101413",
+                        "surface-tint": "#abd600",
+                        "on-tertiary-fixed": "#002115",
+                        "on-secondary-container": "#9bbcaf",
+                        "surface-container-high": "#262b2a",
+                        "on-primary-container": "#556d00",
+                        "inverse-primary": "#506600",
+                        "primary-fixed-dim": "#abd600",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#2d3130",
+                        "tertiary": "#ffffff",
+                        "surface": "#101413",
+                        "outline-variant": "#444933",
+                        "primary-container": "#c3f400",
+                        "on-secondary-fixed": "#012018",
+                        "on-secondary-fixed-variant": "#2f4d42",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "secondary": "#adcec0",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dfe3e1",
+                        "surface-dim": "#101413",
+                        "secondary-fixed-dim": "#adcec0",
+                        "surface-variant": "#313635",
+                        "on-primary-fixed": "#161e00",
+                        "secondary-container": "#2f4d42",
+                        "surface-container-low": "#181c1c",
+                        "on-background": "#dfe3e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "44px",
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "12px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #06261D;
+            background-image: radial-gradient(circle at top left, rgba(195, 244, 0, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at bottom right, rgba(195, 244, 0, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-input:focus {
+            outline: none;
+            border-bottom-color: #c3f400;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 10px rgba(195, 244, 0, 0.1);
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: -24px;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(195, 244, 0, 0.5), rgba(255, 255, 255, 0.1));
+            z-index: 0;
+        }
+        
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+
+        /* Hide scrollbar for clean mobile look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md antialiased pb-24 pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-3xl border-b border-white/10 flat no shadows flex justify-between items-center px-margin-mobile h-touch-target-min">
+<button aria-label="Menu" class="text-primary hover:bg-white/5 active:scale-95 transition-transform p-2 -ml-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-headline-xl text-headline-xl text-primary tracking-tighter">TRACE</h1>
+<button aria-label="User Profile" class="text-primary hover:bg-white/5 active:scale-95 transition-transform p-1 -mr-1 rounded-full overflow-hidden w-8 h-8 flex items-center justify-center border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A macro photography shot of a pristine, dewy green leaf in a lush, dark forest environment. The lighting is soft and cinematic, highlighting the intricate veins of the leaf. The background is a deep, moody green blur, emphasizing the liquid glass and forest aesthetic of the brand identity. High contrast, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATmKO_h3gTe1JtKsUNalx9fXOSihd6xp_3YQbaae5JJt_IHxhf-hoxtNdMximVBDuNPX0gYptMDFZF16TKs6KPGzlIofNoDpvLWIpaK6Kf9h5Ral4YSV0q92fla68eRCv7kQ4u68opcTsryIo9EVTrwlS1jaA_yYNuiu17znu2Pjt_4tdoDWC0Sm2ESeJKAEVoWGHP2zyaM2KAdSCZGJ0Y3FPRdSZ9AKK2x4WhDY4t3jPRZRCwf8PJPQ"/>
+</button>
+</header>
+<main class="px-margin-mobile flex flex-col gap-stack-lg max-w-md mx-auto">
+<!-- Header Section -->
+<section class="mt-stack-md">
+<div class="flex items-center gap-2 text-primary-fixed mb-2">
+<span class="material-symbols-outlined text-sm">home_work</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Project Alpha</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-1">Foundation Pour</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Milestone documentation required for Stage 2 payment release.</p>
+</section>
+<!-- Glassmorphic Upload Area -->
+<section class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-md relative overflow-hidden">
+<!-- Subtle glow effect -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-fixed/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-center">
+<h3 class="font-label-md text-label-md text-primary">Evidence Upload</h3>
+<span class="bg-surface-container-highest px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant border border-white/5">Req: 3 Photos</span>
+</div>
+<!-- Upload Dropzone -->
+<button class="w-full h-40 border border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center gap-stack-sm hover:bg-white/5 transition-colors group relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-fixed/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center border border-white/10 group-hover:border-primary-fixed/30 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors text-2xl" data-icon="add_a_photo">add_a_photo</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Tap to capture or upload</span>
+<span class="font-label-sm text-label-sm text-outline">JPG, PNG up to 10MB</span>
+</button>
+<!-- Uploaded Thumbnails (Simulated) -->
+<div class="flex gap-gutter-mobile overflow-x-auto pb-2 snap-x">
+<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-white/10 relative snap-start">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-resolution photograph of freshly poured concrete in a construction setting. The texture is rough and industrial, but the lighting gives it a slightly wet, reflective sheen, echoing the liquid glass aesthetic. The scene is framed with dark, moody shadows, emphasizing the utilitarian nature of the subject within a premium visual context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASD9GyPoTIupJzVKi97XXnsqzq37xXdOWG1zCsouJKvICH2CzEDxw9HA5QTz9nui-J3F7aZj7IpihNefq4_ZEqxC3OQPPIjj7fUednQh6z4aERCSiu50IbDHaivCF6mN50Q1_8L6vcjAkgMoThH5GWZHSmXp5O5qwuKyFzVfoE2RcnWj2R2mP_1lo_lhVyryl688dJDgXaNpdGH0XZTmGpP37t1zzyQ-94Q5_idIItAn0CPcSYhxkRwg"/>
+<button class="absolute top-1 right-1 w-6 h-6 bg-surface/80 backdrop-blur-md rounded-full flex items-center justify-center text-primary hover:bg-error/80 transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden border border-white/10 relative snap-start">
+<img class="w-full h-full object-cover opacity-80" data-alt="A detailed shot of steel rebar reinforcement grid laid out before concrete pouring. The metallic textures catch subtle, cool highlights against the dark soil background. The lighting is dramatic and cinematic, creating a sense of depth and structure. The image aligns with the dark, moody forest aesthetic by focusing on raw materials in shadowy environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC74J5xxRP38x_tA-MumMFBFP1fg4FXGrb_q57a2STwfgfxdiPla48FRgCZHdQ8l4dpAZ9ypi918P4HgLias7gJ1rk0PIc2g6UNtwOk3lCtHUCa1OL1iU4kakqwjB_Xp2C0dfXAsDodJLF__n2WmMtboZplcY51DcfPi5FC9TdFRNaB30teFv4my0PXdG6tm-mYApmHrPDAcIldIfbXi4cNUWOV2y910ibFFNMlBc3387GwoZw0SDU69g"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40">
+<span class="material-symbols-outlined text-primary animate-spin" data-icon="sync">sync</span>
+</div>
+</div>
+</div>
+<!-- Notes Input -->
+<div class="mt-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="notes">Inspector Notes</label>
+<textarea class="w-full glass-input rounded-t-lg p-3 text-primary font-body-md text-body-md resize-none" id="notes" placeholder="Add observations or site conditions..." rows="2"></textarea>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-fixed text-on-primary font-label-md text-label-md uppercase tracking-wider py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-primary-fixed-dim active:scale-95 transition-all mt-2 h-12 shadow-[0_0_15px_rgba(195,244,0,0.2)]">
+<span>Submit Documentation</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</section>
+<!-- Vertical Timeline Tracking -->
+<section class="glass-card rounded-xl p-stack-md mb-stack-lg">
+<h3 class="font-label-md text-label-md text-primary mb-stack-md flex items-center gap-2 border-b border-white/5 pb-3">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="account_balance_wallet">account_balance_wallet</span>
+                Payment Status
+            </h3>
+<div class="flex flex-col gap-6 pl-2 relative">
+<!-- Completed Step -->
+<div class="timeline-item flex gap-4 relative z-10">
+<div class="timeline-line w-6 h-6 rounded-full bg-primary-fixed/20 border-2 border-primary-fixed flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[12px] text-primary-fixed" data-icon="check">check</span>
+</div>
+<div class="flex flex-col pb-2">
+<span class="font-label-md text-label-md text-primary">Stage 1 Approved</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm">Site Prep &amp; Excavation</span>
+<span class="font-label-sm text-label-sm text-outline mt-1">Oct 12, 2023 • Paid</span>
+</div>
+</div>
+<!-- Current Step -->
+<div class="timeline-item flex gap-4 relative z-10">
+<div class="timeline-line w-6 h-6 rounded-full bg-surface-container-highest border-2 border-primary-fixed flex items-center justify-center shrink-0 z-10 shadow-[0_0_10px_rgba(195,244,0,0.3)]">
+<div class="w-2 h-2 rounded-full bg-primary-fixed"></div>
+</div>
+<div class="flex flex-col pb-2">
+<span class="font-label-md text-label-md text-primary-fixed">Stage 2 Submission</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm">Foundation Pour</span>
+<span class="font-label-sm text-label-sm text-outline mt-1">Action Required</span>
+</div>
+</div>
+<!-- Future Step -->
+<div class="timeline-item flex gap-4 relative z-10 opacity-50">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border-2 border-white/10 flex items-center justify-center shrink-0 z-10">
+</div>
+<div class="flex flex-col pb-2">
+<span class="font-label-md text-label-md text-primary">Stage 3 Validation</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm">Framing Complete</span>
+<span class="font-label-sm text-label-sm text-outline mt-1">Pending</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/40 backdrop-blur-[40px] border-t border-white/5 shadow-lg flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary-fixed rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_tree">account_tree</span>
+<span class="font-label-sm text-label-sm">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

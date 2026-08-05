@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Citizen Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#32362a",
+                        "on-secondary-container": "#a5c36d",
+                        "on-error": "#690005",
+                        "on-background": "#e0e5d2",
+                        "tertiary-container": "#ff90fd",
+                        "primary-fixed-dim": "#91db2a",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#8b947d",
+                        "on-primary-container": "#315200",
+                        "on-surface-variant": "#c1cab0",
+                        "on-secondary-fixed": "#131f00",
+                        "on-tertiary-fixed": "#37003b",
+                        "surface-container-lowest": "#0b1006",
+                        "on-tertiary-container": "#7d1883",
+                        "on-tertiary-fixed-variant": "#7b1480",
+                        "inverse-surface": "#e0e5d2",
+                        "surface": "#10150a",
+                        "surface-container-high": "#272c20",
+                        "secondary-container": "#385005",
+                        "on-secondary": "#243600",
+                        "secondary": "#b3d17a",
+                        "surface-tint": "#91db2a",
+                        "primary": "#9ee939",
+                        "secondary-fixed-dim": "#b3d17a",
+                        "error-container": "#93000a",
+                        "surface-bright": "#363b2e",
+                        "tertiary-fixed-dim": "#ffa9fa",
+                        "on-primary-fixed-variant": "#304f00",
+                        "tertiary-fixed": "#ffd6f8",
+                        "surface-dim": "#10150a",
+                        "primary-fixed": "#acf847",
+                        "secondary-fixed": "#ceee93",
+                        "on-tertiary": "#5a005f",
+                        "inverse-on-surface": "#2d3226",
+                        "on-secondary-fixed-variant": "#364e03",
+                        "primary-container": "#84cc16",
+                        "outline-variant": "#424936",
+                        "background": "#10150a",
+                        "surface-container-highest": "#32362a",
+                        "tertiary": "#ffc1f9",
+                        "on-surface": "#e0e5d2",
+                        "inverse-primary": "#416900",
+                        "surface-container": "#1c2116",
+                        "on-primary": "#1f3700",
+                        "on-primary-fixed": "#102000",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#181d12"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "section-gap": "48px",
+                        "container-padding": "32px",
+                        "glass-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-active {
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+        
+        /* Map container styles */
+        #map-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Pulse animation for map markers */
+        @keyframes pulse-marker {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(132, 204, 22, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); }
+        }
+        .marker-pulse {
+            animation: pulse-marker 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md overflow-hidden antialiased">
+<!-- Top Navigation Bar (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed top-0 left-0 w-full z-50 justify-between items-center px-container-padding py-4 bg-surface/40 backdrop-blur-3xl border-b border-white/10 h-20 transition-transform">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">TRACE</div>
+<div class="flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Projects</a>
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Maps</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Transparency</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Impact</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-4 py-2 rounded-lg hover:shadow-[0_0_15px_rgba(132,204,22,0.5)] transition-all">Report Issue</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span></button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span></button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex h-screen pt-0 md:pt-20">
+<!-- Side Navigation Bar (Hidden on Mobile) -->
+<aside class="hidden md:flex fixed left-0 top-20 h-[calc(100vh-80px)] w-72 flex-col p-6 z-40 bg-surface-container-low/40 backdrop-blur-2xl border-r border-white/10 transition-transform">
+<div class="flex items-center gap-4 mb-8">
+<img class="w-12 h-12 rounded-full object-cover border border-white/20" data-alt="A detailed digital illustration of a premium, official government seal featuring geometric, modern design elements in deep forest green and shimmering gold, set against a dark transparent background. The seal exudes authority, trust, and advanced transparency technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvlQLuEaZov6eLG1zZGn_FCBz8pdqnOpirqViFNE2U1ljJL8ndLHcidG5Qr4heK_4luO3lxvncEW0mwkPBzjuMaFzXBVmlvigi-Ih2buKWnj4LNZ8qCO5HPe0DZdO7vJUEBZuZ6Ee5iIr6k9pKKIacMgGRHGTsnltW4I7Cv4eXoNPeojSzVSMRZ3vCZND1YteQHqMeK5IIszJs1GW8nPqDOWtZnPYfRnwUW9lsP2SHW3ddA9xAzXtt1A"/>
+<div>
+<div class="font-headline-sm text-headline-sm font-semibold">Citizen Portal</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Transparency Dashboard</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#"><span class="material-symbols-outlined">construction</span> Active Projects</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-bold font-label-md text-label-md" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span> Roadworks</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#"><span class="material-symbols-outlined">account_balance</span> Financials</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#"><span class="material-symbols-outlined">help</span> Support</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 pt-6 border-t border-white/10">
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#"><span class="material-symbols-outlined">settings</span> Settings</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all font-label-md text-label-md" href="#"><span class="material-symbols-outlined">logout</span> Logout</a>
+</div>
+</aside>
+<!-- Map Background -->
+<main class="flex-1 relative w-full h-full md:ml-72">
+<!-- Simulated Map Image -->
+<div class="bg-cover bg-center" data-alt="A highly detailed, futuristic top-down digital map of a sprawling metropolitan city at night, rendered in a sophisticated color palette of deep forest greens, rich blacks, and subtle glowing accents. The roads are illuminated like liquid data streams, with specific construction nodes glowing brightly in fresh lime green. The overall aesthetic is premium, analytical, and highly technical, emphasizing transparent urban planning." id="map-container" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1qCC_PGlGa0uAfb8VG0DcPsv6GKNkrOXWXzUUSfX_YaPbrJc3Fi88v84uANnifCyWY8Mf2zkD74FsrYGMUgKx50CuZZt9YSlqF8XPvjrfn3-Zz50WNQH59h5BjfC_JcMyPrUk73LHY5sgOtGzNjL_1jUZRu1rdt9A0q9G0rrs7SV6bGyNDGzFPVhdT9W4VcyZ-BoCSn7RxC_xo2YKGsq276tUBsx8Gge2dziboeLfof7n-CKWoAPLXA')">
+<!-- Map Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-r from-surface/80 via-transparent to-surface/40 pointer-events-none"></div>
+<!-- Simulated Map Markers -->
+<div class="absolute top-1/3 left-1/4 flex flex-col items-center">
+<div class="w-4 h-4 bg-primary rounded-full marker-pulse cursor-pointer"></div>
+<div class="mt-1 glass-panel px-2 py-1 rounded text-xs text-on-surface pointer-events-none">Third Mainland Bridge</div>
+</div>
+<div class="absolute top-1/2 left-2/3 flex flex-col items-center">
+<div class="w-4 h-4 bg-primary rounded-full marker-pulse cursor-pointer" style="animation-delay: 0.5s;"></div>
+<div class="mt-1 glass-panel px-2 py-1 rounded text-xs text-on-surface pointer-events-none">Ikorodu Road</div>
+</div>
+</div>
+<!-- Floating Side Panel (Right) -->
+<div class="absolute right-0 top-0 h-full w-full md:w-96 p-4 md:p-container-padding flex flex-col pointer-events-none z-10">
+<!-- Spacer for top nav on mobile -->
+<div class="h-20 md:hidden block"></div>
+<div class="glass-panel glass-panel-active rounded-xl h-full flex flex-col overflow-hidden pointer-events-auto">
+<!-- Panel Header -->
+<div class="p-6 border-b border-white/10 bg-surface/50">
+<h2 class="font-headline-md text-headline-md font-semibold text-primary mb-1">Active Roadworks</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Monitoring 12 ongoing projects in your vicinity.</p>
+<!-- Search/Filter -->
+<div class="mt-4 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full bg-surface-variant/50 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm text-on-surface focus:outline-none focus:border-primary transition-colors placeholder-on-surface-variant/50 font-body-md text-body-md" placeholder="Search projects..." type="text"/>
+</div>
+</div>
+<!-- Project List -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+<!-- Project Card 1 -->
+<div class="bg-surface-container-high/60 border border-white/5 rounded-lg p-4 hover:bg-surface-container-highest/80 transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary/20 text-secondary text-[10px] font-semibold uppercase tracking-wider border border-secondary/30">In Progress</span>
+<span class="text-xs text-on-surface-variant">Est. Completion: Oct 2024</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface text-lg leading-tight">Third Mainland Bridge Maintenance</h3>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 mb-4">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Overall Progress</span>
+<span class="text-primary font-bold">65%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-2 mt-4 pt-4 border-t border-white/5">
+<button class="flex-1 bg-transparent border border-[#d9f99d] text-[#d9f99d] hover:bg-[#d9f99d]/10 font-label-md text-label-md py-1.5 rounded-lg transition-colors text-sm">View Details</button>
+<button class="flex-1 bg-primary-container text-on-primary-container hover:shadow-[0_0_10px_rgba(132,204,22,0.3)] font-label-md text-label-md py-1.5 rounded-lg transition-all text-sm">Report Issue</button>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="bg-surface-container-high/60 border border-white/5 rounded-lg p-4 hover:bg-surface-container-highest/80 transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary/20 text-secondary text-[10px] font-semibold uppercase tracking-wider border border-secondary/30">In Progress</span>
+<span class="text-xs text-on-surface-variant">Est. Completion: Dec 2024</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface text-lg leading-tight">Ikorodu Road Expansion</h3>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="mt-4 mb-4">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Overall Progress</span>
+<span class="text-primary font-bold">32%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 32%;"></div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-2 mt-4 pt-4 border-t border-white/5">
+<button class="flex-1 bg-transparent border border-[#d9f99d] text-[#d9f99d] hover:bg-[#d9f99d]/10 font-label-md text-label-md py-1.5 rounded-lg transition-colors text-sm">View Details</button>
+<button class="flex-1 bg-primary-container text-on-primary-container hover:shadow-[0_0_10px_rgba(132,204,22,0.3)] font-label-md text-label-md py-1.5 rounded-lg transition-all text-sm">Report Issue</button>
+</div>
+</div>
+<!-- Project Card 3 (Planned) -->
+<div class="bg-surface-container-high/30 border border-white/5 rounded-lg p-4 hover:bg-surface-container-highest/50 transition-colors opacity-75">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-white/10 text-white text-[10px] font-semibold uppercase tracking-wider border border-white/20">Planned</span>
+<span class="text-xs text-on-surface-variant">Start: Jan 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface/80 text-lg leading-tight">Lekki-Epe Expressway Resurfacing</h3>
+</div>
+</div>
+<div class="mt-4 mb-4">
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Overall Progress</span>
+<span class="text-white/60 font-bold">0%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-surface-variant rounded-full" style="width: 0%;"></div>
+</div>
+</div>
+<div class="flex gap-2 mt-4 pt-4 border-t border-white/5">
+<button class="flex-1 bg-transparent border border-white/20 text-white/60 hover:bg-white/5 font-label-md text-label-md py-1.5 rounded-lg transition-colors text-sm">View Details</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<style>
+        /* Custom Scrollbar for panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</body></html>

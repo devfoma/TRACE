@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Environmental Transparency</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#18362c",
+                        "outline": "#8e9379",
+                        "surface-container-lowest": "#0a0f0e",
+                        "tertiary-fixed": "#c2ecd6",
+                        "tertiary-fixed-dim": "#a7d0bb",
+                        "primary": "#ffffff",
+                        "secondary-fixed": "#c8eadb",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#313635",
+                        "tertiary-container": "#c2ecd6",
+                        "surface-bright": "#353a39",
+                        "primary-fixed": "#c3f400",
+                        "on-surface": "#dfe3e1",
+                        "on-tertiary-container": "#466c5b",
+                        "on-tertiary-fixed-variant": "#284e3e",
+                        "on-primary": "#283500",
+                        "surface-container": "#1c2120",
+                        "on-tertiary": "#103728",
+                        "background": "#101413",
+                        "surface-tint": "#abd600",
+                        "on-tertiary-fixed": "#002115",
+                        "on-secondary-container": "#9bbcaf",
+                        "surface-container-high": "#262b2a",
+                        "on-primary-container": "#556d00",
+                        "inverse-primary": "#506600",
+                        "primary-fixed-dim": "#abd600",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#2d3130",
+                        "tertiary": "#ffffff",
+                        "surface": "#101413",
+                        "outline-variant": "#444933",
+                        "primary-container": "#c3f400",
+                        "on-secondary-fixed": "#012018",
+                        "on-secondary-fixed-variant": "#2f4d42",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "secondary": "#adcec0",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dfe3e1",
+                        "surface-dim": "#101413",
+                        "secondary-fixed-dim": "#adcec0",
+                        "surface-variant": "#313635",
+                        "on-primary-fixed": "#161e00",
+                        "secondary-container": "#2f4d42",
+                        "surface-container-low": "#181c1c",
+                        "on-background": "#dfe3e1"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "touch-target-min": "44px",
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "12px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "500" }],
+                        "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Gradient Background to simulate the #06261D deep forest base */
+        .bg-deep-forest {
+            background: linear-gradient(180deg, rgba(6,38,29,1) 0%, rgba(10,15,14,1) 100%);
+        }
+        
+        /* Liquid Glass Card Effect */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.15); /* 1px inner highlight on top edge */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased overflow-x-hidden min-h-screen relative">
+<!-- Atmospheric Background Orbs -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-deep-forest">
+<div class="absolute top-[-10%] left-[-20%] w-[70vw] h-[70vw] rounded-full bg-primary-fixed/10 blur-[80px]"></div>
+<div class="absolute bottom-[20%] right-[-30%] w-[80vw] h-[80vw] rounded-full bg-secondary-fixed/5 blur-[100px]"></div>
+</div>
+<!-- TopAppBar (From JSON) -->
+<header class="bg-surface/60 backdrop-blur-3xl fixed top-0 w-full z-50 border-b border-white/10 flex justify-between items-center px-margin-mobile h-touch-target-min">
+<button aria-label="Menu" class="text-primary hover:bg-white/5 active:scale-95 transition-transform w-[44px] h-[44px] flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-xl text-headline-xl text-primary tracking-tighter">
+            TRACE
+        </div>
+<button aria-label="Profile" class="text-primary hover:bg-white/5 active:scale-95 transition-transform w-[44px] h-[44px] flex items-center justify-center rounded-full overflow-hidden">
+<!-- Using a generic avatar icon as placeholder for trailing_avatar if image isn't available -->
+<span class="material-symbols-outlined" data-icon="account_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-[80px] pb-stack-lg px-margin-mobile flex flex-col gap-stack-lg min-h-screen">
+<!-- Hero Section -->
+<section class="flex flex-col gap-stack-md pt-stack-lg">
+<div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 w-max glass-card">
+<span class="w-2 h-2 rounded-full bg-primary-fixed shadow-[0_0_8px_rgba(195,244,0,0.6)]"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Platform Live</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight">
+                Transparency in every supply chain link.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
+                Leverage immutable data to prove your environmental impact. TRACE brings deep forest visibility to complex networks.
+            </p>
+<button class="mt-stack-sm w-full h-[48px] bg-primary-fixed text-on-primary-fixed font-label-md text-label-md rounded-full shadow-[0_4px_24px_rgba(195,244,0,0.15)] active:scale-95 transition-transform duration-200">
+                Start Tracking
+            </button>
+</section>
+<!-- Visual Anchor (Liquid Glass Image/Abstract) -->
+<section class="w-full h-[240px] rounded-2xl glass-card overflow-hidden relative group">
+<div class="absolute inset-0 bg-cover bg-center opacity-80 mix-blend-screen transition-transform duration-700 group-hover:scale-105" data-alt="Abstract 3D rendering of interconnected glowing glass nodes suspended in a deep, dark forest environment. The nodes are illuminated by high-key lime green bioluminescent light. The overall aesthetic is highly polished, modern, and minimalist, utilizing a dark mode palette with intense neon green accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDR8Cpso6RbQI_k7laAsFNcFXH45j7rxF3MJoy5ktBcKRoB9jQQHryPX1h6ikkOT9q9ia5jVZC-mZTF0G7XFU09oy4WccsrlAWOfwZfeQRQQMD6utpl1CQGKUnyWVCvTNSPEsiRHKn0mxiegUR_kb8DAOkRUECvnUTL_53C6iIFjicky5wYlJ972daDM5tAdMI9yq90622UBJWGG4vzRsR3EczOTriWvJ3ao1kJmGzwcWP60yzfzJgvoQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
+<div class="absolute bottom-margin-mobile left-margin-mobile pr-margin-mobile">
+<h3 class="font-headline-lg text-headline-lg text-primary">Global Scope</h3>
+<p class="font-label-sm text-label-sm text-tertiary-fixed-dim mt-1">Monitoring 1.2M+ active nodes</p>
+</div>
+</section>
+<!-- Platform Features (Vertical Stack) -->
+<section class="flex flex-col gap-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Core Mechanics</h2>
+<!-- Feature 1 -->
+<div class="glass-card rounded-xl p-margin-mobile flex gap-4 items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container border border-white/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="polyline">polyline</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">Chain Mapping</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Visualize complex supplier tiers with real-time risk assessment overlays.</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card rounded-xl p-margin-mobile flex gap-4 items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container border border-white/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="eco">eco</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">Impact Verification</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Automated cross-referencing against global environmental standards.</p>
+</div>
+</div>
+</section>
+<!-- Transparency Indices (Bento Layout for Mobile) -->
+<section class="grid grid-cols-2 gap-gutter-mobile mb-stack-lg">
+<div class="glass-card rounded-xl p-4 flex flex-col justify-between min-h-[140px]">
+<span class="material-symbols-outlined text-on-surface-variant mb-2" data-icon="data_usage">data_usage</span>
+<div>
+<div class="font-headline-xl text-headline-xl text-primary">99.8%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Data Accuracy</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex flex-col justify-between min-h-[140px]">
+<span class="material-symbols-outlined text-on-surface-variant mb-2" data-icon="speed">speed</span>
+<div>
+<div class="font-headline-xl text-headline-xl text-primary">&lt;2s</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Audit Latency</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

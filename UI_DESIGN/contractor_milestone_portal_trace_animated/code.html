@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE - Construction Portal</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#e0e5d2",
+                    "background": "#10150a",
+                    "surface-container-highest": "#32362a",
+                    "surface-bright": "#363b2e",
+                    "surface-dim": "#10150a",
+                    "primary-container": "#84cc16",
+                    "surface-variant": "#32362a",
+                    "tertiary-fixed": "#ffd6f8",
+                    "on-primary-fixed-variant": "#304f00",
+                    "on-tertiary": "#5a005f",
+                    "on-secondary-fixed-variant": "#364e03",
+                    "on-secondary-container": "#a5c36d",
+                    "on-primary": "#1f3700",
+                    "tertiary": "#ffc1f9",
+                    "on-surface-variant": "#c1cab0",
+                    "surface-container-low": "#181d12",
+                    "on-secondary-fixed": "#131f00",
+                    "tertiary-container": "#ff90fd",
+                    "secondary-container": "#385005",
+                    "surface-container-high": "#272c20",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e0e5d2",
+                    "inverse-surface": "#e0e5d2",
+                    "surface-container": "#1c2116",
+                    "on-tertiary-fixed-variant": "#7b1480",
+                    "primary": "#9ee939",
+                    "on-error": "#690005",
+                    "secondary-fixed": "#ceee93",
+                    "error": "#ffb4ab",
+                    "outline-variant": "#424936",
+                    "on-primary-container": "#315200",
+                    "on-primary-fixed": "#102000",
+                    "surface": "#10150a",
+                    "error-container": "#93000a",
+                    "secondary-fixed-dim": "#b3d17a",
+                    "primary-fixed-dim": "#91db2a",
+                    "secondary": "#b3d17a",
+                    "inverse-on-surface": "#2d3226",
+                    "surface-container-lowest": "#0b1006",
+                    "outline": "#8b947d",
+                    "primary-fixed": "#acf847",
+                    "on-tertiary-fixed": "#37003b",
+                    "surface-tint": "#91db2a",
+                    "on-tertiary-container": "#7d1883",
+                    "tertiary-fixed-dim": "#ffa9fa",
+                    "on-secondary": "#243600",
+                    "inverse-primary": "#416900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "glass-padding": "24px",
+                    "section-gap": "48px",
+                    "container-padding": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Outfit"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Outfit"
+                    ],
+                    "headline-xl": [
+                            "Outfit"
+                    ],
+                    "headline-md": [
+                            "Outfit"
+                    ]
+            },
+            "fontSize": {
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            },
+            "animation": {
+                "float": "float 6s ease-in-out infinite",
+                "slide-in-right": "slideInRight 0.5s ease-out forwards",
+                "pulse-soft": "pulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
+            },
+            "keyframes": {
+                "float": {
+                    "0%, 100%": { transform: "translateY(0)" },
+                    "50%": { transform: "translateY(-10px)" }
+                },
+                "slideInRight": {
+                    "0%": { transform: "translateX(50px)", opacity: "0" },
+                    "100%": { transform: "translateX(0)", opacity: "1" }
+                },
+                "pulseSoft": {
+                    "0%, 100%": { opacity: "1", transform: "scale(1)" },
+                    "50%": { opacity: ".8", transform: "scale(1.05)" }
+                }
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
+        }
+        
+        .glass-panel:hover {
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+        }
+        
+        .glass-panel-active {
+            border-color: rgba(132, 204, 22, 0.3);
+        }
+        
+        /* Deep forest liquid green background */
+        body {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #10150a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(16, 21, 10, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(132, 204, 22, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(132, 204, 22, 0.6);
+        }
+
+        .timeline-item {
+            opacity: 0;
+        }
+        .timeline-item:nth-child(1) { animation: slideInRight 0.5s ease-out 0.1s forwards; }
+        .timeline-item:nth-child(2) { animation: slideInRight 0.5s ease-out 0.2s forwards; }
+        .timeline-item:nth-child(3) { animation: slideInRight 0.5s ease-out 0.3s forwards; }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden">
+<!-- Top Navigation (Mobile) - Hidden on md and above -->
+<header class="md:hidden bg-surface/40 backdrop-blur-3xl fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding py-4 border-b border-white/10">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">TRACE</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="scale-95 active:scale-90 transition-all duration-300 hover:bg-white/5 p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="scale-95 active:scale-90 transition-all duration-300 hover:bg-white/5 p-2 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Side Navigation (Desktop) - Hidden on mobile -->
+<nav class="hidden md:flex bg-surface-container-low/40 backdrop-blur-2xl fixed left-0 top-0 h-full flex-col p-6 z-40 border-r border-white/10 w-72">
+<div class="mb-12">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 transition-all duration-300">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">assured_workload</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Citizen Portal</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Transparency Dashboard</p>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary-container font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 hover:bg-primary-fixed-dim transition-all duration-300 shadow-[0_0_15px_rgba(132,204,22,0.3)]">
+<span class="material-symbols-outlined">description</span>
+                Official Reports
+            </button>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<!-- Active Project Tab -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl font-bold translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">construction</span>
+<span class="font-label-md text-label-md">Active Projects</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md">Roadworks</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+</ul>
+<ul class="flex flex-col gap-2 mt-auto pt-6 border-t border-white/10">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 md:pt-12 md:pl-72 min-h-screen flex flex-col">
+<div class="flex-grow p-container-padding max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-section-gap">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high/50 border border-white/10 rounded-full mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(132,204,22,0.8)]"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">In Progress</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Milestone 4: Bridge Pier Construction</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/70 text-sm">tag</span>
+                    Payment ID: TRC-992-BA
+                </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Form Area (Spans 8 cols on desktop) -->
+<div class="lg:col-span-8 space-y-gutter">
+<div class="glass-panel p-glass-padding glass-panel-active relative overflow-hidden animate-float">
+<!-- Decorative glow -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+                            Verification Submission
+                        </h2>
+<form class="space-y-8">
+<!-- Contractor Notes -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="notes">Contractor Notes / Summary</label>
+<textarea class="w-full bg-surface-container-high/30 border border-white/10 rounded-xl px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:bg-surface-container-high/50 transition-all duration-300 outline-none resize-none placeholder-on-surface-variant/50" id="notes" placeholder="Provide a brief summary of completed works..." rows="4"></textarea>
+</div>
+<!-- File Upload Zone -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Evidence &amp; Documentation</label>
+<div class="border-2 border-dashed border-primary/40 rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-primary/5 hover:bg-primary/10 hover:scale-[1.02] transition-all duration-300 cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-primary">add_photo_alternate</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface mb-1">Drag &amp; drop files here</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">or click to browse local files</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant/70">Supported: JPG, PNG, PDF (Max 50MB total)</p>
+</div>
+</div>
+<!-- Uploaded Files List (Mock) -->
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container/50 border border-white/5 rounded-lg transition-all duration-300">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">image</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pier_Foundation_North.jpg</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">4.2 MB • 100%</p>
+</div>
+</div>
+<button class="text-error hover:text-error-container transition-all duration-300" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="pt-4 border-t border-white/10 flex justify-end">
+<button class="px-6 py-3 bg-primary text-on-primary-container font-label-md text-label-md rounded-lg flex items-center gap-2 hover:bg-primary-fixed-dim hover:scale-[1.02] transition-all duration-300 shadow-[0_0_20px_rgba(132,204,22,0.2)] hover:shadow-[0_0_25px_rgba(132,204,22,0.4)]" type="button">
+<span class="material-symbols-outlined">send</span>
+                                    Submit for Verification
+                                </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Side Panel (Spans 4 cols on desktop) -->
+<div class="lg:col-span-4 space-y-gutter">
+<div class="glass-panel p-glass-padding">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+                            Payment Status
+                        </h3>
+<!-- Timeline -->
+<div class="relative pl-6 space-y-8 before:absolute before:inset-y-0 before:left-[11px] before:w-[2px] before:bg-surface-container-high">
+<!-- Step 1: Completed -->
+<div class="relative group timeline-item">
+<div class="absolute -left-[30px] top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-background z-10 shadow-[0_0_10px_rgba(132,204,22,0.5)] transition-all duration-300">
+<span class="material-symbols-outlined text-[14px] text-on-primary-container font-bold">check</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-all duration-300">Work Logged</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 12, 2023 - 09:45 AM</p>
+</div>
+</div>
+<!-- Step 2: Active -->
+<div class="relative group timeline-item">
+<div class="absolute -left-[30px] top-1 w-6 h-6 rounded-full border-2 border-primary bg-background flex items-center justify-center ring-4 ring-background z-10 animate-pulse-soft">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-all duration-300">Verification Pending</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Awaiting Inspector Approval</p>
+<div class="mt-3 p-3 bg-surface-container/50 border border-primary/20 rounded-lg text-sm font-body-md text-on-surface-variant border-l-2 border-l-primary transition-all duration-300">
+                                        Requires photo evidence of concrete pour depth.
+                                    </div>
+</div>
+</div>
+<!-- Step 3: Upcoming -->
+<div class="relative group opacity-50 timeline-item">
+<div class="absolute -left-[30px] top-1 w-6 h-6 rounded-full border-2 border-outline bg-background flex items-center justify-center ring-4 ring-background z-10 transition-all duration-300">
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface transition-all duration-300">Smart-Contract Disbursal</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Est. 48hrs post-verification</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Info Card -->
+<div class="glass-panel p-glass-padding bg-surface-container/30">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary text-3xl transition-all duration-300">info</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Smart Contract Escrow</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+                                    Funds for Milestone 4 (<strong>$450,000 USD</strong>) are currently locked in TRC-992-BA. Disbursal is automated upon cryptographic sign-off by municipal inspectors.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Minimal Footer -->
+<footer class="w-full py-8 px-container-padding flex flex-col md:flex-row justify-between items-center bg-surface-dim/80 backdrop-blur-md border-t border-white/5 mt-auto">
+<div class="font-headline-md text-headline-md text-primary mb-4 md:mb-0">TRACE</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60 mb-4 md:mb-0">© 2024 TRACE Government Transparency Initiative</p>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant/60 hover:text-primary transition-all duration-300" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant/60 hover:text-primary transition-all duration-300" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant/60 hover:text-primary transition-all duration-300" href="#">Support</a>
+</div>
+</footer>
+</main>
+</body></html>

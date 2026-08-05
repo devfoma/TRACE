@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TRACE | GovTrack Roadways</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#37003b",
+                    "tertiary": "#ffc1f9",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed-variant": "#304f00",
+                    "primary-fixed": "#acf847",
+                    "secondary": "#b3d17a",
+                    "primary": "#9ee939",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary": "#5a005f",
+                    "on-secondary-fixed": "#131f00",
+                    "on-secondary-container": "#a5c36d",
+                    "secondary-fixed": "#ceee93",
+                    "outline": "#8b947d",
+                    "background": "#10150a",
+                    "surface-dim": "#10150a",
+                    "surface-container-high": "#272c20",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e0e5d2",
+                    "on-tertiary-container": "#7d1883",
+                    "surface-container-lowest": "#0b1006",
+                    "surface": "#10150a",
+                    "on-secondary": "#243600",
+                    "inverse-primary": "#416900",
+                    "tertiary-fixed": "#ffd6f8",
+                    "error-container": "#93000a",
+                    "surface-tint": "#91db2a",
+                    "surface-container-low": "#181d12",
+                    "on-surface": "#e0e5d2",
+                    "primary-fixed-dim": "#91db2a",
+                    "on-tertiary-fixed-variant": "#7b1480",
+                    "inverse-on-surface": "#2d3226",
+                    "tertiary-fixed-dim": "#ffa9fa",
+                    "tertiary-container": "#ff90fd",
+                    "surface-variant": "#32362a",
+                    "primary-container": "#84cc16",
+                    "outline-variant": "#424936",
+                    "on-surface-variant": "#c1cab0",
+                    "on-background": "#e0e5d2",
+                    "on-primary-fixed": "#102000",
+                    "surface-container-highest": "#32362a",
+                    "secondary-fixed-dim": "#b3d17a",
+                    "on-primary-container": "#315200",
+                    "surface-container": "#1c2116",
+                    "on-primary": "#1f3700",
+                    "surface-bright": "#363b2e",
+                    "secondary-container": "#385005",
+                    "on-secondary-fixed-variant": "#364e03"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "32px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "section-gap": "48px",
+                    "glass-padding": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Outfit"],
+                    "headline-xl": ["Outfit"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #022c22; /* Deep forest green base */
+            overflow-x: hidden;
+            color: #e0e5d2;
+        }
+
+        .glass-panel {
+            background: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .active-glass-panel {
+            border-color: rgba(132, 204, 22, 0.3);
+            background: rgba(6, 78, 59, 0.6);
+        }
+
+        .liquid-glow {
+            box-shadow: 0 0 20px rgba(132, 204, 22, 0.15);
+        }
+
+        .route-transition {
+            animation: slideUpFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(132, 204, 22, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); }
+        }
+
+        /* Material Icon Sizing */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md bg-background min-h-screen">
+<!-- Global Layout Shell -->
+<div class="flex min-h-screen relative">
+<!-- SideNavBar (JSON Derived) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-variant/40 backdrop-blur-3xl border-r border-white/10 shadow-2xl flex flex-col h-full py-glass-padding z-[100] transition-all duration-300">
+<div class="px-6 mb-10 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center liquid-glow">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary leading-none">Project Alpha</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold mt-1">Government Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<!-- Dashboard Active State -->
+<a class="flex items-center px-4 py-3 rounded-xl transition-all text-primary-fixed font-bold border-r-2 border-primary-fixed bg-primary/10 group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:scale-110 transition-transform" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant/70 font-medium hover:bg-primary/10 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:scale-110 transition-transform" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Project Map</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant/70 font-medium hover:bg-primary/10 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:scale-110 transition-transform" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Budget Tracker</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant/70 font-medium hover:bg-primary/10 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:scale-110 transition-transform" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant/70 font-medium hover:bg-primary/10 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:scale-110 transition-transform" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-4 rounded-2xl flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">New Project</span>
+</button>
+<div class="mt-8 flex items-center p-3 rounded-2xl bg-white/5 border border-white/5">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional close-up portrait of a high-level government auditor in a modern, sustainably-built office environment. The lighting is crisp and natural, highlighting a friendly but authoritative expression. The color palette incorporates deep emerald greens and soft mint accents to match the TRACE dashboard's professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu8r07C31eizCo8mhtnBln9OUjE5b-FugOw5D1SmF2l4O2TcBqmkF-JePP_JgyN3hbuVzmQi6yE7uwIXhqzfgnx3epYJQPZVQPc_RtnEOFDVut4NVXFDN4ijFDBG1MzsM5TeYp9UlA5qZcW6NdS1zmo4uYkHjhWCt-T55sc5BKELWY49niZYsqqZORl1Yju_JfvZiSsM6GOK_zcY-JDPmmQsFsY4iOaXLEucgXBangPeLHBNM-eNUH1w"/>
+<div class="ml-3 overflow-hidden">
+<p class="text-sm font-bold text-on-surface truncate">Alex Sterling</p>
+<p class="text-xs text-on-surface-variant/60 truncate">Lead Auditor</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen relative">
+<!-- TopAppBar (JSON Derived) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-50 bg-surface-variant/40 backdrop-blur-3xl border-b border-white/10 shadow-sm h-20 flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-8">
+<div class="flex items-center space-x-2">
+<span class="font-headline-md text-headline-md font-black text-primary">TRACE</span>
+<span class="text-on-surface-variant/40 font-light px-2">|</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-tighter">GovTrack Roadways</span>
+</div>
+<div class="hidden lg:flex items-center space-x-6">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Directory</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Resources</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Archive</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group focus-within:ring-2 focus-within:ring-primary rounded-full transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-surface-container-low/50 border-none rounded-full pl-10 pr-4 py-2 w-64 text-label-md focus:ring-0 placeholder:text-on-surface-variant/40" placeholder="Search infrastructure..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-white/5 transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="bg-secondary-container/30 border border-secondary-fixed/20 text-secondary-fixed font-bold px-5 py-2 rounded-full hover:bg-secondary-container/50 transition-all text-label-md">
+                        Support
+                    </button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="pt-28 px-container-padding pb-gutter max-w-7xl mx-auto route-transition">
+<!-- Breadcrumbs & Heading -->
+<div class="mb-section-gap">
+<nav class="flex items-center space-x-2 text-label-sm text-on-surface-variant/60 mb-4 uppercase tracking-widest">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary-fixed font-bold">Dashboard</span>
+</nav>
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Central Oversight</h2>
+<p class="text-body-lg text-on-surface-variant mt-2 max-w-2xl">Real-time roadway project monitoring and fiscal transparency ledger.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high/40 px-4 py-2 rounded-full border border-white/5">
+<span class="w-2 h-2 rounded-full bg-primary pulse-dot"></span>
+<span class="text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Live System Feed</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main KPI Glass Card -->
+<div class="col-span-12 lg:col-span-8 glass-panel rounded-[32px] p-glass-padding active-glass-panel relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Resource Allocation</h3>
+<p class="text-label-md text-on-surface-variant">FY24 Regional Infrastructure Spend</p>
+</div>
+<div class="flex bg-surface-container-lowest rounded-xl p-1 border border-white/5">
+<button class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary-container text-label-sm font-bold">Value</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant text-label-sm font-medium hover:text-on-surface">Percent</button>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4">
+<!-- Chart Placeholder Micro-Animation -->
+<div class="w-full flex items-end gap-3 h-full">
+<div class="flex-1 bg-primary/20 rounded-t-2xl border-t border-primary/40 relative group cursor-pointer" style="height: 60%;">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl"></div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-2xl border-t border-primary/60 relative group cursor-pointer" style="height: 85%;">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl"></div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-2xl border-t border-primary/20 relative group cursor-pointer" style="height: 45%;">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl"></div>
+</div>
+<div class="flex-1 bg-primary-container rounded-t-2xl relative group cursor-pointer liquid-glow" style="height: 100%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-background px-3 py-1 rounded text-label-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">$4.2B</div>
+</div>
+<div class="flex-1 bg-primary/30 rounded-t-2xl border-t border-primary/50 relative group cursor-pointer" style="height: 70%;">
+</div>
+</div>
+</div>
+</div>
+<!-- Background Mesh Gradient Micro-Interaction -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -z-0 pointer-events-none"></div>
+</div>
+<!-- Secondary Metric -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="flex-1 glass-panel rounded-[32px] p-glass-padding border-white/5 flex flex-col justify-between">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="eco">eco</span>
+<span class="text-primary font-bold text-label-md">+12.4%</span>
+</div>
+<div>
+<h4 class="text-on-surface-variant text-label-md font-medium uppercase tracking-widest mb-1">Eco-Compliance</h4>
+<div class="text-headline-lg font-black text-on-surface">Sustainable</div>
+</div>
+</div>
+<div class="flex-1 glass-panel rounded-[32px] p-glass-padding border-white/5 flex flex-col justify-between">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="verified_user">verified_user</span>
+<span class="text-on-surface-variant font-bold text-label-md">Audit Passed</span>
+</div>
+<div>
+<h4 class="text-on-surface-variant text-label-md font-medium uppercase tracking-widest mb-1">Safety Index</h4>
+<div class="text-headline-lg font-black text-on-surface">98.2 / 100</div>
+</div>
+</div>
+</div>
+<!-- Active Projects List (Asymmetric Layout) -->
+<div class="col-span-12 glass-panel rounded-[32px] p-glass-padding border-white/10">
+<div class="flex justify-between items-center mb-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">Priority Initiatives</h3>
+<button class="text-primary text-label-md font-bold flex items-center gap-2 hover:underline">
+                                View Roadmap <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Project Card 1 -->
+<div class="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container/50 text-secondary-fixed text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<span class="text-on-surface-variant text-label-sm">84%</span>
+</div>
+<h4 class="text-on-surface font-bold text-lg group-hover:text-primary transition-colors">North-West Link Upgrade</h4>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-2">Implementation of recycled asphalt layers across 42km of state highway infrastructure.</p>
+<div class="mt-6 w-full h-1.5 bg-background rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Planned</span>
+<span class="text-on-surface-variant text-label-sm">0%</span>
+</div>
+<h4 class="text-on-surface font-bold text-lg group-hover:text-primary transition-colors">Harbor Basin Electrification</h4>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-2">Fleet conversion for heavy maintenance vehicles and smart grid charging pods.</p>
+<div class="mt-6 w-full h-1.5 bg-background rounded-full overflow-hidden">
+<div class="h-full bg-surface-container-highest rounded-full" style="width: 5%"></div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container/50 text-secondary-fixed text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<span class="text-on-surface-variant text-label-sm">32%</span>
+</div>
+<h4 class="text-on-surface font-bold text-lg group-hover:text-primary transition-colors">Rural Transit Expansion</h4>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-2">Deploying automated rapid transit lanes in underdeveloped economic zones.</p>
+<div class="mt-6 w-full h-1.5 bg-background rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 32%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-Interactions JavaScript -->
+<script>
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Mock routing logic for visual demonstration
+                if(link.classList.contains('active-route')) return;
+                
+                const currentMain = document.querySelector('main > div');
+                currentMain.style.opacity = '0';
+                currentMain.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    currentMain.style.opacity = '1';
+                    currentMain.style.transform = 'translateY(0)';
+                }, 400);
+            });
+        });
+
+        // Hover glow effect for the primary card
+        const card = document.querySelector('.active-glass-panel');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    </script>
+</body></html>

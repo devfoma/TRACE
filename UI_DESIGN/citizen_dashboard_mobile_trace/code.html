@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Citizen Dashboard - TRACE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#18362c",
+                        "outline": "#8e9379",
+                        "surface-container-lowest": "#0a0f0e",
+                        "tertiary-fixed": "#c2ecd6",
+                        "tertiary-fixed-dim": "#a7d0bb",
+                        "primary": "#ffffff",
+                        "secondary-fixed": "#c8eadb",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#313635",
+                        "tertiary-container": "#c2ecd6",
+                        "surface-bright": "#353a39",
+                        "primary-fixed": "#c3f400",
+                        "on-surface": "#dfe3e1",
+                        "on-tertiary-container": "#466c5b",
+                        "on-tertiary-fixed-variant": "#284e3e",
+                        "on-primary": "#283500",
+                        "surface-container": "#1c2120",
+                        "on-tertiary": "#103728",
+                        "background": "#101413",
+                        "surface-tint": "#abd600",
+                        "on-tertiary-fixed": "#002115",
+                        "on-secondary-container": "#9bbcaf",
+                        "surface-container-high": "#262b2a",
+                        "on-primary-container": "#556d00",
+                        "inverse-primary": "#506600",
+                        "primary-fixed-dim": "#abd600",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#2d3130",
+                        "tertiary": "#ffffff",
+                        "surface": "#101413",
+                        "outline-variant": "#444933",
+                        "primary-container": "#c3f400",
+                        "on-secondary-fixed": "#012018",
+                        "on-secondary-fixed-variant": "#2f4d42",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "secondary": "#adcec0",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dfe3e1",
+                        "surface-dim": "#101413",
+                        "secondary-fixed-dim": "#adcec0",
+                        "surface-variant": "#313635",
+                        "on-primary-fixed": "#161e00",
+                        "secondary-container": "#2f4d42",
+                        "surface-container-low": "#181c1c",
+                        "on-background": "#dfe3e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "44px",
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "12px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .map-bg {
+            background-color: #06261D;
+            /* Placeholder for actual map implementation */
+            background-image: radial-gradient(circle at center, rgba(195, 244, 0, 0.05) 0%, transparent 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative overflow-hidden font-body-md">
+<!-- Full Screen Map Background Placeholder -->
+<div class="absolute inset-0 z-0 map-bg" data-location="Seattle" style="">
+<img class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="A highly detailed, stylized digital map of a city in a dark mode aesthetic. The map uses deep forest greens and almost black tones for landmasses and water bodies. Streets are faintly glowing lines of subtle lime green. A few key locations are highlighted with brighter, bioluminescent lime green dots that seem to gently pulse. The overall mood is mysterious, high-tech, and organic, blending cyber elements with natural forest colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoRQ4VPHawYhmofhRTEhtaAAoFOf0m5LenZpvF1ln1I5QOmgnH4XfZ13fmpPSkb9TQwEdJB7OVD8B9f95kuSsdVd7Haoee9UJuHAm4-oC4IJ8kex3Bg2E4bo2QAXJ3S65UZS6-UtQPsVNTTH1verDAC50vYL47afhzpbP1eOwiInFQD3kDXXWKa5TRaXlALNGlgq2c8yGLdDlTj8yFSQsT55FsjQCkot1a2TQYcWaxsR075TCZJ6SeQg"/>
+</div>
+<!-- Top Navigation / Search Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-touch-target-min bg-surface/60 backdrop-blur-3xl border-b border-white/10">
+<div class="flex items-center gap-4 w-full">
+<button class="text-primary hover:bg-white/5 active:scale-95 transition-transform p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container/50 border-none border-b border-on-surface-variant focus:border-primary-fixed focus:ring-0 text-primary font-body-md py-2 pl-10 pr-4 rounded-t-lg transition-colors placeholder:text-on-surface-variant" placeholder="Search projects or locations" type="text"/>
+</div>
+<button class="w-8 h-8 rounded-full overflow-hidden border border-outline/30 active:scale-95 transition-transform flex items-center justify-center bg-surface-container-high">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area (Map Interaction Overlay) -->
+<main class="relative z-10 w-full h-full pt-[60px] pb-[120px] pointer-events-none">
+<!-- Map Markers (Simulated) -->
+<div class="absolute top-[30%] left-[40%] pointer-events-auto group">
+<div class="w-4 h-4 bg-primary-fixed rounded-full shadow-[0_0_15px_rgba(195,244,0,0.6)] animate-pulse"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">River Clean-up</div>
+</div>
+<div class="absolute top-[50%] left-[20%] pointer-events-auto group">
+<div class="w-3 h-3 bg-tertiary-fixed rounded-full shadow-[0_0_10px_rgba(194,236,214,0.4)]"></div>
+</div>
+<div class="absolute top-[65%] left-[70%] pointer-events-auto group">
+<div class="w-5 h-5 bg-primary-fixed rounded-full shadow-[0_0_20px_rgba(195,244,0,0.8)] border-2 border-background flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-on-primary-fixed">eco</span>
+</div>
+<div class="absolute top-7 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Urban Garden</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-[140px] right-margin-mobile z-40">
+<button class="bg-primary-fixed text-on-primary-fixed font-label-md text-label-md flex items-center gap-2 px-6 py-4 rounded-full shadow-lg hover:shadow-[0_0_20px_rgba(195,244,0,0.3)] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+            Report Issue
+        </button>
+</div>
+<!-- Bottom Overlay: Nearby Projects -->
+<div class="fixed bottom-[80px] w-full px-margin-mobile z-30">
+<div class="glass-panel rounded-xl p-4 w-full overflow-hidden">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-label-md text-label-md text-primary tracking-wider uppercase">Nearby Projects</h2>
+<button class="text-primary-fixed text-label-sm font-label-sm flex items-center hover:underline">
+                    View All <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</button>
+</div>
+<!-- Horizontal scroll for projects -->
+<div class="flex gap-gutter-mobile overflow-x-auto pb-2 snap-x hide-scrollbar">
+<!-- Project Card 1 -->
+<div class="min-w-[240px] bg-surface-container/40 rounded-lg p-3 snap-start border border-white/5 active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed">park</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md text-primary font-semibold line-clamp-1">Downtown Canopy</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1 mt-1">0.4 miles away</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[65%]"></div>
+</div>
+<span class="font-label-sm text-[10px] text-primary-fixed">65%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="min-w-[240px] bg-surface-container/40 rounded-lg p-3 snap-start border border-white/5 active:scale-[0.98] transition-transform cursor-pointer">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed">water_drop</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md text-primary font-semibold line-clamp-1">River Renewal</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant line-clamp-1 mt-1">1.2 miles away</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[30%]"></div>
+</div>
+<span class="font-label-sm text-[10px] text-primary-fixed">30%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/40 backdrop-blur-[40px] border-t border-white/5 shadow-lg flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary-fixed rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200 px-4 py-1" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-sm text-label-sm mt-1">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200 px-4 py-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-200 px-4 py-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>
