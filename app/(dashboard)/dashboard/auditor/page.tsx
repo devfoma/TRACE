@@ -1,53 +1,171 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import {
+  projects,
+  portfolio,
+  formatNaira,
+  formatDate,
+} from "@/lib/projects";
+
+type RiskBand = "Low" | "Medium" | "High";
+
+interface AuditRow {
+  hash: string;
+  projectId: string;
+  projectTitle: string;
+  milestone: string;
+  amount: number;
+  date: string;
+  risk: number;
+  band: RiskBand;
+  status: "Verified" | "Flagged" | "Pending";
+}
+
+/**
+ * Risk score is derived, not hand-written: it rises with variation orders,
+ * low transparency, unverified milestones and open citizen reports.
+ */
+function buildRows(): AuditRow[] {
+  return projects
+    .flatMap((p) =>
+      p.ledger.map((e) => {
+        let risk = 100 - p.transparencyIndex;
+        if (e.type === "Variation") risk += 25;
+        if (e.type === "Mobilisation") risk += 8;
+        risk += Math.min(20, p.openReports * 2);
+        if (p.status === "Flagged") risk += 20;
+        risk = Math.max(4, Math.min(97, risk));
+
+        const band: RiskBand = risk >= 70 ? "High" : risk >= 40 ? "Medium" : "Low";
+        const milestone =
+          p.milestones.find((m) => m.txHash === e.txHash)?.title ?? e.type;
+
+        return {
+          hash: e.txHash,
+          projectId: p.id,
+          projectTitle: p.title,
+          milestone,
+          amount: e.amount,
+          date: e.date,
+          risk,
+          band,
+          status:
+            p.status === "Flagged" && band === "High"
+              ? ("Flagged" as const)
+              : p.milestones.some((m) => m.txHash === e.txHash)
+                ? ("Verified" as const)
+                : ("Pending" as const),
+        };
+      }),
+    )
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+const bandStyles: Record<RiskBand, string> = {
+  High: "text-[var(--color-error)]",
+  Medium: "text-[var(--color-secondary-container)]",
+  Low: "text-[var(--color-primary)]",
+};
+
+const statusStyles = {
+  Verified: "bg-[var(--color-secondary-container)]/20 text-[var(--color-secondary-container)] border border-[var(--color-secondary-container)]/40",
+  Flagged: "bg-[#93000a]/30 text-[#ffb4ab] border border-[#ffb4ab]/40",
+  Pending: "bg-white/10 text-white border border-white/20",
+} as const;
+
 export default function AuditorPortal() {
+  const rows = useMemo(buildRows, []);
+  const [band, setBand] = useState<RiskBand | "All">("All");
+
+  const visible = rows.filter((r) => band === "All" || r.band === band);
+
+  const flagged = rows.filter((r) => r.band === "High");
+  const exposure = flagged.reduce((s, r) => s + Math.abs(r.amount), 0);
+
   return (
     <div className="space-y-6">
-      <header className="flex justify-between items-end">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-white">Integrity Assurance Portal</h1>
-          <p className="opacity-80">Independent Auditor View - Immutable transaction histories and anomaly detection.</p>
+          <h1 className="font-heading text-3xl font-bold text-white">
+            Integrity Assurance Portal
+          </h1>
+          <p className="opacity-80">
+            Independent auditor view — immutable transaction histories and
+            anomaly detection.
+          </p>
         </div>
-        <div className="flex gap-2">
-          <button className="btn-secondary text-sm">Download Blockchain Ledger</button>
-        </div>
+        <button className="btn-secondary text-sm">Download ledger</button>
       </header>
 
-      {/* Main Audit Data Table */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { label: "Transactions indexed", value: String(rows.length) },
+          { label: "High-risk entries", value: String(flagged.length) },
+          { label: "Value at risk", value: formatNaira(exposure) },
+          { label: "Critical AI findings", value: String(portfolio.criticalInsights) },
+        ].map((s) => (
+          <div key={s.label} className="glass-panel p-6">
+            <p className="text-[10px] tracking-widest uppercase opacity-60">
+              {s.label}
+            </p>
+            <p className="mt-2 font-heading text-3xl font-bold text-white">{s.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {(["All", "High", "Medium", "Low"] as const).map((b) => (
+          <button
+            key={b}
+            onClick={() => setBand(b)}
+            className={`rounded-full px-3 py-1 text-xs transition-colors ${
+              band === b
+                ? "bg-[var(--color-primary-container)] font-semibold text-[#1f3700]"
+                : "border border-white/15 text-white/70 hover:border-[var(--color-primary)]/50"
+            }`}
+          >
+            {b === "All" ? "All risk bands" : `${b} risk`}
+          </button>
+        ))}
+      </div>
+
       <div className="glass-panel p-6">
-        <h2 className="text-lg font-heading font-semibold text-white mb-4">Recent Blockchain Transactions</h2>
-        
+        <h2 className="mb-4 font-heading text-lg font-semibold text-white">
+          On-chain Transactions
+        </h2>
+
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm font-sans">
+          <table className="w-full text-left font-sans text-sm">
             <thead className="bg-[#181d12] text-[var(--color-primary)]">
               <tr>
-                <th className="p-4 font-semibold uppercase tracking-wider text-[10px]">Tx Hash</th>
-                <th className="p-4 font-semibold uppercase tracking-wider text-[10px]">Project</th>
-                <th className="p-4 font-semibold uppercase tracking-wider text-[10px]">Milestone</th>
-                <th className="p-4 font-semibold uppercase tracking-wider text-[10px]">Amount</th>
-                <th className="p-4 font-semibold uppercase tracking-wider text-[10px]">AI Risk Score</th>
-                <th className="p-4 font-semibold uppercase tracking-wider text-[10px]">Status</th>
+                {["Tx Hash", "Project", "Milestone", "Date", "Amount", "AI Risk Score", "Status"].map((h) => (
+                  <th key={h} className="p-4 text-[10px] font-semibold tracking-wider uppercase">
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--color-emerald)]/30">
-              {[
-                { hash: "0x3f...8a2", project: "Nzam Road", milestone: "Site Clearance", amount: "₦ 15,000,000", risk: "Low (12%)", status: "Verified" },
-                { hash: "0x7b...9c1", project: "Amansea-Ebenebe", milestone: "Equipment Proc.", amount: "₦ 42,500,000", risk: "High (89%)", status: "Flagged" },
-                { hash: "0x1a...4d5", project: "Lagos-Ibadan Exp", milestone: "Asphalt Laying", amount: "₦ 120,000,000", risk: "Med (45%)", status: "Verified" },
-                { hash: "0x9c...2f8", project: "Awba Ofemili", milestone: "Drainage Install", amount: "₦ 8,200,000", risk: "Low (5%)", status: "Pending" },
-              ].map((tx, idx) => (
-                <tr key={idx} className="hover:bg-[var(--color-emerald)]/10 transition-colors">
-                  <td className="p-4 font-mono text-[var(--color-primary)] opacity-80">{tx.hash}</td>
-                  <td className="p-4 text-white">{tx.project}</td>
-                  <td className="p-4 opacity-80">{tx.milestone}</td>
-                  <td className="p-4 font-semibold">{tx.amount}</td>
-                  <td className={`p-4 font-bold ${tx.risk.includes('High') ? 'text-[var(--color-error)]' : 'text-[var(--color-primary)]'}`}>
-                    {tx.risk}
+              {visible.map((tx, idx) => (
+                <tr key={`${tx.hash}-${idx}`} className="transition-colors hover:bg-[var(--color-emerald)]/10">
+                  <td className="p-4 font-mono text-[var(--color-primary)] opacity-80">
+                    {tx.hash}
                   </td>
                   <td className="p-4">
-                    <span className={`text-[10px] px-2 py-1 rounded-full uppercase tracking-wider ${
-                      tx.status === 'Verified' ? 'bg-[var(--color-secondary-container)] text-[var(--color-on-secondary-container)]' : 
-                      tx.status === 'Flagged' ? 'bg-[var(--color-error)] text-white' : 
-                      'bg-gray-700 text-white'
-                    }`}>
+                    <Link href={`/projects/${tx.projectId}`} className="text-white hover:text-[var(--color-primary)]">
+                      {tx.projectTitle}
+                    </Link>
+                  </td>
+                  <td className="p-4 opacity-80">{tx.milestone}</td>
+                  <td className="p-4 text-xs opacity-60">{formatDate(tx.date)}</td>
+                  <td className="p-4 font-semibold">{formatNaira(tx.amount)}</td>
+                  <td className={`p-4 font-bold ${bandStyles[tx.band]}`}>
+                    {tx.band} ({tx.risk}%)
+                  </td>
+                  <td className="p-4">
+                    <span className={`rounded-full px-2 py-1 text-[10px] tracking-wider uppercase ${statusStyles[tx.status]}`}>
                       {tx.status}
                     </span>
                   </td>
@@ -56,8 +174,42 @@ export default function AuditorPortal() {
             </tbody>
           </table>
         </div>
+
+        {visible.length === 0 && (
+          <p className="py-10 text-center text-sm opacity-60">
+            No transactions in this risk band.
+          </p>
+        )}
       </div>
 
+      <div className="glass-panel glass-panel-active p-6">
+        <h2 className="mb-4 font-heading text-lg font-semibold text-[#ffb4ab]">
+          Open Critical Findings
+        </h2>
+        <ul className="space-y-4">
+          {projects
+            .flatMap((p) =>
+              p.aiInsights
+                .filter((i) => i.severity === "critical")
+                .map((i) => ({ p, i })),
+            )
+            .map(({ p, i }, idx) => (
+              <li key={idx} className="border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-semibold text-white">{i.title}</p>
+                  <span className="text-xs opacity-50">{i.confidence}% confidence</span>
+                </div>
+                <p className="mt-1 text-sm opacity-75">{i.detail}</p>
+                <Link
+                  href={`/projects/${p.id}`}
+                  className="mt-2 inline-block text-xs text-[var(--color-primary)] hover:underline"
+                >
+                  {p.title} →
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </div>
     </div>
   );
 }

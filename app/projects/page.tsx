@@ -1,76 +1,213 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client";
 
-// Mock data for projects
-const mockProjects = [
-  { id: 1, title: "Nzam Road Construction", location: "Anambra West LGA", status: "In Progress", progress: 65 },
-  { id: 2, title: "Amansea-Ebenebe Road", location: "Awka North LGA", status: "Planned", progress: 0 },
-  { id: 3, title: "Lagos-Ibadan Expressway", location: "South West", status: "In Progress", progress: 82 },
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import PublicNav from "@/components/PublicNav";
+import {
+  projects,
+  statusStyles,
+  formatNaira,
+  type ProjectStatus,
+} from "@/lib/projects";
+
+const filters: (ProjectStatus | "All")[] = [
+  "All",
+  "In Progress",
+  "Completed",
+  "Mobilisation",
+  "Flagged",
 ];
 
 export default function PublicProjectsPage() {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<ProjectStatus | "All">("All");
+  const [selected, setSelected] = useState(projects[0].id);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      const matchesQuery =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.state.toLowerCase().includes(q) ||
+        p.contractor.toLowerCase().includes(q) ||
+        p.location.toLowerCase().includes(q);
+      const matchesStatus = status === "All" || p.status === status;
+      return matchesQuery && matchesStatus;
+    });
+  }, [query, status]);
+
+  const active = projects.find((p) => p.id === selected) ?? visible[0];
+
   return (
     <main className="min-h-screen bg-[var(--color-background)]">
-      {/* Navigation Bar */}
-      <nav className="relative z-10 w-full p-6 flex justify-between items-center max-w-7xl mx-auto border-b border-[var(--color-emerald)]">
-        <div className="flex items-center gap-3">
-          <Link href="/">
-            <Image src="/Logo.png" alt="TRACE Logo" width={32} height={32} className="object-contain" />
-          </Link>
-          <span className="text-xl font-bold font-heading text-[var(--color-primary)]">TRACE</span>
-        </div>
-        <div className="flex gap-6 items-center font-sans text-sm">
-          <Link href="/projects" className="text-[var(--color-primary)] border-b border-[var(--color-primary)] pb-1">Projects</Link>
-          <Link href="/report" className="text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">Report Issue</Link>
-          <Link href="/login" className="btn-secondary ml-4">Stakeholder Login</Link>
-        </div>
-      </nav>
+      <PublicNav />
 
-      <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col lg:flex-row gap-8 h-[calc(100vh-100px)]">
-        
-        {/* Sidebar - Project List */}
-        <div className="w-full lg:w-1/3 flex flex-col gap-4 overflow-y-auto pr-2">
-          <h1 className="text-3xl font-heading font-semibold text-white mb-2">Ongoing Projects</h1>
-          <input 
-            type="text" 
-            placeholder="Search projects..." 
-            className="input-glass w-full mb-4"
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-8 lg:h-[calc(100vh-104px)] lg:flex-row">
+        {/* Project list */}
+        <div className="flex w-full flex-col gap-4 overflow-y-auto pr-2 lg:w-1/3">
+          <div>
+            <h1 className="font-heading text-3xl font-semibold text-white">
+              Federal Projects
+            </h1>
+            <p className="mt-1 text-sm opacity-70">
+              {visible.length} of {projects.length} projects
+            </p>
+          </div>
+
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name, state or contractor…"
+            className="input-glass w-full"
           />
-          
-          {mockProjects.map(project => (
-            <div key={project.id} className="glass-panel p-5 cursor-pointer hover:border-[var(--color-primary-container)] transition-colors">
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="font-heading font-semibold text-lg">{project.title}</h3>
-                <span className={`text-[10px] px-2 py-1 rounded-full uppercase tracking-wider ${project.status === 'In Progress' ? 'bg-[var(--color-secondary-container)] text-[var(--color-on-secondary-container)]' : 'bg-gray-700 text-white'}`}>
+
+          <div className="flex flex-wrap gap-2">
+            {filters.map((f) => (
+              <button
+                key={f}
+                onClick={() => setStatus(f)}
+                className={`rounded-full px-3 py-1 text-xs transition-colors ${
+                  status === f
+                    ? "bg-[var(--color-primary-container)] font-semibold text-[#1f3700]"
+                    : "border border-white/15 text-white/70 hover:border-[var(--color-primary)]/50"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+
+          {visible.map((project) => (
+            <button
+              key={project.id}
+              onClick={() => setSelected(project.id)}
+              className={`glass-panel p-5 text-left transition-colors ${
+                selected === project.id
+                  ? "glass-panel-active border-[var(--color-primary-container)]"
+                  : "hover:border-[var(--color-primary-container)]"
+              }`}
+            >
+              <div className="mb-2 flex items-start justify-between gap-3">
+                <h3 className="font-heading text-base font-semibold">
+                  {project.title}
+                </h3>
+                <span
+                  className={`shrink-0 rounded-full px-2 py-1 text-[10px] tracking-wider uppercase ${statusStyles[project.status]}`}
+                >
                   {project.status}
                 </span>
               </div>
-              <p className="text-sm opacity-80 mb-4">{project.location}</p>
-              
-              <div className="w-full h-1.5 bg-[var(--color-emerald)] rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-[var(--color-primary)] rounded-full" 
+              <p className="mb-1 text-sm opacity-80">{project.location}</p>
+              <p className="mb-4 text-xs opacity-60">{project.contractor}</p>
+
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-emerald)]">
+                <div
+                  className="h-full rounded-full bg-[var(--color-primary)]"
                   style={{ width: `${project.progress}%` }}
                 />
               </div>
-              <p className="text-xs text-right mt-1 opacity-70">{project.progress}% Complete</p>
-            </div>
+              <div className="mt-1 flex justify-between text-xs opacity-70">
+                <span>{formatNaira(project.contractSum)}</span>
+                <span>{project.progress}% complete</span>
+              </div>
+            </button>
           ))}
+
+          {visible.length === 0 && (
+            <p className="glass-panel p-6 text-sm opacity-70">
+              No projects match that search.
+            </p>
+          )}
         </div>
 
-        {/* Map View */}
-        <div className="w-full lg:w-2/3 glass-panel relative overflow-hidden flex items-center justify-center">
-          {/* Placeholder for actual Leaflet/Map component */}
-          <div className="absolute inset-0 bg-[#022019] opacity-80 z-0" />
-          <div className="relative z-10 text-center">
-            <svg className="w-16 h-16 mx-auto mb-4 text-[var(--color-primary)] opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-            </svg>
-            <p className="font-heading text-xl">Interactive GIS Map Area</p>
-            <p className="text-sm opacity-70 font-sans mt-2">Geospatial tracking of projects loads here.</p>
+        {/* Map / preview */}
+        <div className="glass-panel relative w-full overflow-hidden lg:w-2/3">
+          <div className="absolute inset-0 z-0 bg-[#022019] opacity-80" />
+          <div
+            className="pointer-events-none absolute inset-0 z-0 opacity-20"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(132,204,22,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(132,204,22,0.25) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+            }}
+          />
+
+          {/* Plotted markers, positioned from lat/lng across Nigeria's bbox */}
+          {projects.map((p) => {
+            const left = ((p.coords.lng - 2.6) / (14.7 - 2.6)) * 100;
+            const bottom = ((p.coords.lat - 4.0) / (14.0 - 4.0)) * 100;
+            const isActive = p.id === selected;
+            return (
+              <button
+                key={p.id}
+                onClick={() => setSelected(p.id)}
+                title={p.title}
+                className="absolute z-10 -translate-x-1/2 translate-y-1/2"
+                style={{ left: `${left}%`, bottom: `${bottom}%` }}
+              >
+                <span
+                  className={`block rounded-full transition-all ${
+                    isActive
+                      ? "h-4 w-4 bg-[var(--color-primary)] shadow-[0_0_16px_rgba(158,233,57,0.9)]"
+                      : p.status === "Flagged"
+                        ? "h-3 w-3 bg-[#ffb4ab]"
+                        : "h-3 w-3 bg-[var(--color-secondary-container)]/70"
+                  }`}
+                />
+                {isActive && (
+                  <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[var(--color-primary)]/60" />
+                )}
+              </button>
+            );
+          })}
+
+          {active && (
+            <div className="glass-panel glass-panel-active absolute right-6 bottom-6 left-6 z-20 p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h2 className="font-heading text-xl font-semibold text-white">
+                    {active.title}
+                  </h2>
+                  <p className="mt-1 text-sm opacity-75">
+                    {active.location} · {active.lengthKm} km · {active.mda}
+                  </p>
+                </div>
+                <Link href={`/projects/${active.id}`} className="btn-primary">
+                  View full record
+                </Link>
+              </div>
+
+              <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {[
+                  { label: "Contract sum", value: formatNaira(active.contractSum) },
+                  { label: "Disbursed", value: formatNaira(active.disbursed) },
+                  { label: "Progress", value: `${active.progress}%` },
+                  { label: "Transparency", value: `${active.transparencyIndex}/100` },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <p className="text-[10px] tracking-widest uppercase opacity-60">
+                      {s.label}
+                    </p>
+                    <p className="mt-1 font-heading text-lg font-semibold text-[var(--color-primary)]">
+                      {s.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="relative z-0 flex h-full min-h-[420px] items-center justify-center text-center">
+            <div className="opacity-40">
+              <p className="font-heading text-xl">Geospatial Project Map</p>
+              <p className="mt-2 font-sans text-sm">
+                Markers plotted from project coordinates
+              </p>
+            </div>
           </div>
         </div>
-
       </div>
     </main>
   );

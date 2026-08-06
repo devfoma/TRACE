@@ -1,0 +1,185 @@
+"use client";
+
+/**
+ * TRACE — client session layer.
+ *
+ * User data is dynamic: whatever is entered at login drives the display name,
+ * initials, organisation and role-based navigation across the whole app.
+ * Persisted in a cookie so it survives refresh and is readable by proxy/edge
+ * logic later. Construction data (lib/projects.ts) stays mocked.
+ */
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+export type Role = "contractor" | "mda" | "auditor" | "legislator" | "citizen";
+
+export interface TraceUser {
+  name: string;
+  email: string;
+  role: Role;
+  organisation: string;
+  signedInAt: string;
+}
+
+export const roleLabels: Record<Role, string> = {
+  contractor: "Contractor",
+  mda: "MDA / Government Official",
+  auditor: "Auditor",
+  legislator: "Legislator",
+  citizen: "Citizen",
+};
+
+export const roleHomes: Record<Role, string> = {
+  contractor: "/dashboard/contractor",
+  mda: "/dashboard/mda",
+  auditor: "/dashboard/auditor",
+  legislator: "/dashboard/legislator",
+  citizen: "/projects",
+};
+
+export const roleOrganisations: Record<Role, string> = {
+  contractor: "Registered Contractor",
+  mda: "Federal Ministry of Works",
+  auditor: "Office of the Auditor-General",
+  legislator: "National Assembly",
+  citizen: "Public",
+};
+
+export interface NavItem {
+  href: string;
+  label: string;
+  roles: Role[];
+}
+
+export const navItems: NavItem[] = [
+  { href: "/dashboard", label: "Overview", roles: ["contractor", "mda", "auditor", "legislator"] },
+  { href: "/dashboard/projects", label: "Projects Map", roles: ["contractor", "mda", "auditor", "legislator"] },
+  { href: "/dashboard/reports", label: "Incident Reports", roles: ["mda", "auditor", "legislator"] },
+  { href: "/dashboard/financials", label: "Financial Ledgers", roles: ["contractor", "mda", "auditor", "legislator"] },
+];
+
+export const portalItems: NavItem[] = [
+  { href: "/dashboard/contractor", label: "Contractor Portal", roles: ["contractor", "mda"] },
+  { href: "/dashboard/mda", label: "MDA Command Centre", roles: ["mda"] },
+  { href: "/dashboard/auditor", label: "Integrity Assurance", roles: ["auditor", "mda"] },
+  { href: "/dashboard/legislator", label: "Oversight Desk", roles: ["legislator", "mda"] },
+];
+
+const COOKIE = "trace_session";
+
+function readCookie(name: string): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(`${name}=`));
+  return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+}
+
+function writeCookie(name: string, value: string) {
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${60 * 60 * 8}; samesite=lax`;
+}
+
+function clearCookie(name: string) {
+  document.cookie = `${name}=; path=/; max-age=0`;
+}
+
+/** "Adaeze Okonkwo" → "AO"; "demo@trace.gov.ng" → "DE" */
+export function initialsOf(user: TraceUser | null): string {
+  if (!user) return "??";
+  const source = user.name?.trim() || user.email;
+  const parts = source.replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean);
+  if (parts.length === 0) return "??";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+/** Derives a readable name from an email when none was supplied. */
+export function nameFromEmail(email: string): string {
+  return email
+    .replace(/@.*/, "")
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((p) => p[0].toUpperCase() + p.slice(1))
+    .join(" ");
+}
+
+interface SessionValue {
+  user: TraceUser | null;
+  ready: boolean;
+  initials: string;
+  roleLabel: string;
+  signIn: (input: { email: string; role: Role; name?: string }) => TraceUser;
+  signOut: () => void;
+  can: (roles: Role[]) => boolean;
+}
+
+const SessionContext = createContext<SessionValue | null>(null);
+
+export function SessionProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<TraceUser | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const raw = readCookie(COOKIE);
+    if (raw) {
+      try {
+        setUser(JSON.parse(raw) as TraceUser);
+      } catch {
+        clearCookie(COOKIE);
+      }
+    }
+    setReady(true);
+  }, []);
+
+  const signIn = useCallback(
+    ({ email, role, name }: { email: string; role: Role; name?: string }) => {
+      const next: TraceUser = {
+        email,
+        role,
+        name: name?.trim() || nameFromEmail(email),
+        organisation: roleOrganisations[role],
+        signedInAt: new Date().toISOString(),
+      };
+      writeCookie(COOKIE, JSON.stringify(next));
+      // legacy cookie kept for any middleware/proxy checks
+      writeCookie("trace_role", role);
+      setUser(next);
+      return next;
+    },
+    [],
+  );
+
+  const signOut = useCallback(() => {
+    clearCookie(COOKIE);
+    clearCookie("trace_role");
+    setUser(null);
+  }, []);
+
+  const value = useMemo<SessionValue>(
+    () => ({
+      user,
+      ready,
+      initials: initialsOf(user),
+      roleLabel: user ? roleLabels[user.role] : "Guest",
+      signIn,
+      signOut,
+      can: (roles: Role[]) => (user ? roles.includes(user.role) : false),
+    }),
+    [user, ready, signIn, signOut],
+  );
+
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+}
+
+export function useSession(): SessionValue {
+  const ctx = useContext(SessionContext);
+  if (!ctx) throw new Error("useSession must be used inside <SessionProvider>");
+  return ctx;
+}

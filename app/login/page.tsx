@@ -1,62 +1,121 @@
 "use client";
+
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Logo from "@/components/Logo";
+import { useSession, roleHomes, roleLabels, type Role } from "@/lib/session";
+
+const roles: Role[] = ["contractor", "mda", "auditor", "legislator"];
 
 export default function LoginPage() {
-  const [role, setRole] = useState("contractor");
+  const [role, setRole] = useState<Role>("mda");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("demo@trace.gov.ng");
+  const { signIn } = useSession();
   const router = useRouter();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate setting a cookie/token for the role
-    document.cookie = `trace_role=${role}; path=/`;
-    router.push(`/dashboard/${role}`);
+    signIn({ email, role, name });
+    router.push(roleHomes[role]);
   };
 
   return (
-    <main className="min-h-screen bg-[var(--color-background)] flex flex-col justify-center items-center p-6 relative overflow-hidden">
-      <div className="absolute inset-0 z-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'url("/globe.svg")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-      
-      <div className="z-10 w-full max-w-md glass-panel p-10 flex flex-col items-center">
-        <Link href="/" className="mb-6 flex flex-col items-center gap-2 cursor-pointer">
-          <Image src="/Logo.png" alt="TRACE Logo" width={48} height={48} className="object-contain" />
-          <span className="text-2xl font-bold font-heading text-[var(--color-primary)]">TRACE</span>
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-background)] p-6">
+      <div
+        className="pointer-events-none absolute inset-0 z-0 opacity-5"
+        style={{
+          backgroundImage: 'url("/globe.svg")',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+
+      <div className="glass-panel z-10 flex w-full max-w-md flex-col items-center p-10">
+        <Link href="/" className="mb-6 flex cursor-pointer flex-col items-center gap-3">
+          <Logo size={64} />
+          <span className="font-heading text-2xl font-bold text-[var(--color-primary)]">
+            TRACE
+          </span>
         </Link>
 
-        <h1 className="text-2xl font-heading font-semibold text-white mb-2">Secure Login</h1>
-        <p className="text-sm opacity-70 mb-8 text-center font-sans">Access the Transparent Road Accountability & Construction Ecosystem.</p>
+        <h1 className="mb-2 font-heading text-2xl font-semibold text-white">
+          Secure Login
+        </h1>
+        <p className="mb-8 text-center font-sans text-sm opacity-70">
+          Access the Transparent Road Accountability &amp; Construction Ecosystem.
+        </p>
 
         <form className="w-full space-y-6" onSubmit={handleLogin}>
           <div className="space-y-2">
-            <label className="text-sm font-semibold tracking-wide text-white">Select Role (Demo)</label>
-            <select 
-              value={role} 
-              onChange={(e) => setRole(e.target.value)}
+            <label className="text-sm font-semibold tracking-wide text-white">
+              Select Role
+            </label>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value as Role)}
               className="input-glass w-full"
             >
-              <option value="contractor" className="bg-[#0b1006]">Contractor</option>
-              <option value="mda" className="bg-[#0b1006]">MDA / Government Official</option>
-              <option value="auditor" className="bg-[#0b1006]">Auditor</option>
-              <option value="legislator" className="bg-[#0b1006]">Legislator</option>
+              {roles.map((r) => (
+                <option key={r} value={r} className="bg-[#0b1006]">
+                  {roleLabels[r]}
+                </option>
+              ))}
             </select>
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold tracking-wide text-white">Email Address</label>
-            <input type="email" placeholder="official@trace.gov.ng" className="input-glass w-full" required defaultValue="demo@trace.gov.ng" />
+            <label className="text-sm font-semibold tracking-wide text-white">
+              Full Name
+            </label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Adaeze Okonkwo"
+              className="input-glass w-full"
+            />
+            <p className="text-xs opacity-50">
+              Used across your dashboard. Left blank, we derive it from your email.
+            </p>
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold tracking-wide text-white">Password / Web3 Wallet</label>
-            <input type="password" placeholder="••••••••" className="input-glass w-full" required defaultValue="password" />
+            <label className="text-sm font-semibold tracking-wide text-white">
+              Email Address
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="official@trace.gov.ng"
+              className="input-glass w-full"
+              required
+            />
           </div>
 
-          <button type="submit" className="btn-primary w-full py-3 text-lg mt-4">Authenticate</button>
+          <div className="space-y-2">
+            <label className="text-sm font-semibold tracking-wide text-white">
+              Password / Web3 Wallet
+            </label>
+            <input
+              type="password"
+              placeholder="••••••••"
+              className="input-glass w-full"
+              required
+              defaultValue="password"
+            />
+          </div>
+
+          <button type="submit" className="btn-primary mt-4 w-full py-3 text-lg">
+            Authenticate
+          </button>
         </form>
-        
-        <p className="text-xs opacity-50 mt-6 text-center">Protected by Hyperledger Fabric Identity Services.</p>
+
+        <p className="mt-6 text-center text-xs opacity-50">
+          Protected by Hyperledger Fabric Identity Services.
+        </p>
       </div>
     </main>
   );

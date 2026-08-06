@@ -1,23 +1,10 @@
-import Link from "next/link";
-import Image from "next/image";
+import PublicNav from "@/components/PublicNav";
+import { projects } from "@/lib/projects";
 
 export default function ReportIssuePage() {
   return (
     <main className="min-h-screen bg-[var(--color-background)]">
-      {/* Navigation Bar */}
-      <nav className="relative z-10 w-full p-6 flex justify-between items-center max-w-7xl mx-auto border-b border-[var(--color-emerald)]">
-        <div className="flex items-center gap-3">
-          <Link href="/">
-            <Image src="/Logo.png" alt="TRACE Logo" width={32} height={32} className="object-contain" />
-          </Link>
-          <span className="text-xl font-bold font-heading text-[var(--color-primary)]">TRACE</span>
-        </div>
-        <div className="flex gap-6 items-center font-sans text-sm">
-          <Link href="/projects" className="text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">Projects</Link>
-          <Link href="/report" className="text-[var(--color-primary)] border-b border-[var(--color-primary)] pb-1">Report Issue</Link>
-          <Link href="/login" className="btn-secondary ml-4">Stakeholder Login</Link>
-        </div>
-      </nav>
+      <PublicNav />
 
       <div className="max-w-3xl mx-auto px-6 py-16">
         <div className="text-center mb-10">
@@ -37,9 +24,22 @@ export default function ReportIssuePage() {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-semibold tracking-wide text-white">Project Location / LGA</label>
-            <input type="text" placeholder="e.g. Awka North LGA" className="input-glass w-full" required />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="text-sm font-semibold tracking-wide text-white">Related Project</label>
+              <select className="input-glass w-full" defaultValue="">
+                <option value="" className="bg-[#0b1006]">Not sure / not listed</option>
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id} className="bg-[#0b1006]">
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-semibold tracking-wide text-white">Project Location / LGA</label>
+              <input type="text" placeholder="e.g. Awka North LGA" className="input-glass w-full" required />
+            </div>
           </div>
 
           <div className="space-y-2">

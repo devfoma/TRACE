@@ -1,60 +1,106 @@
 import Link from "next/link";
-import Image from "next/image";
+import PublicNav from "@/components/PublicNav";
+import { portfolio, formatNaira } from "@/lib/projects";
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-[var(--color-background)] relative overflow-hidden">
+    <main className="relative min-h-screen overflow-hidden bg-[var(--color-background)]">
       {/* Abstract Topographical Background overlay */}
-      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'url("/globe.svg")', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-      
-      {/* Navigation Bar */}
-      <nav className="relative z-10 w-full p-6 flex justify-between items-center max-w-7xl mx-auto">
-        <div className="flex items-center gap-3">
-          <Image src="/Logo.png" alt="TRACE Logo" width={40} height={40} className="object-contain" />
-          <span className="text-2xl font-bold font-heading text-[var(--color-primary)]">TRACE</span>
-        </div>
-        <div className="hidden md:flex gap-8 items-center font-sans">
-          <Link href="/projects" className="text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">Projects</Link>
-          <Link href="/report" className="text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">Report Issue</Link>
-          <Link href="/login" className="btn-secondary">Stakeholder Login</Link>
-        </div>
-      </nav>
+      <div
+        className="pointer-events-none absolute inset-0 z-0 opacity-10"
+        style={{
+          backgroundImage: 'url("/globe.svg")',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+
+      <PublicNav bordered={false} />
 
       {/* Hero Section */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-32 flex flex-col md:flex-row items-center gap-12">
+      <section className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-12 px-6 pt-20 pb-32 md:flex-row">
         <div className="flex-1 space-y-8">
-          <h1 className="text-5xl md:text-7xl font-bold font-heading leading-tight">
+          <h1 className="font-heading text-5xl leading-tight font-bold md:text-7xl">
             Transparent Road <br />
             <span className="text-[var(--color-primary)]">Accountability &</span> <br />
             Construction Ecosystem
           </h1>
-          <p className="text-lg md:text-xl text-[var(--color-foreground)] opacity-90 max-w-xl font-sans">
-            A holistic digital ecosystem enhancing transparency, efficiency, and public participation in tracking government infrastructure projects across Nigeria.
+          <p className="max-w-xl font-sans text-lg opacity-90 md:text-xl">
+            A holistic digital ecosystem enhancing transparency, efficiency, and
+            public participation in tracking government infrastructure projects
+            across Nigeria.
           </p>
-          <div className="flex gap-4 pt-4">
-            <Link href="/projects" className="btn-primary text-lg">Explore Projects</Link>
-            <Link href="/report" className="btn-secondary text-lg">Report an Issue</Link>
+          <div className="flex flex-wrap gap-4 pt-4">
+            <Link href="/projects" className="btn-primary text-lg">
+              Explore Projects
+            </Link>
+            <Link href="/report" className="btn-secondary text-lg">
+              Report an Issue
+            </Link>
           </div>
+
+          <dl className="grid max-w-xl grid-cols-3 gap-4 pt-6">
+            {[
+              { label: "Corridor tracked", value: `${portfolio.lengthKm.toLocaleString()} km` },
+              { label: "Contract value", value: formatNaira(portfolio.contractValue) },
+              { label: "Avg. transparency", value: `${portfolio.avgTransparency}/100` },
+            ].map((stat) => (
+              <div key={stat.label} className="glass-panel p-4">
+                <dt className="text-[10px] tracking-widest uppercase opacity-70">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1 font-heading text-xl font-bold text-white">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* Floating Glassmorphic Stats */}
-        <div className="flex-1 relative w-full h-[500px]">
-          <div className="absolute top-10 right-10 glass-panel p-8 w-72 animate-pulse" style={{ animationDuration: '4s' }}>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">Active Projects</h3>
-            <p className="text-5xl font-bold font-heading mt-2">1,204</p>
-            <div className="mt-4 h-2 w-full bg-[var(--color-emerald)] rounded-full overflow-hidden">
-              <div className="h-full bg-[var(--color-primary)] w-3/4 rounded-full"></div>
+        <div className="relative h-[500px] w-full flex-1">
+          <div
+            className="glass-panel absolute top-10 right-10 w-72 animate-pulse p-8"
+            style={{ animationDuration: "4s" }}
+          >
+            <h3 className="text-sm font-semibold tracking-wider uppercase text-[var(--color-primary)]">
+              Tracked Projects
+            </h3>
+            <p className="mt-2 font-heading text-5xl font-bold">{portfolio.total}</p>
+            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[var(--color-emerald)]">
+              <div
+                className="h-full rounded-full bg-[var(--color-primary)]"
+                style={{ width: `${portfolio.avgProgress}%` }}
+              />
             </div>
-            <p className="text-xs mt-2 opacity-70">75% on schedule</p>
+            <p className="mt-2 text-xs opacity-70">
+              {portfolio.avgProgress}% average physical progress
+            </p>
           </div>
 
-          <div className="absolute bottom-20 left-10 glass-panel p-8 w-80">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">Funds Disbursed</h3>
-            <p className="text-4xl font-bold font-heading mt-2">₦ 450B</p>
-            <div className="flex items-center gap-2 mt-4 text-xs">
-              <span className="w-2 h-2 rounded-full bg-[var(--color-primary)] animate-ping"></span>
+          <div className="glass-panel absolute bottom-20 left-10 w-80 p-8">
+            <h3 className="text-sm font-semibold tracking-wider uppercase text-[var(--color-primary)]">
+              Funds Disbursed
+            </h3>
+            <p className="mt-2 font-heading text-4xl font-bold">
+              {formatNaira(portfolio.disbursed)}
+            </p>
+            <div className="mt-4 flex items-center gap-2 text-xs">
+              <span className="h-2 w-2 animate-ping rounded-full bg-[var(--color-primary)]" />
               Verified securely via Blockchain
             </div>
+          </div>
+
+          <div className="glass-panel glass-panel-active absolute right-16 bottom-2 w-64 p-6">
+            <h3 className="text-sm font-semibold tracking-wider uppercase text-[#ffb4ab]">
+              Integrity Flags
+            </h3>
+            <p className="mt-2 font-heading text-3xl font-bold">
+              {portfolio.criticalInsights}
+            </p>
+            <p className="mt-1 text-xs opacity-70">
+              critical findings awaiting auditor review
+            </p>
           </div>
         </div>
       </section>
