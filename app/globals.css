@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #022c22;
+  --color-foreground: #e0e5d2;
+  
+  --color-surface: #10150a;
+  --color-surface-dim: #10150a;
+  --color-surface-bright: #363b2e;
+  
+  --color-primary: #9ee939;
+  --color-primary-container: #84cc16; /* Fresh Lime */
+  
+  --color-secondary: #b3d17a;
+  --color-secondary-container: #d9f99d; /* Soft Mint */
+  
+  --color-emerald: #064e3b;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #022c22;
+  --foreground: #e0e5d2;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.glass-panel {
+  background-color: rgba(6, 78, 59, 0.4); /* Emerald Green at 40% opacity */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+.glass-panel-active {
+  border-color: rgba(132, 204, 22, 0.3); /* Lime inner glow */
+}
+
+/* Base custom classes to replicate Liquid Forest Design */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-container text-[#1f3700] hover:shadow-[0_0_15px_rgba(132,204,22,0.5)] rounded-lg px-4 py-2 font-medium transition-shadow duration-300;
+  }
+  
+  .btn-secondary {
+    @apply border border-secondary-container text-secondary-container rounded-lg px-4 py-2 font-medium hover:bg-secondary-container/10 transition-colors duration-300;
+  }
+
+  .input-glass {
+    @apply bg-emerald/30 border border-[#f1f5f9] rounded-lg px-4 py-2 text-foreground focus:outline-none focus:border-primary-container transition-colors duration-300;
+  }
 }
