@@ -17,8 +17,10 @@ import {
   useMemo,
   useState,
 } from "react";
+import { roleHomes, routeAccess, type Role } from "./access";
 
-export type Role = "contractor" | "mda" | "auditor" | "legislator" | "citizen";
+export { roleHomes };
+export type { Role };
 
 export interface TraceUser {
   name: string;
@@ -36,14 +38,6 @@ export const roleLabels: Record<Role, string> = {
   citizen: "Citizen",
 };
 
-export const roleHomes: Record<Role, string> = {
-  contractor: "/dashboard/contractor",
-  mda: "/dashboard/mda",
-  auditor: "/dashboard/auditor",
-  legislator: "/dashboard/legislator",
-  citizen: "/projects",
-};
-
 export const roleOrganisations: Record<Role, string> = {
   contractor: "Registered Contractor",
   mda: "Federal Ministry of Works",
@@ -58,18 +52,26 @@ export interface NavItem {
   roles: Role[];
 }
 
+/**
+ * Nav definitions read their permissions from routeAccess so the sidebar can
+ * never render a link that proxy.ts would bounce.
+ */
+function rolesFor(prefix: string): Role[] {
+  return routeAccess.find((r) => r.prefix === prefix)?.roles ?? [];
+}
+
 export const navItems: NavItem[] = [
-  { href: "/dashboard", label: "Overview", roles: ["contractor", "mda", "auditor", "legislator"] },
-  { href: "/dashboard/projects", label: "Projects Map", roles: ["contractor", "mda", "auditor", "legislator"] },
-  { href: "/dashboard/reports", label: "Incident Reports", roles: ["mda", "auditor", "legislator"] },
-  { href: "/dashboard/financials", label: "Financial Ledgers", roles: ["contractor", "mda", "auditor", "legislator"] },
+  { href: "/dashboard", label: "Overview", roles: rolesFor("/dashboard") },
+  { href: "/dashboard/projects", label: "Projects Map", roles: rolesFor("/dashboard/projects") },
+  { href: "/dashboard/reports", label: "Incident Reports", roles: rolesFor("/dashboard/reports") },
+  { href: "/dashboard/financials", label: "Financial Ledgers", roles: rolesFor("/dashboard/financials") },
 ];
 
 export const portalItems: NavItem[] = [
-  { href: "/dashboard/contractor", label: "Contractor Portal", roles: ["contractor", "mda"] },
-  { href: "/dashboard/mda", label: "MDA Command Centre", roles: ["mda"] },
-  { href: "/dashboard/auditor", label: "Integrity Assurance", roles: ["auditor", "mda"] },
-  { href: "/dashboard/legislator", label: "Oversight Desk", roles: ["legislator", "mda"] },
+  { href: "/dashboard/contractor", label: "Contractor Portal", roles: rolesFor("/dashboard/contractor") },
+  { href: "/dashboard/mda", label: "MDA Command Centre", roles: rolesFor("/dashboard/mda") },
+  { href: "/dashboard/auditor", label: "Integrity Assurance", roles: rolesFor("/dashboard/auditor") },
+  { href: "/dashboard/legislator", label: "Oversight Desk", roles: rolesFor("/dashboard/legislator") },
 ];
 
 const COOKIE = "trace_session";

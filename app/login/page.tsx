@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
+import { canAccess } from "@/lib/access";
 import { useSession, roleHomes, roleLabels, type Role } from "@/lib/session";
 
 const roles: Role[] = ["contractor", "mda", "auditor", "legislator"];
@@ -12,13 +13,23 @@ export default function LoginPage() {
   const [role, setRole] = useState<Role>("mda");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("demo@trace.gov.ng");
+  const [next, setNext] = useState<string | null>(null);
   const { signIn } = useSession();
   const router = useRouter();
+
+  // Read the return path the proxy attached, without opting the whole page
+  // into dynamic rendering via useSearchParams.
+  useEffect(() => {
+    const target = new URLSearchParams(window.location.search).get("next");
+    if (target?.startsWith("/")) setNext(target);
+  }, []);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     signIn({ email, role, name });
-    router.push(roleHomes[role]);
+    // Honour the requested destination only if this role may actually open it.
+    const destination = next && canAccess(next, role) ? next : roleHomes[role];
+    router.push(destination);
   };
 
   return (
@@ -43,9 +54,16 @@ export default function LoginPage() {
         <h1 className="mb-2 font-heading text-2xl font-semibold text-white">
           Secure Login
         </h1>
-        <p className="mb-8 text-center font-sans text-sm opacity-70">
+        <p className="mb-6 text-center font-sans text-sm opacity-70">
           Access the Transparent Road Accountability &amp; Construction Ecosystem.
         </p>
+
+        {next && (
+          <p className="mb-6 w-full rounded-lg border border-[var(--color-primary)]/30 bg-[var(--color-emerald)]/30 px-4 py-3 text-center text-xs">
+            Sign in to continue to{" "}
+            <span className="font-mono text-[var(--color-primary)]">{next}</span>
+          </p>
+        )}
 
         <form className="w-full space-y-6" onSubmit={handleLogin}>
           <div className="space-y-2">
