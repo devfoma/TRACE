@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import LiveMap, { type MapPoint } from "@/components/LiveMap";
 import {
   projects,
   statusStyles,
@@ -31,22 +32,42 @@ export default function GeospatialCommandCentre() {
 
   const active = projects.find((p) => p.id === selected)!;
 
-  const markerColour = (p: (typeof projects)[number]) => {
-    if (layer === "integrity") {
-      if (p.transparencyIndex >= 80) return "bg-[var(--color-primary)]";
-      if (p.transparencyIndex >= 65) return "bg-[var(--color-secondary-container)]";
-      return "bg-[#ffb4ab]";
-    }
-    if (layer === "spend") {
-      const ratio = p.disbursed / p.contractSum;
-      if (ratio >= 0.7) return "bg-[var(--color-primary)]";
-      if (ratio >= 0.35) return "bg-[var(--color-secondary-container)]";
-      return "bg-white/70";
-    }
-    if (p.progress >= 75) return "bg-[var(--color-primary)]";
-    if (p.progress >= 35) return "bg-[var(--color-secondary-container)]";
-    return "bg-white/70";
-  };
+  /** The active layer decides what the marker colour encodes. */
+  const points: MapPoint[] = useMemo(
+    () =>
+      visible.map((p) => {
+        let tone: MapPoint["tone"];
+        let metric: string;
+
+        if (layer === "integrity") {
+          tone =
+            p.transparencyIndex >= 80
+              ? "primary"
+              : p.transparencyIndex >= 65
+                ? "secondary"
+                : "danger";
+          metric = `Transparency ${p.transparencyIndex}/100`;
+        } else if (layer === "spend") {
+          const ratio = p.disbursed / p.contractSum;
+          tone = ratio >= 0.7 ? "primary" : ratio >= 0.35 ? "secondary" : "muted";
+          metric = `${Math.round(ratio * 100)}% of funds released`;
+        } else {
+          tone = p.progress >= 75 ? "primary" : p.progress >= 35 ? "secondary" : "muted";
+          metric = `${p.progress}% built`;
+        }
+
+        return {
+          id: p.id,
+          lat: p.coords.lat,
+          lng: p.coords.lng,
+          title: p.title,
+          subtitle: `${p.contractor} · ${metric}`,
+          href: `/projects/${p.id}`,
+          tone,
+        };
+      }),
+    [visible, layer],
+  );
 
   return (
     <div className="space-y-6">
@@ -94,47 +115,16 @@ export default function GeospatialCommandCentre() {
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Map */}
-        <div className="glass-panel relative min-h-[520px] overflow-hidden xl:col-span-2">
-          <div className="absolute inset-0 bg-[#021c16]" />
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(132,204,22,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(132,204,22,0.22) 1px, transparent 1px)",
-              backgroundSize: "56px 56px",
-            }}
+        <div className="glass-panel relative min-h-[560px] overflow-hidden xl:col-span-2">
+          <LiveMap
+            points={points}
+            selectedId={selected}
+            onSelect={setSelected}
+            height="100%"
+            className="absolute inset-0"
           />
-          <p className="absolute top-4 left-5 z-20 text-[10px] tracking-widest uppercase opacity-50">
-            Nigeria · lat 4.0–14.0 N · lng 2.6–14.7 E
-          </p>
 
-          {visible.map((p) => {
-            const left = ((p.coords.lng - 2.6) / (14.7 - 2.6)) * 100;
-            const bottom = ((p.coords.lat - 4.0) / (14.0 - 4.0)) * 100;
-            const isActive = p.id === selected;
-            return (
-              <button
-                key={p.id}
-                onClick={() => setSelected(p.id)}
-                title={p.title}
-                className="absolute z-10 -translate-x-1/2 translate-y-1/2"
-                style={{ left: `${left}%`, bottom: `${bottom}%` }}
-              >
-                <span
-                  className={`block rounded-full transition-all ${markerColour(p)} ${
-                    isActive
-                      ? "h-5 w-5 shadow-[0_0_18px_rgba(158,233,57,0.9)]"
-                      : "h-3 w-3"
-                  }`}
-                />
-                {isActive && (
-                  <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[var(--color-primary)]/50" />
-                )}
-              </button>
-            );
-          })}
-
-          <div className="glass-panel absolute bottom-4 left-4 z-20 flex gap-4 p-3 text-[11px]">
+          <div className="glass-panel absolute bottom-4 left-4 z-[500] flex gap-4 p-3 text-[11px]">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]" /> High
             </span>

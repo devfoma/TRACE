@@ -48,6 +48,61 @@ body {
   border-color: rgba(132, 204, 22, 0.3); /* Lime inner glow */
 }
 
+/* --- Leaflet map theming (Liquid Forest) --- */
+@keyframes trace-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(158, 233, 57, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(158, 233, 57, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(158, 233, 57, 0); }
+}
+
+.leaflet-container {
+  background: #021c16;
+  font-family: var(--font-sans);
+  border-radius: 1rem;
+}
+
+.leaflet-control-attribution {
+  background: rgba(2, 28, 22, 0.75) !important;
+  color: rgba(224, 229, 210, 0.6) !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-control-attribution a {
+  color: rgba(158, 233, 57, 0.8) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: rgba(6, 78, 59, 0.85);
+  color: #e0e5d2;
+  border-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-bar a:hover {
+  background: rgba(132, 204, 22, 0.35);
+}
+
+.leaflet-popup-content-wrapper {
+  background: #d9f99d;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.leaflet-popup-tip {
+  background: #d9f99d;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.trace-marker {
+  background: transparent;
+  border: 0;
+}
+
 /* Base custom classes to replicate Liquid Forest Design */
 @layer components {
   .btn-primary {

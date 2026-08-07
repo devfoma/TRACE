@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import PublicNav from "@/components/PublicNav";
+import LiveMap, { type MapPoint } from "@/components/LiveMap";
 import {
   projects,
   statusStyles,
@@ -38,6 +39,25 @@ export default function PublicProjectsPage() {
   }, [query, status]);
 
   const active = projects.find((p) => p.id === selected) ?? visible[0];
+
+  const points: MapPoint[] = useMemo(
+    () =>
+      visible.map((p) => ({
+        id: p.id,
+        lat: p.coords.lat,
+        lng: p.coords.lng,
+        title: p.title,
+        subtitle: `${p.location} · ${p.progress}% complete · ${formatNaira(p.contractSum)}`,
+        href: `/projects/${p.id}`,
+        tone:
+          p.status === "Flagged"
+            ? ("danger" as const)
+            : p.status === "Completed"
+              ? ("primary" as const)
+              : ("secondary" as const),
+      })),
+    [visible],
+  );
 
   return (
     <main className="min-h-screen bg-[var(--color-background)]">
@@ -122,49 +142,18 @@ export default function PublicProjectsPage() {
           )}
         </div>
 
-        {/* Map / preview */}
-        <div className="glass-panel relative w-full overflow-hidden lg:w-2/3">
-          <div className="absolute inset-0 z-0 bg-[#022019] opacity-80" />
-          <div
-            className="pointer-events-none absolute inset-0 z-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(132,204,22,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(132,204,22,0.25) 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
+        {/* Live map */}
+        <div className="glass-panel relative min-h-[540px] w-full overflow-hidden lg:w-2/3">
+          <LiveMap
+            points={points}
+            selectedId={selected}
+            onSelect={setSelected}
+            height="100%"
+            className="absolute inset-0"
           />
 
-          {/* Plotted markers, positioned from lat/lng across Nigeria's bbox */}
-          {projects.map((p) => {
-            const left = ((p.coords.lng - 2.6) / (14.7 - 2.6)) * 100;
-            const bottom = ((p.coords.lat - 4.0) / (14.0 - 4.0)) * 100;
-            const isActive = p.id === selected;
-            return (
-              <button
-                key={p.id}
-                onClick={() => setSelected(p.id)}
-                title={p.title}
-                className="absolute z-10 -translate-x-1/2 translate-y-1/2"
-                style={{ left: `${left}%`, bottom: `${bottom}%` }}
-              >
-                <span
-                  className={`block rounded-full transition-all ${
-                    isActive
-                      ? "h-4 w-4 bg-[var(--color-primary)] shadow-[0_0_16px_rgba(158,233,57,0.9)]"
-                      : p.status === "Flagged"
-                        ? "h-3 w-3 bg-[#ffb4ab]"
-                        : "h-3 w-3 bg-[var(--color-secondary-container)]/70"
-                  }`}
-                />
-                {isActive && (
-                  <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[var(--color-primary)]/60" />
-                )}
-              </button>
-            );
-          })}
-
           {active && (
-            <div className="glass-panel glass-panel-active absolute right-6 bottom-6 left-6 z-20 p-6">
+            <div className="glass-panel glass-panel-active pointer-events-auto absolute right-4 bottom-4 left-4 z-[500] p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="font-heading text-xl font-semibold text-white">
@@ -199,14 +188,6 @@ export default function PublicProjectsPage() {
             </div>
           )}
 
-          <div className="relative z-0 flex h-full min-h-[420px] items-center justify-center text-center">
-            <div className="opacity-40">
-              <p className="font-heading text-xl">Geospatial Project Map</p>
-              <p className="mt-2 font-sans text-sm">
-                Markers plotted from project coordinates
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </main>
