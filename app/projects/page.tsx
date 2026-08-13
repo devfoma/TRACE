@@ -63,7 +63,7 @@ export default function PublicProjectsPage() {
     <main className="min-h-screen bg-[var(--color-background)]">
       <PublicNav />
 
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-8 lg:h-[calc(100vh-104px)] lg:flex-row">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-8 lg:h-[calc(100vh-80px)] lg:flex-row">
         {/* Project list */}
         <div className="flex w-full flex-col gap-4 overflow-y-auto pr-2 lg:w-1/3">
           <div>
@@ -153,7 +153,7 @@ export default function PublicProjectsPage() {
           />
 
           {active && (
-            <div className="glass-panel glass-panel-active pointer-events-auto absolute right-4 bottom-4 left-4 z-[500] p-6">
+            <div className="glass-panel glass-panel-active pointer-events-auto absolute top-4 right-4 left-4 z-[1100] p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="font-heading text-xl font-semibold text-white">

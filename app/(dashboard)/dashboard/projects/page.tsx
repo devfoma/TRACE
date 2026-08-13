@@ -124,7 +124,7 @@ export default function GeospatialCommandCentre() {
             className="absolute inset-0"
           />
 
-          <div className="glass-panel absolute bottom-4 left-4 z-[500] flex gap-4 p-3 text-[11px]">
+          <div className="glass-panel absolute bottom-4 left-4 z-[1100] flex gap-4 p-3 text-[11px]">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]" /> High
             </span>
