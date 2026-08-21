@@ -16,7 +16,7 @@ const links = [
 export default function PublicNav({ bordered = true }: { bordered?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, ready, initials, signOut } = useSession();
+  const { user, ready, initials, avatar, signOut } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -63,7 +63,7 @@ export default function PublicNav({ bordered = true }: { bordered?: boolean }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-[9999] transition-all duration-300 ${
         scrolled
           ? "border-b border-[var(--color-emerald)]/60 bg-[#022c22]/85 backdrop-blur-xl"
           : bordered
@@ -110,9 +110,13 @@ export default function PublicNav({ bordered = true }: { bordered?: boolean }) {
                 aria-haspopup="menu"
                 className="flex items-center gap-3 rounded-full border border-[var(--color-primary)]/30 py-1.5 pr-3 pl-1.5 transition-colors hover:border-[var(--color-primary)]/60 hover:bg-[var(--color-emerald)]/30"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary-container)] text-xs font-bold text-[#1f3700]">
-                  {initials}
-                </span>
+                {avatar ? (
+                  <img src={avatar} alt="Profile" className="h-8 w-8 rounded-full object-cover border border-[var(--color-primary)]/50" />
+                ) : (
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary-container)] text-xs font-bold text-[#1f3700]">
+                    {initials}
+                  </span>
+                )}
                 <span className="max-w-[9rem] truncate text-left text-xs leading-tight">
                   <span className="block truncate font-semibold text-white">
                     {user.name}
@@ -156,6 +160,12 @@ export default function PublicNav({ bordered = true }: { bordered?: boolean }) {
                     className="block rounded-lg px-3 py-2 text-sm text-white transition-colors hover:bg-[var(--color-emerald)]/40"
                   >
                     Portfolio overview
+                  </Link>
+                  <Link
+                    href="/dashboard/settings"
+                    className="block rounded-lg px-3 py-2 text-sm text-white transition-colors hover:bg-[var(--color-emerald)]/40"
+                  >
+                    Profile Settings
                   </Link>
                   <button
                     onClick={handleSignOut}
@@ -217,9 +227,13 @@ export default function PublicNav({ bordered = true }: { bordered?: boolean }) {
               {ready && user ? (
                 <>
                   <div className="flex items-center gap-3 px-4 py-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary-container)] text-xs font-bold text-[#1f3700]">
-                      {initials}
-                    </span>
+                    {avatar ? (
+                      <img src={avatar} alt="Profile" className="h-9 w-9 rounded-full object-cover border border-[var(--color-primary)]/50" />
+                    ) : (
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary-container)] text-xs font-bold text-[#1f3700]">
+                        {initials}
+                      </span>
+                    )}
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-white">
                         {user.name}

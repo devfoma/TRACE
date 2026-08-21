@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PublicNav from "@/components/PublicNav";
+import PublicFooter from "@/components/PublicFooter";
 import { portfolio, formatNaira } from "@/lib/projects";
 
 export default function LandingPage() {
@@ -86,7 +87,6 @@ export default function LandingPage() {
               {formatNaira(portfolio.disbursed)}
             </p>
             <div className="mt-4 flex items-center gap-2 text-xs">
-              <span className="h-2 w-2 animate-ping rounded-full bg-[var(--color-primary)]" />
               Verified securely via Blockchain
             </div>
           </div>
@@ -104,6 +104,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <PublicFooter />
     </main>
   );
 }

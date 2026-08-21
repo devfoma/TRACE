@@ -4,12 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import PublicNav from "@/components/PublicNav";
 import LiveMap, { type MapPoint } from "@/components/LiveMap";
-import {
-  projects,
-  statusStyles,
-  formatNaira,
-  type ProjectStatus,
-} from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
+import { statusStyles, formatNaira, type ProjectStatus } from "@/lib/projects";
 
 const filters: (ProjectStatus | "All")[] = [
   "All",
@@ -20,9 +16,13 @@ const filters: (ProjectStatus | "All")[] = [
 ];
 
 export default function PublicProjectsPage() {
+  const { projects, loading } = useProjects();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<ProjectStatus | "All">("All");
-  const [selected, setSelected] = useState(projects[0].id);
+  const [selected, setSelected] = useState<string | null>(null);
+
+  // Default to first project if none selected and not loading
+  const effectiveSelected = selected || (projects.length > 0 ? projects[0].id : "");
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -38,7 +38,7 @@ export default function PublicProjectsPage() {
     });
   }, [query, status]);
 
-  const active = projects.find((p) => p.id === selected) ?? visible[0];
+  const active = projects.find((p) => p.id === effectiveSelected) ?? visible[0];
 
   const points: MapPoint[] = useMemo(
     () =>
@@ -146,7 +146,7 @@ export default function PublicProjectsPage() {
         <div className="glass-panel relative min-h-[540px] w-full overflow-hidden lg:w-2/3">
           <LiveMap
             points={points}
-            selectedId={selected}
+            selectedId={effectiveSelected}
             onSelect={setSelected}
             height="100%"
             className="absolute inset-0"

@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useProjects } from "@/lib/projects-context";
 import {
-  projects,
-  incidentReports,
-  portfolio,
   formatNaira,
   statusStyles,
   type Region,
@@ -23,6 +21,7 @@ const regions: Region[] = [
 
 export default function LegislatorOversightDesk() {
   const { user } = useSession();
+  const { projects, portfolio, incidentReports } = useProjects();
   const [region, setRegion] = useState<Region | "All">("All");
 
   const inScope = useMemo(

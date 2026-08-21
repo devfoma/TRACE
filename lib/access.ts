@@ -33,10 +33,12 @@ export const routeAccess: { prefix: string; roles: Role[] }[] = [
   { prefix: "/dashboard/auditor", roles: ["auditor", "mda"] },
   { prefix: "/dashboard/legislator", roles: ["legislator", "mda"] },
   { prefix: "/dashboard/mda", roles: ["mda"] },
+  { prefix: "/dashboard/citizen", roles: ["citizen", "mda"] },
+  { prefix: "/dashboard/command-center", roles: ["mda", "auditor"] },
   { prefix: "/dashboard/reports", roles: ["mda", "auditor", "legislator"] },
   { prefix: "/dashboard/financials", roles: ["contractor", "mda", "auditor", "legislator"] },
   { prefix: "/dashboard/projects", roles: ["contractor", "mda", "auditor", "legislator"] },
-  { prefix: "/dashboard", roles: ["contractor", "mda", "auditor", "legislator"] },
+  { prefix: "/dashboard", roles: ["contractor", "mda", "auditor", "legislator", "citizen"] },
 ];
 
 /** Where each role lands after login, and where it is sent when bounced. */
@@ -45,7 +47,7 @@ export const roleHomes: Record<Role, string> = {
   mda: "/dashboard/mda",
   auditor: "/dashboard/auditor",
   legislator: "/dashboard/legislator",
-  citizen: "/projects",
+  citizen: "/dashboard/citizen",
 };
 
 /** Longest matching prefix wins, so /dashboard/mda beats /dashboard. */

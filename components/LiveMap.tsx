@@ -114,14 +114,20 @@ const toneColour: Record<NonNullable<MapPoint["tone"]>, string> = {
 };
 
 function markerHtml(colour: string, active: boolean) {
-  const size = active ? 20 : 13;
-  return `<span style="
-    display:block;width:${size}px;height:${size}px;border-radius:9999px;
-    background:${colour};
-    border:2px solid rgba(2,44,34,0.9);
-    box-shadow:0 0 ${active ? 18 : 8}px ${colour}${active ? "" : "80"};
+  const size = active ? 32 : 24;
+  return `<div style="
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 32px;
+    height: 32px;
     ${active ? "animation:trace-pulse 1.6s ease-out infinite;" : ""}
-  "></span>`;
+  ">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${colour}" stroke="rgba(2,44,34,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: ${size}px; height: ${size}px; filter: drop-shadow(0 0 ${active ? 8 : 4}px ${colour}${active ? "" : "80"});">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3" fill="rgba(2,44,34,0.9)"></circle>
+    </svg>
+  </div>`;
 }
 
 export default function LiveMap({
@@ -195,8 +201,8 @@ export default function LiveMap({
         icon: L.divIcon({
           html: markerHtml(colour, p.id === selectedId),
           className: "trace-marker",
-          iconSize: [20, 20],
-          iconAnchor: [10, 10],
+          iconSize: [32, 32],
+          iconAnchor: [16, 32],
         }),
         title: p.title,
         riseOnHover: true,
@@ -237,8 +243,8 @@ export default function LiveMap({
         L.divIcon({
           html: markerHtml(toneColour[p.tone ?? "secondary"], p.id === selectedId),
           className: "trace-marker",
-          iconSize: [20, 20],
-          iconAnchor: [10, 10],
+          iconSize: [32, 32],
+          iconAnchor: [16, 32],
         }),
       );
     });

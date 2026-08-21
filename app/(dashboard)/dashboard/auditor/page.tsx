@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  projects,
-  portfolio,
   formatNaira,
   formatDate,
+  type Project,
 } from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
 
 type RiskBand = "Low" | "Medium" | "High";
 
@@ -27,7 +27,7 @@ interface AuditRow {
  * Risk score is derived, not hand-written: it rises with variation orders,
  * low transparency, unverified milestones and open citizen reports.
  */
-function buildRows(): AuditRow[] {
+function buildRows(projects: Project[]): AuditRow[] {
   return projects
     .flatMap((p) =>
       p.ledger.map((e) => {
@@ -76,7 +76,8 @@ const statusStyles = {
 } as const;
 
 export default function AuditorPortal() {
-  const rows = useMemo(buildRows, []);
+  const { projects, portfolio } = useProjects();
+  const rows = useMemo(() => buildRows(projects), [projects]);
   const [band, setBand] = useState<RiskBand | "All">("All");
 
   const visible = rows.filter((r) => band === "All" || r.band === band);

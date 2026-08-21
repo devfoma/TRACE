@@ -1,17 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import {
-  projects,
-  portfolio,
-  incidentReports,
-  formatNaira,
-  statusStyles,
-} from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
+import { formatNaira, statusStyles, type ProjectStatus } from "@/lib/projects";
 import { useSession } from "@/lib/session";
 
 export default function MDAPortal() {
   const { user } = useSession();
+  const { projects, portfolio, incidentReports, addProject } = useProjects();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [refresh, setRefresh] = useState(0); // Trigger re-render when projects change
 
   const alerts = projects
     .flatMap((p) => p.aiInsights.map((i) => ({ project: p, insight: i })))
@@ -47,10 +46,16 @@ export default function MDAPortal() {
           </p>
         </div>
         <div className="flex gap-2">
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="btn-primary text-sm bg-[var(--color-primary)] text-[#1f3700]"
+          >
+            + Add New Project
+          </button>
           <Link href="/dashboard/financials" className="btn-secondary text-sm">
             Open ledgers
           </Link>
-          <button className="btn-primary text-sm">Export report</button>
+          <button className="btn-secondary text-sm">Export report</button>
         </div>
       </header>
 
@@ -207,6 +212,106 @@ export default function MDAPortal() {
           </table>
         </div>
       </div>
+
+      {/* Add Project Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="glass-panel w-full max-w-2xl p-6 relative animate-in fade-in zoom-in duration-200">
+            <button 
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-4 right-4 text-white/70 hover:text-white"
+            >
+              ✕
+            </button>
+            <h2 className="text-2xl font-heading font-bold text-white mb-6">Add New Project</h2>
+            
+            <form 
+              onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.currentTarget);
+                addProject({
+                  title: formData.get("title") as string,
+                  scope: formData.get("scope") as string,
+                  mda: user?.organisation || "Federal Ministry of Works",
+                  contractor: formData.get("contractor") as string,
+                  location: formData.get("location") as string,
+                  state: formData.get("state") as string,
+                  region: formData.get("region") as Region,
+                  lengthKm: Number(formData.get("lengthKm")),
+                  contractSum: Number(formData.get("contractSum")),
+                  startDate: formData.get("startDate") as string,
+                  targetDate: formData.get("targetDate") as string,
+                  fundingSource: formData.get("fundingSource") as string,
+                  coords: { lat: 9.0820, lng: 8.6753 } // Default center of Nigeria
+                });
+                setRefresh(r => r + 1);
+                setIsModalOpen(false);
+              }}
+              className="space-y-4"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Project Title</label>
+                  <input name="title" required className="input-glass w-full" placeholder="e.g. Lagos-Ibadan Expressway Rehab" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Contractor</label>
+                  <input name="contractor" required className="input-glass w-full" placeholder="e.g. Julius Berger" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Contract Sum (₦)</label>
+                  <input name="contractSum" type="number" required className="input-glass w-full" placeholder="e.g. 150000000000" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Length (Km)</label>
+                  <input name="lengthKm" type="number" required className="input-glass w-full" placeholder="e.g. 120" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">State</label>
+                  <input name="state" required className="input-glass w-full" placeholder="e.g. Lagos" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Region</label>
+                  <select name="region" required className="input-glass w-full [&>option]:bg-[#0b1006]">
+                    <option value="South West">South West</option>
+                    <option value="South East">South East</option>
+                    <option value="South South">South South</option>
+                    <option value="North West">North West</option>
+                    <option value="North East">North East</option>
+                    <option value="North Central">North Central</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Start Date</label>
+                  <input name="startDate" type="date" required className="input-glass w-full" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-white/70 uppercase">Target Date</label>
+                  <input name="targetDate" type="date" required className="input-glass w-full" />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-white/70 uppercase">Funding Source</label>
+                <input name="fundingSource" required className="input-glass w-full" placeholder="e.g. SUKUK Bond" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-white/70 uppercase">Location / LGA</label>
+                <input name="location" required className="input-glass w-full" placeholder="e.g. Ikeja / Oshodi-Isolo" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-white/70 uppercase">Scope of Work</label>
+                <textarea name="scope" required className="input-glass w-full min-h-[80px]" placeholder="Brief description of the work..."></textarea>
+              </div>
+
+              <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-white/10">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="btn-secondary">Cancel</button>
+                <button type="submit" className="btn-primary bg-[var(--color-primary)] text-[#1f3700]">Create Project</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

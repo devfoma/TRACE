@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  incidentReports,
-  getProject,
   formatDate,
   type IncidentReport,
 } from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
 import { useSession } from "@/lib/session";
 
 const statuses: (IncidentReport["status"] | "All")[] = [
@@ -33,9 +32,10 @@ const statusStyles: Record<IncidentReport["status"], string> = {
 
 export default function IncidentReportsPage() {
   const { user } = useSession();
+  const { incidentReports, projects } = useProjects();
   const [filter, setFilter] = useState<IncidentReport["status"] | "All">("All");
   const [query, setQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>(incidentReports[0].id);
+  const [openId, setOpenId] = useState<string | null>(incidentReports[0]?.id || null);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -48,7 +48,7 @@ export default function IncidentReportsPage() {
         r.id.toLowerCase().includes(q);
       return matchesStatus && matchesQuery;
     });
-  }, [filter, query]);
+  }, [filter, query, incidentReports]);
 
   const counts = {
     New: incidentReports.filter((r) => r.status === "New").length,
@@ -118,7 +118,7 @@ export default function IncidentReportsPage() {
         </div>
 
         {visible.map((r) => {
-          const project = getProject(r.projectId);
+          const project = projects.find((p) => p.id === r.projectId);
           const open = openId === r.id;
           return (
             <div key={r.id} className="border-b border-white/5 last:border-0">

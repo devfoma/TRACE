@@ -1,7 +1,8 @@
 import PublicNav from "@/components/PublicNav";
-import { projects } from "@/lib/projects";
+import { fetchProjects } from "@/lib/projects";
 
-export default function ReportIssuePage() {
+export default async function ReportIssuePage() {
+  const projects = await fetchProjects();
   return (
     <main className="min-h-screen bg-[var(--color-background)]">
       <PublicNav />

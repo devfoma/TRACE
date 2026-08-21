@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 import {
-  projects,
-  incidentReports,
-  portfolio,
   statusStyles,
   formatNaira,
   formatDate,
 } from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
 import { useSession, roleHomes, roleLabels } from "@/lib/session";
 
 export default function DashboardOverviewPage() {
   const { user, ready } = useSession();
+  const { projects, portfolio, incidentReports } = useProjects();
 
   const greeting = () => {
     const h = new Date().getHours();

@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  projects,
-  portfolio,
   formatNaira,
   formatDate,
   type FinancialEntry,
 } from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
 import { useSession } from "@/lib/session";
 
 type Row = FinancialEntry & { projectId: string; projectTitle: string };
@@ -22,6 +21,7 @@ const typeStyles: Record<FinancialEntry["type"], string> = {
 
 export default function FinancialLedgersPage() {
   const { user } = useSession();
+  const { projects, portfolio } = useProjects();
   const [projectFilter, setProjectFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState<FinancialEntry["type"] | "All">("All");
 
@@ -31,7 +31,7 @@ export default function FinancialLedgersPage() {
       return projects.filter((p) => p.contractor.includes("Hitech"));
     }
     return projects;
-  }, [user]);
+  }, [user, projects]);
 
   const rows: Row[] = useMemo(() => {
     return scoped

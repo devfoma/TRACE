@@ -28,6 +28,7 @@ export interface TraceUser {
   role: Role;
   organisation: string;
   signedInAt: string;
+  avatar?: string;
 }
 
 export const roleLabels: Record<Role, string> = {
@@ -69,9 +70,11 @@ export const navItems: NavItem[] = [
 
 export const portalItems: NavItem[] = [
   { href: "/dashboard/contractor", label: "Contractor Portal", roles: rolesFor("/dashboard/contractor") },
-  { href: "/dashboard/mda", label: "MDA Command Centre", roles: rolesFor("/dashboard/mda") },
+  { href: "/dashboard/mda", label: "MDA Analytics Portal", roles: rolesFor("/dashboard/mda") },
   { href: "/dashboard/auditor", label: "Integrity Assurance", roles: rolesFor("/dashboard/auditor") },
   { href: "/dashboard/legislator", label: "Oversight Desk", roles: rolesFor("/dashboard/legislator") },
+  { href: "/dashboard/citizen", label: "Citizen Dashboard", roles: rolesFor("/dashboard/citizen") },
+  { href: "/dashboard/command-center", label: "Geospatial Command Center", roles: rolesFor("/dashboard/command-center") },
 ];
 
 const COOKIE = "trace_session";
@@ -117,6 +120,8 @@ interface SessionValue {
   ready: boolean;
   initials: string;
   roleLabel: string;
+  avatar: string | null;
+  setAvatar: (data: string | null) => void;
   signIn: (input: { email: string; role: Role; name?: string }) => TraceUser;
   signOut: () => void;
   can: (roles: Role[]) => boolean;
@@ -164,17 +169,28 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   }, []);
 
+  const setAvatar = useCallback((data: string | null) => {
+    setUser((prev) => {
+      if (!prev) return null;
+      const next = { ...prev, avatar: data || undefined };
+      writeCookie(COOKIE, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const value = useMemo<SessionValue>(
     () => ({
       user,
       ready,
       initials: initialsOf(user),
       roleLabel: user ? roleLabels[user.role] : "Guest",
+      avatar: user?.avatar || null,
+      setAvatar,
       signIn,
       signOut,
       can: (roles: Role[]) => (user ? roles.includes(user.role) : false),
     }),
-    [user, ready, signIn, signOut],
+    [user, ready, setAvatar, signIn, signOut],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

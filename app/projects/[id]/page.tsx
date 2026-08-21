@@ -3,17 +3,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PublicNav from "@/components/PublicNav";
 import {
-  projects,
-  getProject,
+  fetchProject,
   reportsForProject,
   statusStyles,
   formatNaira,
   formatDate,
 } from "@/lib/projects";
-
-export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
-}
 
 export async function generateMetadata({
   params,
@@ -21,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const project = getProject(id);
+  const project = await fetchProject(id);
   if (!project) return { title: "Project not found | TRACE" };
   return {
     title: `${project.title} | TRACE`,
@@ -54,7 +49,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const project = getProject(id);
+  const project = await fetchProject(id);
   if (!project) notFound();
 
   const reports = reportsForProject(project.id);

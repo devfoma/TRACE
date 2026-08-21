@@ -13,7 +13,7 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, ready, initials, roleLabel, signOut } = useSession();
+  const { user, ready, initials, roleLabel, avatar, signOut } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const role = user?.role;
@@ -77,22 +77,28 @@ export default function DashboardLayout({
           )}
 
           <p className="mt-6 mb-2 pl-3 text-[10px] tracking-widest uppercase text-[var(--color-primary)]/70">
-            Public Site
+            Account
           </p>
-          <Link href="/transparency" onClick={() => setMobileOpen(false)} className={linkClass("/transparency")}>
-            Transparency Index
-          </Link>
-          <Link href="/engage" onClick={() => setMobileOpen(false)} className={linkClass("/engage")}>
-            Engagement Hub
+          <Link
+            href="/dashboard/settings"
+            onClick={() => setMobileOpen(false)}
+            className={linkClass("/dashboard/settings")}
+          >
+            Profile Settings
           </Link>
         </nav>
       </div>
 
       <div className="border-t border-[var(--color-emerald)]/30 p-4">
         {user && (
-          <div className="mb-3 px-2">
-            <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-            <p className="truncate text-xs opacity-60">{user.organisation}</p>
+          <div className="mb-3 flex items-center gap-3 px-2">
+            {avatar && (
+              <img src={avatar} alt="Profile" className="h-10 w-10 shrink-0 rounded-full border border-[var(--color-primary)]/50 object-cover" />
+            )}
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-white">{user.name}</p>
+              <p className="truncate text-xs opacity-60">{user.organisation}</p>
+            </div>
           </div>
         )}
         <button
@@ -160,12 +166,17 @@ export default function DashboardLayout({
                 Sign in
               </Link>
             )}
-            <div
-              title={user ? `${user.name} · ${roleLabels[user.role]}` : "Guest"}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary-container)] text-sm font-bold text-[#1f3700]"
+            <Link
+              href="/dashboard/settings"
+              title={user ? `${user.name} · Settings` : "Guest"}
+              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[var(--color-primary-container)] text-sm font-bold text-[#1f3700] ring-1 ring-[var(--color-primary)]/50 transition-transform hover:scale-105"
             >
-              {initials}
-            </div>
+              {avatar ? (
+                <img src={avatar} alt="Profile" className="h-full w-full object-cover" />
+              ) : (
+                initials
+              )}
+            </Link>
           </div>
         </header>
 

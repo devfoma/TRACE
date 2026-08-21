@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import LiveMap, { type MapPoint } from "@/components/LiveMap";
 import {
-  projects,
   statusStyles,
   formatNaira,
   type Region,
 } from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
 
 const regions: (Region | "All")[] = [
   "All",
@@ -21,8 +21,9 @@ const regions: (Region | "All")[] = [
 ];
 
 export default function GeospatialCommandCentre() {
+  const { projects } = useProjects();
   const [region, setRegion] = useState<Region | "All">("All");
-  const [selected, setSelected] = useState(projects[0].id);
+  const [selected, setSelected] = useState(projects[0]?.id || "");
   const [layer, setLayer] = useState<"progress" | "integrity" | "spend">("progress");
 
   const visible = useMemo(
@@ -30,7 +31,7 @@ export default function GeospatialCommandCentre() {
     [region],
   );
 
-  const active = projects.find((p) => p.id === selected)!;
+  const active = projects.find((p) => p.id === selected) || projects[0];
 
   /** The active layer decides what the marker colour encodes. */
   const points: MapPoint[] = useMemo(
@@ -139,10 +140,11 @@ export default function GeospatialCommandCentre() {
 
         {/* Detail rail */}
         <div className="space-y-4">
-          <div className="glass-panel glass-panel-active p-6">
-            <span className={`inline-block rounded-full px-2 py-1 text-[10px] tracking-wider uppercase ${statusStyles[active.status]}`}>
-              {active.status}
-            </span>
+          {active && (
+            <div className="glass-panel glass-panel-active p-6">
+              <span className={`inline-block rounded-full px-2 py-1 text-[10px] tracking-wider uppercase ${statusStyles[active.status]}`}>
+                {active.status}
+              </span>
             <h2 className="mt-3 font-heading text-xl font-semibold text-white">
               {active.title}
             </h2>
@@ -165,10 +167,11 @@ export default function GeospatialCommandCentre() {
               ))}
             </dl>
 
-            <Link href={`/projects/${active.id}`} className="btn-primary mt-5 block text-center">
-              Open project record
-            </Link>
-          </div>
+              <Link href={`/projects/${active.id}`} className="btn-primary mt-5 block text-center">
+                Open project record
+              </Link>
+            </div>
+          )}
 
           <div className="glass-panel p-6">
             <h3 className="mb-3 font-heading text-sm font-semibold tracking-widest uppercase text-[var(--color-primary)]">

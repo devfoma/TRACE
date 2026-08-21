@@ -1,9 +1,70 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useSession } from "@/lib/session";
+import { supabase } from "@/lib/supabase";
 
 export default function ContractorPortal() {
+  const { user } = useSession();
   const [milestone, setMilestone] = useState("Foundation Preparation");
-  
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleDragOver = (e: React.DragEvent) => e.preventDefault();
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files?.[0];
+    if (file && file.type.startsWith("image/")) {
+      setSelectedFile(file);
+      setSuccess(false);
+      setError(null);
+    } else {
+      setError("Please drop a valid image file");
+    }
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedFile(file);
+      setSuccess(false);
+      setError(null);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedFile || !user) return;
+
+    setUploading(true);
+    setError(null);
+    setSuccess(false);
+
+    try {
+      const fileExt = selectedFile.name.split('.').pop();
+      const sanitizedMilestone = milestone.replace(/\s+/g, '_').toLowerCase();
+      const filePath = `${user.email}/${sanitizedMilestone}/proof_${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("milestone_proofs")
+        .upload(filePath, selectedFile, { upsert: true });
+
+      if (uploadError) throw uploadError;
+
+      setSuccess(true);
+      setSelectedFile(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    } catch (err: any) {
+      console.error(err);
+      setError(err.message || "Upload failed. Verify 'milestone_proofs' bucket exists.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <header>
@@ -18,7 +79,7 @@ export default function ContractorPortal() {
           <div className="glass-panel p-8">
             <h2 className="text-xl font-heading font-semibold text-[var(--color-primary)] mb-4">Submit Milestone Proof</h2>
             
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <label className="text-sm font-semibold tracking-wide text-white">Select Milestone</label>
                 <select 
@@ -34,16 +95,47 @@ export default function ContractorPortal() {
 
               <div className="space-y-2">
                 <label className="text-sm font-semibold tracking-wide text-white">Upload Geo-tagged Photos</label>
-                <div className="w-full border-2 border-dashed border-[var(--color-emerald)] rounded-lg p-10 text-center hover:bg-[var(--color-emerald)]/10 transition-colors cursor-pointer">
-                  <svg className="w-8 h-8 mx-auto mb-2 text-[var(--color-primary)] opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                  </svg>
-                  <p className="text-sm opacity-80">Drag and drop images here</p>
-                  <p className="text-xs opacity-50 mt-1">Requires embedded EXIF GPS data</p>
+                <div 
+                  className="w-full border-2 border-dashed border-[var(--color-emerald)] rounded-lg p-10 text-center hover:bg-[var(--color-emerald)]/10 transition-colors cursor-pointer"
+                  onClick={() => fileInputRef.current?.click()}
+                  onDragOver={handleDragOver}
+                  onDrop={handleDrop}
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleFileSelect}
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                  {selectedFile ? (
+                    <div className="text-[var(--color-primary)]">
+                      <p className="font-semibold">{selectedFile.name}</p>
+                      <p className="text-xs mt-1 opacity-70">Click or drag to replace</p>
+                    </div>
+                  ) : (
+                    <>
+                      <svg className="w-8 h-8 mx-auto mb-2 text-[var(--color-primary)] opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                      </svg>
+                      <p className="text-sm opacity-80">Click or drag and drop images here</p>
+                      <p className="text-xs opacity-50 mt-1">Requires embedded EXIF GPS data</p>
+                    </>
+                  )}
                 </div>
               </div>
 
-              <button type="button" className="btn-primary w-full py-3">Submit for Verification</button>
+              {error && <p className="text-sm text-[#ffb4ab]">{error}</p>}
+              {success && <p className="text-sm text-[var(--color-primary)]">Proof submitted successfully!</p>}
+
+              <button 
+                type="submit" 
+                disabled={!selectedFile || uploading}
+                className="btn-primary w-full py-3 disabled:opacity-50"
+              >
+                {uploading ? "Uploading..." : "Submit for Verification"}
+              </button>
             </form>
           </div>
         </div>
