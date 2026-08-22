@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useProjects } from "@/lib/projects-context";
-import { formatNaira, statusStyles, type ProjectStatus } from "@/lib/projects";
+import { formatNaira, statusStyles, type ProjectStatus, type Region } from "@/lib/projects";
 import { useSession } from "@/lib/session";
 
 export default function MDAPortal() {

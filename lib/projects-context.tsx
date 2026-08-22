@@ -90,10 +90,12 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
   const portfolio = useMemo(() => {
     const active = projects.filter((p) => p.status !== "Completed").length;
     const completed = projects.filter((p) => p.status === "Completed").length;
+    const flagged = projects.filter((p) => p.status === "Flagged").length;
     return {
       total: projects.length,
       active,
       completed,
+      flagged,
       get contractValue() {
         return projects.reduce((s, p) => s + p.contractSum, 0);
       },
