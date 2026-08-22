@@ -3,13 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import PublicNav from "@/components/PublicNav";
-import {
-  projects,
-  incidentReports,
-  portfolio,
-  formatNaira,
-  formatDate,
-} from "@/lib/projects";
+import { formatNaira, formatDate } from "@/lib/projects";
+import { useProjects } from "@/lib/projects-context";
 import { useSession } from "@/lib/session";
 
 interface Poll {
@@ -73,7 +68,8 @@ const consultations = [
   },
 ];
 
-export default function CitizenEngagementHub() {
+export default function CitizenEngagementPage() {
+  const { projects, incidentReports, portfolio } = useProjects();
   const { user } = useSession();
   const [polls, setPolls] = useState(initialPolls);
   const [voted, setVoted] = useState<Record<string, number>>({});

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import PublicNav from "@/components/PublicNav";
 import PublicFooter from "@/components/PublicFooter";
-import { portfolio, formatNaira } from "@/lib/projects";
+import { fetchProjects, computePortfolio, formatNaira } from "@/lib/projects";
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const projects = await fetchProjects();
+  const portfolio = computePortfolio(projects);
   return (
     <main className="relative min-h-screen overflow-hidden bg-[var(--color-background)]">
       {/* Abstract Topographical Background overlay */}

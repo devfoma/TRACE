@@ -54,7 +54,9 @@ function band(score: number) {
   return { label: "Below floor", cls: "text-[#ffb4ab]" };
 }
 
-export default function TransparencyIndexPage() {
+export default async function TransparencyIndexPage() {
+  const projects = await fetchProjects();
+  const portfolio = computePortfolio(projects);
   const ranked = projects.slice().sort((a, b) => b.transparencyIndex - a.transparencyIndex);
   const belowFloor = ranked.filter((p) => p.transparencyIndex < 65);
 

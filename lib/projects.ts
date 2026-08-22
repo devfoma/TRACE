@@ -205,20 +205,25 @@ export function formatDate(iso: string): string {
   });
 }
 
-export const portfolio = {
-  get total() { return 0; },
-  get active() { return 0; },
-  get completed() { return 0; },
-  get flagged() { return 0; },
-  get contractValue() { return 0; },
-  get disbursed() { return 0; },
-  get lengthKm() { return 0; },
-  get avgProgress() { return 0; },
-  get avgTransparency() { return 0; },
-  get openReports() { return 0; },
-  get criticalInsights() { return 0; },
-  get disbursedValue() { return 0; }
-};
+export function computePortfolio(projects: Project[], incidentReports: IncidentReport[] = []) {
+  const active = projects.filter((p) => p.status !== "Completed").length;
+  const completed = projects.filter((p) => p.status === "Completed").length;
+  const flagged = projects.filter((p) => p.status === "Flagged").length;
+  return {
+    total: projects.length,
+    active,
+    completed,
+    flagged,
+    contractValue: projects.reduce((s, p) => s + p.contractSum, 0),
+    disbursed: projects.reduce((s, p) => s + p.disbursed, 0),
+    lengthKm: projects.reduce((s, p) => s + p.lengthKm, 0),
+    avgProgress: projects.length === 0 ? 0 : Math.round(projects.reduce((s, p) => s + p.progress, 0) / projects.length),
+    avgTransparency: projects.length === 0 ? 0 : Math.round(projects.reduce((s, p) => s + p.transparencyIndex, 0) / projects.length),
+    openReports: incidentReports.filter((r) => r.status !== "Resolved").length,
+    criticalInsights: projects.flatMap((p) => p.aiInsights).filter((i) => i.severity === "critical").length,
+    disbursedValue: projects.reduce((s, p) => s + p.disbursed, 0)
+  };
+}
 
 export const statusStyles: Record<ProjectStatus, string> = {
   Completed: "bg-[var(--color-primary)]/20 text-[var(--color-primary)] border border-[var(--color-primary)]/40",
