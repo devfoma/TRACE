@@ -61,9 +61,9 @@ export default async function LandingPage() {
         </div>
 
         {/* Floating Glassmorphic Stats */}
-        <div className="relative h-[500px] w-full flex-1">
+        <div className="relative flex w-full flex-1 flex-col gap-6 md:block md:h-[500px]">
           <div
-            className="glass-panel absolute top-10 right-10 w-72 animate-pulse p-8"
+            className="glass-panel w-full p-8 md:absolute md:top-10 md:right-10 md:w-72 md:animate-pulse"
             style={{ animationDuration: "4s" }}
           >
             <h3 className="text-sm font-semibold tracking-wider uppercase text-[var(--color-primary)]">
@@ -81,7 +81,7 @@ export default async function LandingPage() {
             </p>
           </div>
 
-          <div className="glass-panel absolute bottom-20 left-10 w-80 p-8">
+          <div className="glass-panel w-full p-8 md:absolute md:bottom-20 md:left-10 md:w-80">
             <h3 className="text-sm font-semibold tracking-wider uppercase text-[var(--color-primary)]">
               Funds Disbursed
             </h3>
@@ -93,7 +93,7 @@ export default async function LandingPage() {
             </div>
           </div>
 
-          <div className="glass-panel glass-panel-active absolute right-16 bottom-2 w-64 p-6">
+          <div className="glass-panel glass-panel-active w-full p-6 md:absolute md:right-16 md:bottom-2 md:w-64">
             <h3 className="text-sm font-semibold tracking-wider uppercase text-[#ffb4ab]">
               Integrity Flags
             </h3>

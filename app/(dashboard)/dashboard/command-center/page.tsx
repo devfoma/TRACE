@@ -44,7 +44,7 @@ export default function GeospatialCommandCenter() {
   );
 
   return (
-    <div className="relative flex h-[calc(100vh-140px)] w-full overflow-hidden rounded-2xl border border-[var(--color-emerald)]/30">
+    <div className="relative flex min-h-[calc(100vh-140px)] md:h-[calc(100vh-140px)] w-full flex-col overflow-hidden rounded-2xl border border-[var(--color-emerald)]/30 md:flex-row">
       {/* Background Map Layer */}
       <div className="absolute inset-0 z-0">
         <LiveMap points={points} />
@@ -53,7 +53,7 @@ export default function GeospatialCommandCenter() {
       </div>
 
       {/* Main Content Overlay */}
-      <div className="pointer-events-none absolute inset-0 z-10 grid grid-cols-12 gap-6 p-6">
+      <div className="pointer-events-none relative z-10 grid w-full flex-1 grid-cols-12 gap-6 p-6 md:absolute md:inset-0">
         
         {/* Left Panel: Regional Progress */}
         <aside className="pointer-events-auto col-span-12 flex flex-col gap-6 lg:col-span-4 xl:col-span-3">
@@ -199,8 +199,8 @@ export default function GeospatialCommandCenter() {
         </div>
       </div>
 
-      {/* Floating Map Controls */}
-      <div className="pointer-events-auto absolute right-6 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-4">
+      {/* Right Side Controls */}
+      <div className="pointer-events-auto absolute bottom-6 right-6 z-20 flex flex-col gap-4 md:top-1/2 md:-translate-y-1/2">
         <button className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
