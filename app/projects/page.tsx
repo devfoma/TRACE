@@ -14,6 +14,7 @@ const filters: (ProjectStatus | "All")[] = [
   "Mobilisation",
   "Flagged",
 ];
+export const dynamic = "force-dynamic";
 
 export default function PublicProjectsPage() {
   const { projects, loading } = useProjects();

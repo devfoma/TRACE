@@ -67,6 +67,7 @@ const consultations = [
     body: "Draft sediment-control measures for embankment runoff are open for public comment.",
   },
 ];
+export const dynamic = "force-dynamic";
 
 export default function CitizenEngagementPage() {
   const { projects, incidentReports, portfolio } = useProjects();

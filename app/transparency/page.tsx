@@ -53,6 +53,7 @@ function band(score: number) {
   if (score >= 60) return { label: "Watchlist", cls: "text-white" };
   return { label: "Below floor", cls: "text-[#ffb4ab]" };
 }
+export const dynamic = "force-dynamic";
 
 export default async function TransparencyIndexPage() {
   const projects = await fetchProjects();

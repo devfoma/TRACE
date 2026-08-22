@@ -2,6 +2,7 @@ import Link from "next/link";
 import PublicNav from "@/components/PublicNav";
 import PublicFooter from "@/components/PublicFooter";
 import { fetchProjects, computePortfolio, formatNaira } from "@/lib/projects";
+export const dynamic = "force-dynamic";
 
 export default async function LandingPage() {
   const projects = await fetchProjects();
