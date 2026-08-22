@@ -16,6 +16,7 @@ export interface ProjectsContextType {
   incidentReports: IncidentReport[];
   loading: boolean;
   addProject: (p: any) => Promise<void>;
+  submitMilestone: (projectId: string, title: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -161,14 +162,51 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
       ai_insights: [],
     });
     
-    if (error) {
-      console.error("Failed to add project:", JSON.stringify(error, null, 2));
-      throw new Error(`Failed to add project: ${error.message || JSON.stringify(error)}`);
+    if (error) console.error("Error adding project:", error);
+    else fetchProjects(); // Refresh the list
+  };
+
+  const submitMilestone = async (projectId: string, title: string) => {
+    // 1. Fetch current project to get its milestones
+    const { data: project, error: fetchErr } = await supabase
+      .from("projects")
+      .select("milestones, contract_sum")
+      .eq("id", projectId)
+      .single();
+
+    if (fetchErr || !project) {
+      console.error("Error fetching project for milestone submission:", fetchErr);
+      return;
     }
+
+    // 2. Append new milestone
+    const newMilestone = {
+      id: `m-${Date.now()}`,
+      title,
+      weight: 10,
+      status: "Pending Verification",
+      amount: 0,
+    };
+
+    const updatedMilestones = [...(project.milestones || []), newMilestone];
+
+    // 3. Update Supabase
+    const { error: updateErr } = await supabase
+      .from("projects")
+      .update({ milestones: updatedMilestones })
+      .eq("id", projectId);
+
+    if (updateErr) {
+      console.error("Error updating milestones:", updateErr);
+      return;
+    }
+
+    // 4. Refresh local state
+    fetchProjects();
   };
 
   return (
-    <ProjectsContext.Provider value={{ projects, portfolio, incidentReports, loading, addProject, refresh: fetchProjects }}>
+    <ProjectsContext.Provider value={{ projects, portfolio, incidentReports, loading, addProject, submitMilestone, refresh: fetchProjects }}>
       {children}
     </ProjectsContext.Provider>
   );

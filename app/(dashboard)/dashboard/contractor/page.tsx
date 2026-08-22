@@ -2,9 +2,16 @@
 import { useState, useRef } from "react";
 import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
+import { useProjects } from "@/lib/projects-context";
 
 export default function ContractorPortal() {
   const { user } = useSession();
+  const { projects, submitMilestone } = useProjects();
+  
+  // Filter projects by contractor name (if user organisation matches), otherwise show all
+  const myProjects = user?.organisation ? projects.filter(p => p.contractor.includes(user.organisation)) : projects;
+  
+  const [selectedProject, setSelectedProject] = useState(myProjects.length > 0 ? myProjects[0].id : "");
   const [milestone, setMilestone] = useState("Foundation Preparation");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -37,7 +44,15 @@ export default function ContractorPortal() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedProject) {
+      setError("Please select a project first.");
+      return;
+    }
     if (!selectedFile || !user) return;
+
+    if (!window.confirm("Are you sure you want to submit this milestone for verification?")) {
+      return;
+    }
 
     setUploading(true);
     setError(null);
@@ -53,6 +68,8 @@ export default function ContractorPortal() {
         .upload(filePath, selectedFile, { upsert: true });
 
       if (uploadError) throw uploadError;
+
+      await submitMilestone(selectedProject, milestone);
 
       setSuccess(true);
       setSelectedFile(null);
@@ -80,6 +97,23 @@ export default function ContractorPortal() {
             <h2 className="text-xl font-heading font-semibold text-[var(--color-primary)] mb-4">Submit Milestone Proof</h2>
             
             <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="space-y-2">
+                <label className="text-sm font-semibold tracking-wide text-white">Select Project</label>
+                <select 
+                  className="input-glass w-full"
+                  value={selectedProject}
+                  onChange={e => setSelectedProject(e.target.value)}
+                  required
+                >
+                  <option value="" disabled className="bg-[#0b1006]">Select a project...</option>
+                  {myProjects.map(p => (
+                    <option key={p.id} value={p.id} className="bg-[#0b1006]">
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div className="space-y-2">
                 <label className="text-sm font-semibold tracking-wide text-white">Select Milestone</label>
                 <select 
