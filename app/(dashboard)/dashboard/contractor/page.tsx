@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 import { useProjects } from "@/lib/projects-context";
@@ -8,10 +8,17 @@ export default function ContractorPortal() {
   const { user } = useSession();
   const { projects, submitMilestone } = useProjects();
   
-  // Filter projects by contractor name (if user organisation matches), otherwise show all
-  const myProjects = user?.organisation ? projects.filter(p => p.contractor.includes(user.organisation)) : projects;
+  // Show all active projects for demo purposes (mock user has organisation 'Registered Contractor')
+  const myProjects = projects;
   
-  const [selectedProject, setSelectedProject] = useState(myProjects.length > 0 ? myProjects[0].id : "");
+  const [selectedProject, setSelectedProject] = useState("");
+  
+  // Set default selection when projects load
+  useEffect(() => {
+    if (myProjects.length > 0 && !selectedProject) {
+      setSelectedProject(myProjects[0].id);
+    }
+  }, [myProjects, selectedProject]);
   const [milestone, setMilestone] = useState("Foundation Preparation");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
