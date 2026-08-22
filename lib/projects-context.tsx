@@ -17,6 +17,7 @@ export interface ProjectsContextType {
   loading: boolean;
   addProject: (p: any) => Promise<void>;
   submitMilestone: (projectId: string, title: string) => Promise<void>;
+  auditMilestone: (projectId: string, milestoneId: string, status: "Verified" | "Flagged") => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -205,8 +206,44 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
     fetchProjects();
   };
 
+  const auditMilestone = async (projectId: string, milestoneId: string, status: "Verified" | "Flagged") => {
+    // 1. Fetch current project to get its milestones
+    const { data: project, error: fetchErr } = await supabase
+      .from("projects")
+      .select("milestones")
+      .eq("id", projectId)
+      .single();
+
+    if (fetchErr || !project) {
+      console.error("Error fetching project for audit:", fetchErr);
+      return;
+    }
+
+    // 2. Update milestone status
+    const updatedMilestones = (project.milestones || []).map((m: any) => {
+      if (m.id === milestoneId) {
+        return { ...m, status, verifiedOn: status === "Verified" ? new Date().toISOString() : undefined };
+      }
+      return m;
+    });
+
+    // 3. Update Supabase
+    const { error: updateErr } = await supabase
+      .from("projects")
+      .update({ milestones: updatedMilestones })
+      .eq("id", projectId);
+
+    if (updateErr) {
+      console.error("Error updating milestone status:", updateErr);
+      return;
+    }
+
+    // 4. Refresh local state
+    fetchProjects();
+  };
+
   return (
-    <ProjectsContext.Provider value={{ projects, portfolio, incidentReports, loading, addProject, submitMilestone, refresh: fetchProjects }}>
+    <ProjectsContext.Provider value={{ projects, portfolio, incidentReports, loading, addProject, submitMilestone, auditMilestone, refresh: fetchProjects }}>
       {children}
     </ProjectsContext.Provider>
   );

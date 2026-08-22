@@ -76,9 +76,25 @@ const statusStyles = {
 } as const;
 
 export default function AuditorPortal() {
-  const { projects, portfolio } = useProjects();
+  const { projects, portfolio, auditMilestone } = useProjects();
   const rows = useMemo(() => buildRows(projects), [projects]);
   const [band, setBand] = useState<RiskBand | "All">("All");
+  const [selectedProjectId, setSelectedProjectId] = useState<string>("");
+  const [selectedMilestoneId, setSelectedMilestoneId] = useState<string>("");
+
+  const activeProject = projects.find(p => p.id === selectedProjectId);
+  const pendingMilestones = activeProject ? activeProject.milestones.filter(m => m.status === "Pending Verification") : [];
+
+  const handleAudit = async (status: "Verified" | "Flagged") => {
+    if (!selectedProjectId || !selectedMilestoneId) {
+      alert("Please select a project and a milestone to audit.");
+      return;
+    }
+    if (!window.confirm(`Are you sure you want to mark this milestone as ${status}?`)) return;
+    
+    await auditMilestone(selectedProjectId, selectedMilestoneId, status);
+    setSelectedMilestoneId(""); // Reset selection
+  };
 
   const visible = rows.filter((r) => band === "All" || r.band === band);
 
@@ -114,6 +130,62 @@ export default function AuditorPortal() {
             <p className="mt-2 font-heading text-3xl font-bold text-white">{s.value}</p>
           </div>
         ))}
+      </div>
+
+      <div className="glass-panel p-6">
+        <h2 className="mb-4 font-heading text-lg font-semibold text-white">
+          Audit Pending Milestones
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+          <div className="space-y-2">
+            <label className="text-sm font-semibold tracking-wide text-white">Select Project</label>
+            <select 
+              className="input-glass w-full"
+              value={selectedProjectId}
+              onChange={e => {
+                setSelectedProjectId(e.target.value);
+                setSelectedMilestoneId(""); // reset milestone
+              }}
+            >
+              <option value="" disabled className="bg-[#0b1006]">Select a project...</option>
+              {projects.map(p => (
+                <option key={p.id} value={p.id} className="bg-[#0b1006]">{p.title}</option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-semibold tracking-wide text-white">Select Pending Milestone</label>
+            <select 
+              className="input-glass w-full"
+              value={selectedMilestoneId}
+              onChange={e => setSelectedMilestoneId(e.target.value)}
+              disabled={!selectedProjectId}
+            >
+              <option value="" disabled className="bg-[#0b1006]">
+                {pendingMilestones.length > 0 ? "Select a milestone..." : "No pending milestones"}
+              </option>
+              {pendingMilestones.map(m => (
+                <option key={m.id} value={m.id} className="bg-[#0b1006]">{m.title}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="mt-4 flex gap-4">
+          <button 
+            className="btn-primary" 
+            disabled={!selectedMilestoneId}
+            onClick={() => handleAudit("Verified")}
+          >
+            Verify Milestone
+          </button>
+          <button 
+            className="btn-secondary" 
+            disabled={!selectedMilestoneId}
+            onClick={() => handleAudit("Flagged")}
+          >
+            Flag Issue
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
