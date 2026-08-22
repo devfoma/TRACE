@@ -201,18 +201,18 @@ export default function GeospatialCommandCenter() {
 
       {/* Right Side Controls */}
       <div className="pointer-events-auto absolute bottom-6 right-6 z-20 flex flex-col gap-4 md:top-1/2 md:-translate-y-1/2">
-        <button className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
+        <button onClick={() => alert("Toggle full screen")} className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
           </svg>
         </button>
-        <button className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
+        <button onClick={() => alert("Zoom in")} className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7" />
           </svg>
         </button>
         <div className="mx-auto h-px w-8 bg-white/20"></div>
-        <button className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
+        <button onClick={() => alert("Filter layers")} className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl transition-all hover:bg-[var(--color-primary-container)] hover:text-[#1f3700]">
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
           </svg>

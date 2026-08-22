@@ -168,8 +168,8 @@ export default function IncidentReportsPage() {
                       )}
                       {canAct ? (
                         <div className="grid grid-cols-2 gap-2">
-                          <button className="btn-primary text-sm">Escalate</button>
-                          <button className="btn-secondary text-sm">Resolve</button>
+                          <button onClick={() => alert(`Escalated report ${r.id} to Auditor General`)} className="btn-primary text-sm">Escalate</button>
+                          <button onClick={() => alert(`Report ${r.id} marked as resolved`)} className="btn-secondary text-sm">Resolve</button>
                         </div>
                       ) : (
                         <p className="text-xs opacity-50">

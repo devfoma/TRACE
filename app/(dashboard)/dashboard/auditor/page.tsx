@@ -97,7 +97,7 @@ export default function AuditorPortal() {
             anomaly detection.
           </p>
         </div>
-        <button className="btn-secondary text-sm">Download ledger</button>
+        <button onClick={() => window.print()} className="btn-secondary text-sm">Download ledger</button>
       </header>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

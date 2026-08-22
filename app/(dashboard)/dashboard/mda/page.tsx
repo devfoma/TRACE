@@ -55,7 +55,7 @@ export default function MDAPortal() {
           <Link href="/dashboard/financials" className="btn-secondary text-sm">
             Open ledgers
           </Link>
-          <button className="btn-secondary text-sm">Export report</button>
+          <button onClick={() => window.print()} className="btn-secondary text-sm">Export report</button>
         </div>
       </header>
 
