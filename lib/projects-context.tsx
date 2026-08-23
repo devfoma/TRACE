@@ -207,10 +207,10 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
   };
 
   const auditMilestone = async (projectId: string, milestoneId: string, status: "Verified" | "Flagged") => {
-    // 1. Fetch current project to get its milestones
+    // 1. Fetch current project to get its milestones and progress
     const { data: project, error: fetchErr } = await supabase
       .from("projects")
-      .select("milestones")
+      .select("milestones, progress")
       .eq("id", projectId)
       .single();
 
@@ -219,18 +219,32 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // 2. Update milestone status
+    // 2. Update milestone status and calculate new progress
+    let newProgress = Number(project.progress) || 0;
+    
     const updatedMilestones = (project.milestones || []).map((m: any) => {
       if (m.id === milestoneId) {
+        // If it's being newly verified, add its weight (default to 10 if not specified)
+        if (status === "Verified" && m.status !== "Verified") {
+          newProgress = Math.min(100, newProgress + (m.weight || 10));
+        }
+        // If it was verified and is now flagged, subtract its weight
+        else if (status === "Flagged" && m.status === "Verified") {
+          newProgress = Math.max(0, newProgress - (m.weight || 10));
+        }
+        
         return { ...m, status, verifiedOn: status === "Verified" ? new Date().toISOString() : undefined };
       }
       return m;
     });
 
-    // 3. Update Supabase
+    // 3. Update Supabase with milestones and the newly calculated progress
     const { error: updateErr } = await supabase
       .from("projects")
-      .update({ milestones: updatedMilestones })
+      .update({ 
+        milestones: updatedMilestones,
+        progress: newProgress
+      })
       .eq("id", projectId);
 
     if (updateErr) {
