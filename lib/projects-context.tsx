@@ -5,14 +5,13 @@ import { supabase } from "./supabase";
 import {
   Project,
   IncidentReport,
-  portfolio as initialPortfolio,
   incidentReports as initialReports,
   Region,
 } from "./projects"; // we import types from projects.ts
 
 export interface ProjectsContextType {
   projects: Project[];
-  portfolio: typeof initialPortfolio;
+  portfolio: any;
   incidentReports: IncidentReport[];
   loading: boolean;
   addProject: (p: any) => Promise<void>;

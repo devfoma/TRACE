@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import PublicNav from "@/components/PublicNav";
 import {
-  projects,
-  portfolio,
+  type Project,
   formatNaira,
   statusStyles,
+  type ProjectStatus,
 } from "@/lib/projects";
+import { supabase } from "@/lib/supabase";
 
 export const metadata: Metadata = {
   title: "Transparency Index | TRACE",
@@ -56,10 +57,46 @@ function band(score: number) {
 export const dynamic = "force-dynamic";
 
 export default async function TransparencyIndexPage() {
-  const projects = await fetchProjects();
-  const portfolio = computePortfolio(projects);
-  const ranked = projects.slice().sort((a, b) => b.transparencyIndex - a.transparencyIndex);
-  const belowFloor = ranked.filter((p) => p.transparencyIndex < 65);
+  const { data } = await supabase.from("projects").select("*");
+  
+  const projects: Project[] = (data || []).map((d: any) => ({
+    id: d.id,
+    title: d.title,
+    scope: d.scope,
+    mda: d.mda,
+    contractor: d.contractor,
+    location: d.location,
+    state: d.state,
+    region: d.region,
+    lengthKm: d.length_km,
+    contractSum: d.contract_sum,
+    disbursed: d.disbursed || 0,
+    startDate: d.start_date,
+    targetDate: d.target_date,
+    status: d.status,
+    progress: d.progress,
+    transparencyIndex: d.transparency_index,
+    openReports: d.open_reports,
+    coords: d.coords,
+    fundingSource: d.funding_source,
+    milestones: d.milestones || [],
+    ledger: d.ledger || [],
+    aiInsights: d.ai_insights || [],
+  }));
+
+  const portfolio = {
+    projects: projects.length,
+    completion: projects.length ? Math.round(projects.reduce((s, p) => s + p.progress, 0) / projects.length) : 0,
+    totalValue: projects.reduce((s, p) => s + p.contractSum, 0),
+    disbursedValue: projects.reduce((s, p) => s + (p.disbursed || 0), 0),
+    criticalInsights: projects.flatMap(p => p.aiInsights || []).filter(i => i.severity === "critical").length,
+    avgTransparency: projects.length ? Math.round(projects.reduce((s, p) => s + p.transparencyIndex, 0) / projects.length) : 0,
+    total: projects.length,
+    contractValue: projects.reduce((s, p) => s + p.contractSum, 0)
+  };
+
+  const ranked = projects.slice().sort((a: Project, b: Project) => b.transparencyIndex - a.transparencyIndex);
+  const belowFloor = ranked.filter((p: Project) => p.transparencyIndex < 65);
 
   return (
     <main className="min-h-screen bg-[var(--color-background)]">
@@ -164,7 +201,7 @@ export default async function TransparencyIndexPage() {
             <span className="col-span-3">Index</span>
           </div>
 
-          {ranked.map((p, i) => {
+          {ranked.map((p: Project, i: number) => {
             const b = band(p.transparencyIndex);
             return (
               <Link
@@ -183,7 +220,7 @@ export default async function TransparencyIndexPage() {
                   {p.contractor}
                 </p>
                 <div className="lg:col-span-2">
-                  <span className={`rounded-full px-2 py-1 text-[10px] tracking-wider uppercase ${statusStyles[p.status]}`}>
+                  <span className={`rounded-full px-2 py-1 text-[10px] tracking-wider uppercase ${statusStyles[p.status as ProjectStatus]}`}>
                     {p.status}
                   </span>
                 </div>
